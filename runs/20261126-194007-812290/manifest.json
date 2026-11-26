@@ -1,0 +1,18 @@
+{
+  "started": "2026-11-26T19:40:07.812290+08:00",
+  "status": "completed",
+  "sha256_inputs": {
+    "weights/yolo26n.pt": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+    "data/examples/sample.png": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+    "data/examples/aerial_cows.jpg": "a72ea3cacf8060fc580f9a2fb3f4fb666889bc4bb00b1af2feba2d9f07f78536"
+  },
+  "sha256_code": {
+    "src/map_yolo/__init__.py": "e2a750d5de7e0fa328735a6092bcd03d4aee2cf753bd78f9b35889bb04812cf8",
+    "src/map_yolo/config.py": "899bfb3329328180fe24659f315d3abaa6f2f3921de9120426b658df06e4594a",
+    "src/map_yolo/detectors.py": "80858111f90a751516bc5123c30a37c4ff06f9acf5bf2782480fd652800b06f0",
+    "src/map_yolo/environment.py": "1a9e4263fa27a6d20386da97932e41ee22822e966925ab2a7157a6a1596edeae",
+    "src/map_yolo/experiment.py": "c08d5e61c80f14f199567988deb2cd1dd2dd0b850985ebdf29691379582017aa",
+    "scripts/run_experiment.py": "de5f9d29ed8b06f528b3dac7bce211a1083dbf42eacd5da21734d67048b0d954"
+  },
+  "finished": "2026-11-26T19:40:22.304982+08:00"
+}

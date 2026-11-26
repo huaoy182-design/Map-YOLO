@@ -1,0 +1,63 @@
+{
+  "python": "3.12.9",
+  "executable": "E:\\论文\\Map-YOLO\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "packages": {
+    "torch": "2.15.0+cu132",
+    "torchvision": "0.29.2+cu132",
+    "ultralytics": "8.4.219",
+    "sahi": "0.14.1",
+    "opencv-python": "5.1.0.95",
+    "numpy": "2.5.4"
+  },
+  "cuda_available": true,
+  "torch_cuda_runtime": "13.2",
+  "cudnn_version": 92600,
+  "torch_compiled_architectures": [
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+  ],
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "compute_capability": [
+        12,
+        0
+      ],
+      "total_memory_mib": 8150.56
+    }
+  ],
+  "nvidia_smi_gpu_driver": "0, NVIDIA GeForce RTX 5060 Laptop GPU, 596.13",
+  "nvcc_version": null,
+  "operator_check": {
+    "device": "cuda:0",
+    "matmul": [
+      [
+        7.0,
+        10.0
+      ],
+      [
+        15.0,
+        22.0
+      ]
+    ],
+    "nms_keep": [
+      0
+    ],
+    "passed": true
+  }
+}
+
+[sahi]
+{"image": "data/examples/sample.png", "mode": "sahi", "slice_count": 1, "standard_passes": 0, "repeats": 20, "median_ms": 12.835799999999999, "mean_ms": 12.903795, "min_ms": 12.0181, "max_ms": 16.4672, "mean_inference_ms": 7.797629999959099, "max_peak_allocated_mib": 61.7099609375, "max_peak_reserved_mib": 96.0, "detection_counts": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"image": "data/examples/aerial_cows.jpg", "mode": "sahi", "slice_count": 12, "standard_passes": 0, "repeats": 20, "median_ms": 154.2243, "mean_ms": 154.816415, "min_ms": 150.0707, "max_ms": 165.7809, "mean_inference_ms": 94.5265849999032, "max_peak_allocated_mib": 66.52197265625, "max_peak_reserved_mib": 96.0, "detection_counts": [19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19, 19]}
+
+[full]
+{"image": "data/examples/sample.png", "mode": "full", "slice_count": 0, "standard_passes": 1, "repeats": 20, "median_ms": 24.6493, "mean_ms": 21.347385, "min_ms": 11.8297, "max_ms": 26.8708, "mean_inference_ms": 15.862050000077943, "max_peak_allocated_mib": 51.58740234375, "max_peak_reserved_mib": 66.0, "detection_counts": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+{"image": "data/examples/aerial_cows.jpg", "mode": "full", "slice_count": 0, "standard_passes": 1, "repeats": 20, "median_ms": 41.05335, "mean_ms": 36.729985, "min_ms": 26.7526, "max_ms": 47.4681, "mean_inference_ms": 15.3641150000567, "max_peak_allocated_mib": 52.375, "max_peak_reserved_mib": 68.0, "detection_counts": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}

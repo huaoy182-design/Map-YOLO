@@ -1,0 +1,35 @@
+{
+  "weights": "weights/yolo26n.pt",
+  "images": [
+    "data/examples/sample.png",
+    "data/examples/aerial_cows.jpg"
+  ],
+  "output_root": "runs",
+  "modes": [
+    "full",
+    "sahi"
+  ],
+  "device": "cuda:0",
+  "seed": 42,
+  "imgsz": 640,
+  "conf": 0.25,
+  "prediction": {
+    "iou": 0.7,
+    "max_det": 300,
+    "agnostic_nms": false
+  },
+  "warmup": 5,
+  "repeats": 20,
+  "slicing": {
+    "batch_size": 1,
+    "slice_height": 640,
+    "slice_width": 640,
+    "overlap_height_ratio": 0.2,
+    "overlap_width_ratio": 0.2,
+    "perform_standard_pred": false,
+    "postprocess_type": "GREEDYNMM",
+    "postprocess_match_metric": "IOS",
+    "postprocess_match_threshold": 0.5,
+    "postprocess_class_agnostic": false
+  }
+}

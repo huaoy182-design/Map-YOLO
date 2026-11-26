@@ -1,0 +1,2 @@
+# 保留代码、输入和运行记录的原始字节，避免签出时换行转换改变 SHA-256。
+* -text whitespace=cr-at-eol

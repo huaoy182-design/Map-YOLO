@@ -1,0 +1,63 @@
+{
+  "python": "3.12.9",
+  "executable": "E:\\论文\\Map-YOLO\\.venv\\Scripts\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "packages": {
+    "torch": "2.15.0+cu132",
+    "torchvision": "0.29.2+cu132",
+    "ultralytics": "8.4.219",
+    "sahi": "0.14.1",
+    "opencv-python": "5.1.0.95",
+    "numpy": "2.5.4"
+  },
+  "cuda_available": true,
+  "torch_cuda_runtime": "13.2",
+  "cudnn_version": 92600,
+  "torch_compiled_architectures": [
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+  ],
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "compute_capability": [
+        12,
+        0
+      ],
+      "total_memory_mib": 8150.56
+    }
+  ],
+  "nvidia_smi_gpu_driver": "0, NVIDIA GeForce RTX 5060 Laptop GPU, 596.13",
+  "nvcc_version": null,
+  "operator_check": {
+    "device": "cuda:0",
+    "matmul": [
+      [
+        7.0,
+        10.0
+      ],
+      [
+        15.0,
+        22.0
+      ]
+    ],
+    "nms_keep": [
+      0
+    ],
+    "passed": true
+  }
+}
+
+[full]
+{"image": "data/examples/sample.png", "mode": "full", "repeats": 5, "median_ms": 11.3376, "mean_ms": 16.476219999999998, "min_ms": 11.0093, "max_ms": 24.8078, "max_peak_allocated_mib": 51.58740234375, "max_peak_reserved_mib": 66.0, "detection_counts": [1, 1, 1, 1, 1]}
+{"image": "data/examples/aerial_cows.jpg", "mode": "full", "repeats": 5, "median_ms": 41.9488, "mean_ms": 40.11314, "min_ms": 33.7285, "max_ms": 44.5969, "max_peak_allocated_mib": 52.375, "max_peak_reserved_mib": 68.0, "detection_counts": [1, 1, 1, 1, 1]}
+
+[sahi]
+{"image": "data/examples/sample.png", "mode": "sahi", "repeats": 5, "median_ms": 17.2141, "mean_ms": 20.9956, "min_ms": 13.947, "max_ms": 30.3097, "max_peak_allocated_mib": 61.7099609375, "max_peak_reserved_mib": 96.0, "detection_counts": [1, 1, 1, 1, 1], "slice_count": 1}
+{"image": "data/examples/aerial_cows.jpg", "mode": "sahi", "repeats": 5, "median_ms": 160.4827, "mean_ms": 193.07144, "min_ms": 152.8087, "max_ms": 326.8313, "max_peak_allocated_mib": 66.52197265625, "max_peak_reserved_mib": 96.0, "detection_counts": [19, 19, 19, 19, 19], "slice_count": 12}

@@ -1,0 +1,35 @@
+test_invalid_counts_and_unknown_keys (test_config.ConfigTests.test_invalid_counts_and_unknown_keys) ... ok
+test_invalid_overlap (test_config.ConfigTests.test_invalid_overlap) ... ok
+test_missing_image (test_config.ConfigTests.test_missing_image) ... ok
+test_valid_paths (test_config.ConfigTests.test_valid_paths) ... ok
+test_full_serializes_boxes_and_passes_common_options (test_detectors.DetectorTests.test_full_serializes_boxes_and_passes_common_options) ... ok
+test_sahi_uses_rgb_and_original_coordinates (test_detectors.DetectorTests.test_sahi_uses_rgb_and_original_coordinates) ... ok
+test_unknown_mode (test_detectors.DetectorTests.test_unknown_mode) ... ok
+test_failed_probe_writes_diagnostic (test_environment.EnvironmentTests.test_failed_probe_writes_diagnostic) ... ok
+test_operators_on_cpu (test_environment.EnvironmentTests.test_operators_on_cpu) ... ok
+test_operators_on_cuda (test_environment.EnvironmentTests.test_operators_on_cuda) ... ok
+test_report_is_serializable_and_records_torch (test_environment.EnvironmentTests.test_report_is_serializable_and_records_torch) ... ok
+test_cpu_timing_and_summary_include_empty_detections (test_experiment.ExperimentTests.test_cpu_timing_and_summary_include_empty_detections) ... ok
+test_read_bgr_preserves_pixels_at_unicode_path (test_experiment.ExperimentTests.test_read_bgr_preserves_pixels_at_unicode_path) ... ok
+test_read_bgr_rejects_empty_and_invalid_files (test_experiment.ExperimentTests.test_read_bgr_rejects_empty_and_invalid_files) ... ok
+test_run_mode_saves_recorded_repeats_and_overlay (test_experiment.ExperimentTests.test_run_mode_saves_recorded_repeats_and_overlay) ... {"image": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\tmpsbgmam6g\\中文样本.png", "mode": "full", "repeats": 2, "median_ms": 0.14075, "mean_ms": 0.14075, "min_ms": 0.1388, "max_ms": 0.1427, "max_peak_allocated_mib": null, "max_peak_reserved_mib": null, "detection_counts": [1, 1]}
+ok
+test_completed_run_records_code_inputs_and_order (test_launcher.LauncherTests.test_completed_run_records_code_inputs_and_order) ... 输出目录 C:\Users\ASUS\AppData\Local\Temp\tmpo6qqf0ei\runs\20261126-194443-607662
+启动 full
+启动 sahi
+ok
+test_failed_probe_keeps_diagnostics (test_launcher.LauncherTests.test_failed_probe_keeps_diagnostics) ... 输出目录 C:\Users\ASUS\AppData\Local\Temp\tmpmj6qntul\runs\20261126-194443-617804
+实验中断，已保存记录。请检查 C:\Users\ASUS\AppData\Local\Temp\tmpmj6qntul\runs\20261126-194443-617804
+ok
+test_existing_mismatch_preserved (test_weights.WeightTests.test_existing_mismatch_preserved) ... ok
+test_fallback_then_local_reuse (test_weights.WeightTests.test_fallback_then_local_reuse) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.576s
+
+OK
+下载失败 https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n.pt  offline
+下载并校验通过 C:\Users\ASUS\AppData\Local\Temp\tmpbdzdt2h1\weights.pt
+校验通过 C:\Users\ASUS\AppData\Local\Temp\tmpbdzdt2h1\weights.pt
+
+真实推理输出校验通过
