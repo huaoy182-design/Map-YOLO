@@ -1,0 +1,18 @@
+{
+  "baseline_config": "configs/baseline.json",
+  "images": ["data/examples/sample.png", "data/examples/aerial_cows.jpg", "data/examples/aerial_cows_day2.jpg"],
+  "output_root": "runs/stage2",
+  "analysis_long_side": 640,
+  "background": {"method": "median", "ksize": 15, "gaussian_sigma": 0, "morph_operation": "open"},
+  "residual": {"color_space": "rgb"},
+  "threshold": {"method": "fixed", "threshold": 20, "adaptive_block_size": 31, "adaptive_offset": 5},
+  "region_select": {"min_area": 4, "max_area": 280, "merge_gap": 4, "max_regions": 24},
+  "crop": {"padding": 18, "min_side": 104},
+  "evaluation": {
+    "annotations": "data/examples/aerial_cows_pair.annotations.json",
+    "coverage_threshold": 0.5,
+    "iou_threshold": 0.5,
+    "ap_conf": 0.001,
+    "max_detections": 100
+  }
+}

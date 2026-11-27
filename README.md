@@ -1,5 +1,7 @@
 # Map-YOLO · 第一阶段
 
+第二阶段在独立入口实现单帧背景估计、残差候选与高清裁剪，沿用本页的 YOLO26n 和 SAHI 基线。运行方式、参数、真实标注与对照结果见 [第二阶段实验报告](STAGE2_REPORT.md)。
+
 本项目为无人机小目标检测建立两个可复现的参照实验：把整张图交给 YOLO26n，以及让 SAHI 把同一张图切成多个重叠窗口，逐窗调用同一份 YOLO26n 权重。两条路径都输出原图上的类别编号、置信度和边界框。本阶段只运行预训练模型推理。[Ultralytics YOLO26](https://docs.ultralytics.com/models/yolo26/) · [SAHI 与 Ultralytics 的接口](https://obss.github.io/sahi/guides/models/)
 
 ## 本机实测

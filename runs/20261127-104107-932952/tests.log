@@ -1,0 +1,74 @@
+test_constant_image_and_invalid_parameters (test_background.BackgroundTests.test_constant_image_and_invalid_parameters) ... ok
+test_gaussian_smooths_an_impulse (test_background.BackgroundTests.test_gaussian_smooths_an_impulse) ... ok
+test_median_removes_isolated_bright_and_dark_pixels (test_background.BackgroundTests.test_median_removes_isolated_bright_and_dark_pixels) ... ok
+test_open_removes_bright_and_close_fills_dark (test_background.BackgroundTests.test_open_removes_bright_and_close_fills_dark) ... ok
+test_invalid_counts_and_unknown_keys (test_config.ConfigTests.test_invalid_counts_and_unknown_keys) ... ok
+test_invalid_overlap (test_config.ConfigTests.test_invalid_overlap) ... ok
+test_missing_image (test_config.ConfigTests.test_missing_image) ... ok
+test_valid_paths (test_config.ConfigTests.test_valid_paths) ... ok
+test_area_does_not_count_overlap_twice (test_crop.CropTests.test_area_does_not_count_overlap_twice) ... ok
+test_minimum_size_at_boundary_and_clipping (test_crop.CropTests.test_minimum_size_at_boundary_and_clipping) ... ok
+test_uses_distinct_ratios_and_rounds_outwards (test_crop.CropTests.test_uses_distinct_ratios_and_rounds_outwards) ... ok
+test_full_serializes_boxes_and_passes_common_options (test_detectors.DetectorTests.test_full_serializes_boxes_and_passes_common_options) ... ok
+test_sahi_records_profile_on_underlying_yolo_even_for_empty_boxes (test_detectors.DetectorTests.test_sahi_records_profile_on_underlying_yolo_even_for_empty_boxes) ... ok
+test_sahi_uses_rgb_and_original_coordinates (test_detectors.DetectorTests.test_sahi_uses_rgb_and_original_coordinates) ... ok
+test_unknown_mode (test_detectors.DetectorTests.test_unknown_mode) ... ok
+test_failed_probe_writes_diagnostic (test_environment.EnvironmentTests.test_failed_probe_writes_diagnostic) ... ok
+test_operators_on_cpu (test_environment.EnvironmentTests.test_operators_on_cpu) ... ok
+test_operators_on_cuda (test_environment.EnvironmentTests.test_operators_on_cuda) ... ok
+test_report_is_serializable_and_records_torch (test_environment.EnvironmentTests.test_report_is_serializable_and_records_torch) ... ok
+test_absent_labels_give_null_metrics (test_evaluation.EvaluationTests.test_absent_labels_give_null_metrics) ... ok
+test_ap_distinguishes_single_iou_threshold_from_all_thresholds (test_evaluation.EvaluationTests.test_ap_distinguishes_single_iou_threshold_from_all_thresholds) ... ok
+test_ap_small_without_small_objects_is_null (test_evaluation.EvaluationTests.test_ap_small_without_small_objects_is_null) ... ok
+test_candidate_counts_single_crop_overlap_per_object (test_evaluation.EvaluationTests.test_candidate_counts_single_crop_overlap_per_object) ... ok
+test_crowd_is_ignored_and_explicit_category_mapping (test_evaluation.EvaluationTests.test_crowd_is_ignored_and_explicit_category_mapping) ... ok
+test_misregistered_image_and_invalid_coordinates_are_rejected (test_evaluation.EvaluationTests.test_misregistered_image_and_invalid_coordinates_are_rejected) ... ok
+test_no_selected_category_predictions_is_zero_ap_with_labels (test_evaluation.EvaluationTests.test_no_selected_category_predictions_is_zero_ap_with_labels) ... ok
+test_operating_point_scope_duplicates_and_wrong_image (test_evaluation.EvaluationTests.test_operating_point_scope_duplicates_and_wrong_image) ... ok
+test_real_coco_ap_distinguishes_small_area_and_proposal_limit (test_evaluation.EvaluationTests.test_real_coco_ap_distinguishes_small_area_and_proposal_limit) ... ok
+test_recovery_tracks_annotation_ids_and_lost_old_matches (test_evaluation.EvaluationTests.test_recovery_tracks_annotation_ids_and_lost_old_matches) ... ok
+test_cpu_timing_and_summary_include_empty_detections (test_experiment.ExperimentTests.test_cpu_timing_and_summary_include_empty_detections) ... ok
+test_cuda_timing_waits_before_start_and_before_stop (test_experiment.ExperimentTests.test_cuda_timing_waits_before_start_and_before_stop) ... ok
+test_read_bgr_preserves_pixels_at_unicode_path (test_experiment.ExperimentTests.test_read_bgr_preserves_pixels_at_unicode_path) ... ok
+test_read_bgr_rejects_empty_and_invalid_files (test_experiment.ExperimentTests.test_read_bgr_rejects_empty_and_invalid_files) ... ok
+test_run_mode_saves_recorded_repeats_and_overlay (test_experiment.ExperimentTests.test_run_mode_saves_recorded_repeats_and_overlay) ... {"image": "C:\\Users\\ASUS\\AppData\\Local\\Temp\\tmpfy9uhduc\\中文样本.png", "mode": "full", "slice_count": 0, "standard_passes": 1, "repeats": 2, "median_ms": 0.14105, "mean_ms": 0.14105, "min_ms": 0.1314, "max_ms": 0.1507, "mean_inference_ms": 0.1, "max_peak_allocated_mib": null, "max_peak_reserved_mib": null, "detection_counts": [1, 1]}
+ok
+test_full_undoes_letterbox_and_clips_to_image (test_geometry.GeometryTests.test_full_undoes_letterbox_and_clips_to_image) ... ok
+test_greedynmm_merges_overlap_and_respects_classes (test_geometry.GeometryTests.test_greedynmm_merges_overlap_and_respects_classes) ... ok
+test_tile_offsets_preserve_right_and_bottom_boundaries (test_geometry.GeometryTests.test_tile_offsets_preserve_right_and_bottom_boundaries) ... ok
+test_completed_run_records_code_inputs_and_order (test_launcher.LauncherTests.test_completed_run_records_code_inputs_and_order) ... 输出目录 C:\Users\ASUS\AppData\Local\Temp\tmphvcnpbdd\runs\20261127-104107-331945
+启动 full
+启动 sahi
+ok
+test_failed_probe_keeps_diagnostics (test_launcher.LauncherTests.test_failed_probe_keeps_diagnostics) ... 输出目录 C:\Users\ASUS\AppData\Local\Temp\tmpoukinned\runs\20261127-104107-345550
+实验中断，已保存记录。请检查 C:\Users\ASUS\AppData\Local\Temp\tmpoukinned\runs\20261127-104107-345550
+ok
+test_area_uses_foreground_count_and_keeps_image_boundary (test_region_select.RegionTests.test_area_uses_foreground_count_and_keeps_image_boundary) ... ok
+test_cap_ranks_by_foreground_count_then_coordinates (test_region_select.RegionTests.test_cap_ranks_by_foreground_count_then_coordinates) ... ok
+test_diagonally_touching_pixels_are_connected (test_region_select.RegionTests.test_diagonally_touching_pixels_are_connected) ... ok
+test_empty_result_and_invalid_parameters (test_region_select.RegionTests.test_empty_result_and_invalid_parameters) ... ok
+test_merge_gap_transitively_merges_adjacent_boxes (test_region_select.RegionTests.test_merge_gap_transitively_merges_adjacent_boxes) ... ok
+test_adaptive_threshold_uses_local_mean (test_residual.ResidualTests.test_adaptive_threshold_uses_local_mean) ... ok
+test_fixed_threshold_excludes_equality (test_residual.ResidualTests.test_fixed_threshold_excludes_equality) ... ok
+test_gradient_detects_an_edge_and_ignores_constant_difference (test_residual.ResidualTests.test_gradient_detects_an_edge_and_ignores_constant_difference) ... ok
+test_gray_absolute_difference_avoids_unsigned_wrap (test_residual.ResidualTests.test_gray_absolute_difference_avoids_unsigned_wrap) ... ok
+test_invalid_inputs (test_residual.ResidualTests.test_invalid_inputs) ... ok
+test_rgb_uses_largest_channel_difference (test_residual.ResidualTests.test_rgb_uses_largest_channel_difference) ... ok
+test_crop_predictions_map_back_and_fuse_with_standard_box (test_stage2.Stage2Tests.test_crop_predictions_map_back_and_fuse_with_standard_box) ... ok
+test_flat_image_uses_only_standard_detection (test_stage2.Stage2Tests.test_flat_image_uses_only_standard_detection) ... ok
+test_rejects_impossible_stage_time (test_verification.VerificationTests.test_rejects_impossible_stage_time) ... ok
+test_verifies_outputs_and_rejects_wrong_summary (test_verification.VerificationTests.test_verifies_outputs_and_rejects_wrong_summary) ... ok
+test_heatmap_shape_and_fixed_color_scale (test_visualization.VisualizationTests.test_heatmap_shape_and_fixed_color_scale) ... ok
+test_overlay_and_lossless_png_round_trip (test_visualization.VisualizationTests.test_overlay_and_lossless_png_round_trip) ... ok
+test_existing_mismatch_preserved (test_weights.WeightTests.test_existing_mismatch_preserved) ... ok
+test_fallback_then_local_reuse (test_weights.WeightTests.test_fallback_then_local_reuse) ... ok
+
+----------------------------------------------------------------------
+Ran 58 tests in 1.610s
+
+OK
+下载失败 https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n.pt  offline
+下载并校验通过 C:\Users\ASUS\AppData\Local\Temp\tmpbaxn1_dl\weights.pt
+校验通过 C:\Users\ASUS\AppData\Local\Temp\tmpbaxn1_dl\weights.pt
+
+真实推理输出校验通过

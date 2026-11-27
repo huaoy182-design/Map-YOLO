@@ -1,0 +1,3 @@
+# 第二阶段复用第一阶段依赖，额外安装正式 COCO 评价器。
+-r requirements.txt
+pycocotools==2.0.11

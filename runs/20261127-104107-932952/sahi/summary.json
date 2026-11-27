@@ -1,0 +1,44 @@
+[
+  {
+    "image": "data/examples/sample.png",
+    "mode": "sahi",
+    "slice_count": 1,
+    "standard_passes": 0,
+    "repeats": 5,
+    "median_ms": 12.2812,
+    "mean_ms": 12.72406,
+    "min_ms": 12.0077,
+    "max_ms": 14.2502,
+    "mean_inference_ms": 7.550959999207407,
+    "max_peak_allocated_mib": 61.7099609375,
+    "max_peak_reserved_mib": 96.0,
+    "detection_counts": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  {
+    "image": "data/examples/aerial_cows.jpg",
+    "mode": "sahi",
+    "slice_count": 12,
+    "standard_passes": 0,
+    "repeats": 5,
+    "median_ms": 151.9712,
+    "mean_ms": 152.56228000000002,
+    "min_ms": 151.1666,
+    "max_ms": 155.5612,
+    "mean_inference_ms": 92.24295999883907,
+    "max_peak_allocated_mib": 66.52197265625,
+    "max_peak_reserved_mib": 96.0,
+    "detection_counts": [
+      19,
+      19,
+      19,
+      19,
+      19
+    ]
+  }
+]
