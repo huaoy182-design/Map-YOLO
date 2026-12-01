@@ -1,0 +1,23 @@
+{
+  "dataset": "runs/stage3/data/visdrone/splits.json",
+  "weights": "runs/stage3/training/20261127-112012-937441/weights/last.pt",
+  "profiles": "runs/stage3/ablation/20261127-081754-387504/profiles.json",
+  "output": "runs/stage3/dual",
+  "split": "parameters",
+  "residual_profile": "mean_fusion",
+  "device": "cuda:0",
+  "imgsz": 640,
+  "operating_conf": 0.25,
+  "ap_conf": 0.001,
+  "detector_iou": 0.7,
+  "match_iou": 0.5,
+  "fuse_iou": 0.5,
+  "tiny_px": 12,
+  "max_det": 500,
+  "budget": 8,
+  "batch_size": 8,
+  "warmup": 3,
+  "opencv_threads": 1,
+  "reliable_conf": 0.5,
+  "reliable_coverage": 0.6
+}

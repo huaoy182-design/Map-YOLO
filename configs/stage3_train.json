@@ -1,0 +1,17 @@
+{
+  "weights": "weights/yolo26n.pt",
+  "data": "runs/stage3/data/visdrone/yolo/dataset.yaml",
+  "project": "runs/stage3/training",
+  "epochs": 8,
+  "imgsz": 640,
+  "batch": 8,
+  "workers": 0,
+  "device": 0,
+  "seed": 42,
+  "optimizer": "AdamW",
+  "lr0": 0.001,
+  "amp": false,
+  "deterministic": true,
+  "patience": 0,
+  "plots": true
+}

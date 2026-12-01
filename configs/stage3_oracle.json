@@ -1,0 +1,19 @@
+{
+  "scale_run": "runs/stage3/scale/20261127-023716-606231",
+  "annotations": "runs/stage3/data/visdrone/development.json",
+  "weights": "runs/stage3/training/20261127-112012-937441/weights/last.pt",
+  "output": "runs/stage3/oracle",
+  "seed": 42,
+  "targets_per_bin": 50,
+  "bin_edges": [0, 2, 4, 8, 16, 32, 64],
+  "crop_sides": [160, 320, 480, 640, 960],
+  "imgsz": 640,
+  "device": "cuda:0",
+  "operating_conf": 0.25,
+  "ap_conf": 0.001,
+  "iou": 0.7,
+  "match_iou": 0.5,
+  "max_det": 500,
+  "warmup": 3,
+  "tiny_threshold": 12
+}

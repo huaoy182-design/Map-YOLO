@@ -1,0 +1,44 @@
+{
+  "checked_at_utc": "2026-11-27T03:18:25.122893+00:00",
+  "dataset": "VisDrone2019-DET",
+  "publisher": "AISKYEYE team, Tianjin University",
+  "dataset_home": "https://github.com/VisDrone/VisDrone-Dataset",
+  "usage": "https://aiskyeye.com/data-protection/",
+  "train": {
+    "archive": "VisDrone2019-DET-train.zip",
+    "size_bytes": 1549875511,
+    "sha256": "86a77eba93137bfc16e4993860de9245b0675c0dba0d3ab98fb458699e256f84",
+    "all_zip_entry_crc32_verified": true,
+    "paired_images_annotations": 6471,
+    "extracted_images_annotations_match_archive_crc32": true,
+    "zip_entries": 12945,
+    "directory": "VisDrone2019-DET-train",
+    "download_url": "https://github.com/ultralytics/assets/releases/download/v0.0.0/VisDrone2019-DET-train.zip",
+    "download_api_url": "https://api.github.com/repos/ultralytics/assets/releases/assets/178786188",
+    "framework_config": "https://github.com/ultralytics/ultralytics/blob/main/ultralytics/cfg/datasets/VisDrone.yaml",
+    "publisher_mirrors": [
+      "https://pan.baidu.com/s/1K-JtLnlHw98UuBDrYJvw3A",
+      "https://drive.google.com/file/d/1a2oHjcEcwXP8oUF95qiwrqzACb2YlUhn/view"
+    ],
+    "release_digest": null
+  },
+  "val": {
+    "archive": "VisDrone2019-DET-val.zip",
+    "size_bytes": 81625797,
+    "sha256": "1be1eff61edb856c45d7a41cd057ad09f7a35304459a3e1071209e46039c4ca0",
+    "all_zip_entry_crc32_verified": true,
+    "paired_images_annotations": 548,
+    "extracted_images_annotations_match_archive_crc32": true,
+    "zip_entries": 1099,
+    "directory": "VisDrone2019-DET-val/VisDrone2019-DET-val",
+    "archive_origin": "existing local archive with original filenames; download URL not recorded",
+    "publisher_mirrors": [
+      "https://pan.baidu.com/s/1jdK_dAxRJeF2Xi50IoML1g",
+      "https://drive.google.com/file/d/1bxK5zgLn0_L8x276eKkuYA_FzwCIjb59/view"
+    ],
+    "mirror_api_url": "https://api.github.com/repos/ultralytics/assets/releases/assets/178787920",
+    "mirror_size_bytes": 81638851,
+    "mirror_image_and_annotation_member_names_sizes_crc32_verified": 1096,
+    "release_digest": null
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "dataset": "runs/stage3/data/visdrone/splits.json",
+  "weights": "runs/stage3/training/20261127-112012-937441/weights/last.pt",
+  "output": "runs/stage3/scale",
+  "splits": ["development", "parameters"],
+  "imgsz": [640, 1280],
+  "device": "cuda:0",
+  "operating_conf": 0.25,
+  "ap_conf": 0.001,
+  "iou": 0.7,
+  "match_iou": 0.5,
+  "max_det": 500,
+  "warmup": 3,
+  "thresholds": [4, 8, 12, 16, 24, 32]
+}
