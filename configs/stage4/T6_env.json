@@ -1,0 +1,1 @@
+{"name": "T6_env", "init": "runs/stage3/training/20261127-112012-937441/weights/last.pt", "note": "单变量：复杂环境扰动增强 p=0.5（7 类，随机强度）", "train": {"epochs": 30, "imgsz": 512, "batch": 16, "workers": 4 }, "recall": {"env_p": 0.5}}

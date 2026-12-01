@@ -1,0 +1,1 @@
+{"name": "T3_sw", "init": "runs/stage3/training/20261127-112012-937441/weights/last.pt", "note": "单变量：尺度感知损失权重，输入边长 9.6→38.4 px（640 参考 12→48）权重 1→2", "train": {"epochs": 30, "imgsz": 512, "batch": 16, "workers": 4 }, "recall": {"size_weight": [9.6, 38.4, 2.0]}}

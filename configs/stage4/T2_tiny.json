@@ -1,0 +1,1 @@
+{"name": "T2_tiny", "init": "runs/stage3/training/20261127-112012-937441/weights/last.pt", "note": "单变量：输入上 <9.6 px（=640 参考 12 px）的极小目标降为忽略，不作正样本也不作负样本", "train": {"epochs": 30, "imgsz": 512, "batch": 16, "workers": 4 }, "recall": {"tiny_ignore_px": 9.6}}

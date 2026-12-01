@@ -1,0 +1,1 @@
+{"name": "T1_ign", "init": "runs/stage3/training/20261127-112012-937441/weights/last.pt", "note": "单变量：官方忽略区/score=0/others 不作背景负样本", "train": {"epochs": 30, "imgsz": 512, "batch": 16, "workers": 4 }, "recall": {"use_ignore_regions": true}}

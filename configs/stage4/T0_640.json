@@ -1,0 +1,4 @@
+{"name": "T0_640", "init": "runs/stage3/training/20261127-112012-937441/weights/last.pt",
+ "note": "对照：第三阶段配方（无忽略区、无尺度权重、无扰动），全训练池 4306 张，640 输入，30 轮",
+ "train": {"epochs": 30, "imgsz": 640, "batch": 16, "workers": 4},
+ "recall": {}}

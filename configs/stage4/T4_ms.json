@@ -1,0 +1,1 @@
+{"name": "T4_ms", "init": "runs/stage3/training/20261127-112012-937441/weights/last.pt", "note": "单变量：多分辨率训练 multi_scale=0.25（384–640）", "train": {"epochs": 30, "imgsz": 512, "batch": 16, "workers": 4 , "multi_scale": 0.25}, "recall": {}}

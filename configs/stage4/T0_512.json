@@ -1,0 +1,1 @@
+{"name": "T0_512", "init": "runs/stage3/training/20261127-112012-937441/weights/last.pt", "note": "对照：第三阶段配方，512 输入", "train": {"epochs": 30, "imgsz": 512, "batch": 16, "workers": 4 }, "recall": {}}

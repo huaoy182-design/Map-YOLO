@@ -1,0 +1,11 @@
+{
+  "fixed_at": "2026-12-01T09:40+08:00 (before any single-variable variant T1–T6 was evaluated)",
+  "resolution": {"value": 512, "rule": "开发集（development）上 T0_640 的常规及较大目标（ref≥24）类别无关召回@0.25 不低于各分辨率最大值 3 个百分点的最小分辨率；该分辨率同时取得开发集大目标召回最大值"},
+  "selection_splits": ["parameters", "development"],
+  "primary_metric": "R+@10FP：每图类别无关 FP ≤10 时，ref≥24 目标的最大类别无关召回（阈值在同一拆分扫描）",
+  "accept_variant_if": "parameters 与 development 的 R+@10FP 平均值比 T0_512 高 ≥1.0 个百分点，且两拆分平均的大目标（ref≥48）召回@0.25 下降不超过 2 个百分点",
+  "combination": "所有被接受的单变量合并为组合配方 T7；若组合不优于最佳单变量（同一主指标），以最佳单变量作为最终训练策略",
+  "structure_ablation": "C3k2_DTAB（第 6、8 层）在最终训练策略上单独替换，按同一主指标判断",
+  "capacity": "n/s/m 均从 COCO 官方权重开始，使用同一最终训练策略与 512 输入，30 轮",
+  "official_val": "全部配置冻结后统一评价一次，不再调整"
+}
