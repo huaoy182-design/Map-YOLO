@@ -42,7 +42,7 @@ def draw_mask(shape, boxes, kind="rect", shrink=0.1, image=None):
         if kind in ("rect", "shrink"):
             mask[b:d, a:c] = 1
         elif kind == "ellipse":
-            cv2.ellipse(mask, ((a + c) / 2, (b + d) / 2), (c - a, d - b), 0, 0, 360, 1, -1)
+            cv2.ellipse(mask, (((a + c) / 2, (b + d) / 2), (float(c - a), float(d - b)), 0.0), 1, -1)
         elif kind == "grabcut":
             pad = max(4, int(0.15 * max(c - a, d - b)))
             ra, rb, rc, rd = max(0, a - pad), max(0, b - pad), min(w, c + pad), min(h, d + pad)

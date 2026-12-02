@@ -28,6 +28,7 @@ def build(cfg_path):
     args = {**DEFAULTS, **cfg.get("train", {})}
     recall = RecallConfig(**cfg.get("recall", {}))
     RecallTrainer.recall_cfg = recall
+    RecallTrainer.model_builder = None  # 同一进程训练多个配置时不得沿用上一次的结构替换
     if cfg.get("structure"):
         from map_yolo.dtab import structure_builder
         RecallTrainer.model_builder = staticmethod(structure_builder(**cfg["structure"]))
