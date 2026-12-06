@@ -1,5 +1,11 @@
 # Map-YOLO · 第一阶段
 
+项目的研究主线、论文链接、阶段进展与投稿建议见 [科研档案](科研档案/README.md)。
+
+低分辨率尺度专项检查训练损失和双头分配。多分辨率实验沿用独立的冻结权重，评价尺度与降采样对选区的影响。参见 [尺度专项](SCALE_SPECIALIZATION_REPORT.md)、[降采样](DOWNSAMPLING_REPORT.md)、[中间分辨率选择](RESOLUTION_SELECTION_REPORT.md) 与 [架构对照](MULTI_RESOLUTION_COMPARISON.md)。
+
+第四阶段研究低分辨率下常规及较大目标的高召回检测。分辨率、专项训练、复杂环境、双阈值与面向背景比对的输出，见 [第四阶段报告](STAGE4_REPORT.md)。
+
 第三阶段在 VisDrone2019-DET 上检验尺度感知双分支。实验顺序、数据校验和各阶段证据见 [第三阶段计划](STAGE3_PLAN.md) 与 [第三阶段实验报告](STAGE3_REPORT.md)。
 
 第二阶段在独立入口实现单帧背景估计、残差候选与高清裁剪，沿用本页的 YOLO26n 和 SAHI 基线。运行方式、参数、真实标注与对照结果见 [第二阶段实验报告](STAGE2_REPORT.md)。

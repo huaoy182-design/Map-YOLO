@@ -1,0 +1,21 @@
+{
+ "name": "T8_dtab",
+ "init": "runs/stage3/training/20261127-112012-937441/weights/last.pt",
+ "note": "结构消融：最终训练策略 T9_envF + C3k2_DTAB（第 6、8 层）",
+ "train": {
+  "epochs": 30,
+  "imgsz": 512,
+  "batch": 16,
+  "workers": 4
+ },
+ "recall": {
+  "tiny_ignore_px": 9.6,
+  "env_p": 0.5
+ },
+ "structure": {
+  "layers": [
+   6,
+   8
+  ]
+ }
+}

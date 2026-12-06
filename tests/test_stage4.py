@@ -113,6 +113,20 @@ class LossTest(unittest.TestCase):
         w = RecallLoss(m, cfg=RecallConfig(size_weight=(8, 64, 2.0))).loss(preds, self._batch(False))[0]
         self.assertGreater(float(w[0]), float(base[0]))
 
+    def test_tiny_ignore_covers_assignment_grid_when_box_has_no_anchor_center(self):
+        import torch
+        from map_yolo.stage1_train import RecallConfig, RecallLoss
+        m = self._model().train()
+        preds = m(torch.rand(2, 3, 256, 256))['one2many']
+        # 中心在 (32, 32) 的 2×2 框落在所有检测层的网格缝里。
+        batch = self._batch(False)
+        batch['bboxes'][1] = torch.tensor([32 / 256, 32 / 256, 2 / 256, 2 / 256])
+        legacy = RecallLoss(m, cfg=RecallConfig(tiny_ignore_px=9.6)).loss(preds, batch)[0]
+        corrected = RecallLoss(m, cfg=RecallConfig(tiny_ignore_px=9.6, tiny_ignore_assignment_region=True))
+        loss = corrected.loss(preds, batch)[0]
+        self.assertLess(float(loss[1]), float(legacy[1]))
+        torch.testing.assert_close(loss[[0, 2]], legacy[[0, 2]])
+
 
 class CorruptionTest(unittest.TestCase):
     def test_deterministic(self):
@@ -123,6 +137,20 @@ class CorruptionTest(unittest.TestCase):
             self.assertEqual(a.shape, img.shape)
             self.assertEqual(a.dtype, np.uint8)
             self.assertTrue(np.array_equal(a, b), kind)
+
+
+class InterfaceTest(unittest.TestCase):
+    def test_low_confidence_detection_and_suspect_cannot_create_mask(self):
+        from map_yolo.stage1_interface import build_output
+        dets = np.array([[10, 10, 50, 50, 0.1, 3], [60, 10, 65, 15, 0.2, 3],
+                         [80, 10, 120, 50, 0.5, 3]], dtype=np.float32)
+        out = build_output(dets, (100, 640), 512, reliable_conf=0.35, suspect_conf=0.125,
+                           operating=dict(tau_large=0.075, tau_small=0.4))
+        self.assertEqual(len(out['operating_detections']), 2)
+        self.assertEqual(len(out['suspect_regions']), 1)
+        self.assertEqual(len(out['detections']), 1)
+        self.assertFalse(out['reliable_mask'][:, :80].any())
+        self.assertTrue(out['reliable_mask'][25, 100])
 
 
 if __name__ == "__main__":

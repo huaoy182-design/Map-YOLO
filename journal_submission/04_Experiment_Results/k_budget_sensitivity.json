@@ -1,0 +1,279 @@
+{
+  "metadata": {
+    "protocol": {
+      "schema_version": 1,
+      "route_b_freeze_sha256": "dea28d3040be8528b7f4be645070aa805d8b8f887f69c2f4c7e68f0152ea4e15",
+      "sniper_manifest_sha256": "b8afdc9c8f97dd0064fc097890db3f7ebad35e53721b13e2a54114c28ca8ad00",
+      "t0_1280": {
+        "init_sha256": "6b13ba07dc28e87fc8c4c14a9a7b926e4d206f6527a4dc127ebd047e4a3a7b66",
+        "data_sha256": "b0356eb3d3b712487f99d281ae0e7e3771696de23e77486648b234d34e7500fe",
+        "checkpoint_sha256": "c3ad3cef8af6d711680cab4c71f307370376f6575077709b7de8737febf1b3a7",
+        "manifest_sha256": "f0228247a7b9e9d2a77e088ebb5eb1bc821dfbd542ab59e4619b47f4fa3a22d7"
+      },
+      "source": {
+        "split": "official_val",
+        "images": 548,
+        "scenes": 76,
+        "image_root": "E:/\u8bba\u6587/VisDrone2019-DET-val/VisDrone2019-DET-val/images",
+        "annotations_sha256": "7df328e398f8c79586555a70147cc9382d6c969be6b976026c73b78b71c73d58"
+      }
+    },
+    "environment": {
+      "device": "cuda:0",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "torch": "2.15.0+cu132",
+      "cuda": "13.2",
+      "half": false
+    },
+    "scout": "T0_640@512 (Full-512)",
+    "sniper_seed": 42,
+    "ctcf": {
+      "fuse_iou": 0.5,
+      "max_det": 500,
+      "protect_base_conf": 0.25,
+      "match_conf": 0.25,
+      "match_iou": 0.5,
+      "reference_size": 640,
+      "eta": 1.0,
+      "taper_px": 12,
+      "taper_floor": 0.25,
+      "ios_base_conf": 0.25,
+      "ios_threshold": 0.6,
+      "ios_class_agnostic": false,
+      "crop_ios_threshold": 0.8,
+      "regular_px": 24,
+      "regular_factor": 1.0,
+      "regular_edge_only": false,
+      "protect_match_order": false,
+      "tau_by_budget": {
+        "1": 0.2,
+        "2": 0.2,
+        "4": 0.2,
+        "6": 0.2,
+        "8": 0.2
+      },
+      "temperature": 1.0,
+      "refine_iou": null,
+      "refine_conf_margin": 0.0
+    },
+    "nms_iou": 0.5,
+    "coverage": {
+      "0": {
+        "scout_missed": 17917,
+        "covered": 0,
+        "rate": 0.0,
+        "mean_windows": 0.0
+      },
+      "1": {
+        "scout_missed": 17917,
+        "covered": 8746,
+        "rate": 0.48813975553943184,
+        "mean_windows": 1.0
+      },
+      "2": {
+        "scout_missed": 17917,
+        "covered": 11955,
+        "rate": 0.6672434001227884,
+        "mean_windows": 2.0
+      },
+      "4": {
+        "scout_missed": 17917,
+        "covered": 15591,
+        "rate": 0.8701791594574985,
+        "mean_windows": 4.0
+      },
+      "6": {
+        "scout_missed": 17917,
+        "covered": 16863,
+        "rate": 0.9411731874755819,
+        "mean_windows": 6.0
+      },
+      "8": {
+        "scout_missed": 17917,
+        "covered": 17482,
+        "rate": 0.9757213819277781,
+        "mean_windows": 8.0
+      }
+    },
+    "coverage_min_target_fraction": 0.5,
+    "zero_budget": "Shared Scout-only control; fusion bypassed.",
+    "iso_fp_reference_fp_per_image": {
+      "tiny": 7.981751824817518,
+      "all": 16.467153284671532
+    },
+    "iso_fp_reference": "B2_T0_1280@1280",
+    "highres_pixel_ratio": "Mean over all frames of K * 320 * 320 / (native height * width); nominal area without union clipping.",
+    "canvas_policy": "One 960-square canvas for K=1/2/4, two for K=6/8. Empty slots use padding value 114.",
+    "est_gflops": "Mean FLOP-counter network forward cost per image, including Scout and all active canvases."
+  },
+  "rows": [
+    {
+      "K": 0,
+      "fusion": "CTCF",
+      "coverage": 0.0,
+      "all_ap50_95": 0.11178803719740285,
+      "tiny_ap50_95": 0.028555923382276225,
+      "tiny_ap50": 0.07878400521282836,
+      "tiny_recall": 0.13542219861922464,
+      "iso_fp_tiny_recall_ref": 0.17119683290687007,
+      "recovered": 0,
+      "lost": 0,
+      "highres_pixel_ratio": 0.0,
+      "est_gflops": 1.91073024
+    },
+    {
+      "K": 0,
+      "fusion": "NMS",
+      "coverage": 0.0,
+      "all_ap50_95": 0.11178803719740285,
+      "tiny_ap50_95": 0.028555923382276225,
+      "tiny_ap50": 0.07878400521282836,
+      "tiny_recall": 0.13542219861922464,
+      "iso_fp_tiny_recall_ref": 0.17119683290687007,
+      "recovered": 0,
+      "lost": 0,
+      "highres_pixel_ratio": 0.0,
+      "est_gflops": 1.91073024
+    },
+    {
+      "K": 1,
+      "fusion": "CTCF",
+      "coverage": 0.48813975553943184,
+      "all_ap50_95": 0.15431632418538685,
+      "tiny_ap50_95": 0.08018872348128601,
+      "tiny_ap50": 0.1905062180318068,
+      "tiny_recall": 0.3117848694056872,
+      "iso_fp_tiny_recall_ref": 0.29290783565876505,
+      "recovered": 3649,
+      "lost": 0,
+      "highres_pixel_ratio": 0.11860651262397362,
+      "est_gflops": 14.37534144
+    },
+    {
+      "K": 1,
+      "fusion": "NMS",
+      "coverage": 0.48813975553943184,
+      "all_ap50_95": 0.1635123491626039,
+      "tiny_ap50_95": 0.09207070627356685,
+      "tiny_ap50": 0.20336372421240936,
+      "tiny_recall": 0.31275044657944284,
+      "iso_fp_tiny_recall_ref": 0.31859218848066434,
+      "recovered": 3721,
+      "lost": 50,
+      "highres_pixel_ratio": 0.11860651262397362,
+      "est_gflops": 14.37534144
+    },
+    {
+      "K": 2,
+      "fusion": "CTCF",
+      "coverage": 0.6672434001227884,
+      "all_ap50_95": 0.16447480172233198,
+      "tiny_ap50_95": 0.08890628965938709,
+      "tiny_ap50": 0.21274948526647014,
+      "tiny_recall": 0.3710230290155941,
+      "iso_fp_tiny_recall_ref": 0.32544778641432914,
+      "recovered": 4877,
+      "lost": 0,
+      "highres_pixel_ratio": 0.23721302524794724,
+      "est_gflops": 14.37534144
+    },
+    {
+      "K": 2,
+      "fusion": "NMS",
+      "coverage": 0.6672434001227884,
+      "all_ap50_95": 0.17842424086517628,
+      "tiny_ap50_95": 0.1014609175842455,
+      "tiny_ap50": 0.22537237812596553,
+      "tiny_recall": 0.371698933037223,
+      "iso_fp_tiny_recall_ref": 0.357166996572201,
+      "recovered": 4944,
+      "lost": 52,
+      "highres_pixel_ratio": 0.23721302524794724,
+      "est_gflops": 14.37534144
+    },
+    {
+      "K": 4,
+      "fusion": "CTCF",
+      "coverage": 0.8701791594574985,
+      "all_ap50_95": 0.17864846742124127,
+      "tiny_ap50_95": 0.10487252536957208,
+      "tiny_ap50": 0.24864936861598755,
+      "tiny_recall": 0.44431033650364504,
+      "iso_fp_tiny_recall_ref": 0.3574083908656399,
+      "recovered": 6394,
+      "lost": 0,
+      "highres_pixel_ratio": 0.4744260504958945,
+      "est_gflops": 14.37534144
+    },
+    {
+      "K": 4,
+      "fusion": "NMS",
+      "coverage": 0.8701791594574985,
+      "all_ap50_95": 0.19321789369857972,
+      "tiny_ap50_95": 0.1192481189771119,
+      "tiny_ap50": 0.2623519922678475,
+      "tiny_recall": 0.4379858060155458,
+      "iso_fp_tiny_recall_ref": 0.39501762178342104,
+      "recovered": 6314,
+      "lost": 49,
+      "highres_pixel_ratio": 0.4744260504958945,
+      "est_gflops": 14.37534144
+    },
+    {
+      "K": 6,
+      "fusion": "CTCF",
+      "coverage": 0.9411731874755819,
+      "all_ap50_95": 0.18568575499522522,
+      "tiny_ap50_95": 0.11300088333614951,
+      "tiny_ap50": 0.2666485355205353,
+      "tiny_recall": 0.47844348959590594,
+      "iso_fp_tiny_recall_ref": 0.36754695119007386,
+      "recovered": 7099,
+      "lost": 0,
+      "highres_pixel_ratio": 0.7116390757438418,
+      "est_gflops": 26.83995264
+    },
+    {
+      "K": 6,
+      "fusion": "NMS",
+      "coverage": 0.9411731874755819,
+      "all_ap50_95": 0.20102212442954726,
+      "tiny_ap50_95": 0.12748937142992106,
+      "tiny_ap50": 0.2799492294537311,
+      "tiny_recall": 0.4690291121517887,
+      "iso_fp_tiny_recall_ref": 0.4066045478684884,
+      "recovered": 6958,
+      "lost": 54,
+      "highres_pixel_ratio": 0.7116390757438418,
+      "est_gflops": 26.83995264
+    },
+    {
+      "K": 8,
+      "fusion": "CTCF",
+      "coverage": 0.9757213819277781,
+      "all_ap50_95": 0.18902583109761287,
+      "tiny_ap50_95": 0.11788486543921967,
+      "tiny_ap50": 0.275454489996258,
+      "tiny_recall": 0.499782745135905,
+      "iso_fp_tiny_recall_ref": 0.3755129628735577,
+      "recovered": 7542,
+      "lost": 0,
+      "highres_pixel_ratio": 0.948852100991789,
+      "est_gflops": 26.83995264
+    },
+    {
+      "K": 8,
+      "fusion": "NMS",
+      "coverage": 0.9757213819277781,
+      "all_ap50_95": 0.2036760747600416,
+      "tiny_ap50_95": 0.13246494789736807,
+      "tiny_ap50": 0.2885142669707779,
+      "tiny_recall": 0.4892579539419688,
+      "iso_fp_tiny_recall_ref": 0.4137980978129677,
+      "recovered": 7374,
+      "lost": 50,
+      "highres_pixel_ratio": 0.948852100991789,
+      "est_gflops": 26.83995264
+    }
+  ]
+}

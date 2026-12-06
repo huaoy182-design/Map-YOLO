@@ -46,23 +46,28 @@ def main(a):
         tag, w, R = job["tag"], ROOT / job["weights"], job["imgsz"]
         if not w.exists() or (job["weights"].startswith("runs/stage4/training") and
                               not (w.parent.parent / "stage4_training.json").exists()):
-            print("跳过（训练未完成）", tag, flush=True)
-            continue
+            raise FileNotFoundError(f"{tag} 缺少已完成的训练权重：{w}")
+        weights_hash = sha256(w)
         folder = out_root / tag
         folder.mkdir(parents=True, exist_ok=True)
         det = None
         for split in a.splits:
             path = folder / f"{split}-{R}.pkl.gz"
+            evaluation = folder / f"evaluation-{split}-{R}.json"
+            gt = load_split(split)
+            if path.exists() and evaluation.exists() and read_json(evaluation)["weights_sha256"] != weights_hash:
+                raise ValueError(f"{path} 对应不同权重，请使用新实验名称")
             if not path.exists():
                 det = det or Stage1Detector(w, R)
-                save_preds(path, predict_split(det, load_split(split), conf=0.001, iou=0.7, max_det=1000))
-            gt = load_split(split)
+                save_preds(path, predict_split(det, gt, conf=0.001, iou=0.7, max_det=1000))
             preds = load_preds(path)
+            if set(preds) != {image["id"] for image in gt["images"]}:
+                raise ValueError(f"{path} 的预测与拆分图像不一致")
             res, objects, _ = evaluate(gt, preds, R)
             res["budgets"], res["budget_curve"] = budget_recall(gt, preds, R)
-            res["weights_sha256"] = sha256(w)
+            res["weights_sha256"] = weights_hash
             save_objects(folder / f"objects-{split}-{R}.jsonl.gz", objects)
-            save_json(folder / f"evaluation-{split}-{R}.json", res)
+            save_json(evaluation, res)
             summary.setdefault(tag, {})[split] = res
             rows += [dict(r, **{f"budget{b}_regular_plus": (res["budgets"][b] or {}).get("regular_plus")
                                 for b in BUDGETS}) for r in flat_rows(tag, split, R, res)]

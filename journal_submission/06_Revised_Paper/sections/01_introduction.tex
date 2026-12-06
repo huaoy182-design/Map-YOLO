@@ -1,0 +1,21 @@
+\section{Introduction}
+\label{sec:intro}
+\IEEEPARstart{B}{udgeted} reinspection of UAV imagery must balance detection accuracy, latency, and retention of correct first-pass detections. A low-resolution detector can scan an entire frame quickly, yet downsampling can erase the evidence for tiny objects. Larger inputs and overlapping crops preserve more detail at greater computational cost \cite{akyon2022sahi,yang2019clusdet}. A second pass also introduces candidates that can suppress existing detections or add false alarms at artificial crop borders. We study horizontal-box detection in single frames and measure retention of Scout-matched tiny objects at fixed confidence and overlap thresholds.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig1_teaser_diagnosis_and_pareto.pdf}
+\caption{Diagnosis and deployment trade-offs for budgeted reinspection. (a) The Four-Stage Loss Waterfall traces Scout misses under the Stage-3 C-8 route on validation. (b) The frozen test-dev Pareto comparison plots Iso-FP Tiny Recall at 5.43 tiny FP per image against end-to-end P90, with a 35\,ms target.}
+\label{fig:teaser}
+\end{figure*}
+
+A second pass can fail even when its crop contains the target. In the VisDrone Stage-3 C-8 route, eight crops cover 16,000 of 18,414 tiny Scout misses, yet legacy fusion recovers only 2,201. Of the 1,463 working-point crop hits lost in fusion, 86.3\% meet our signature for \emph{Ghost-Box Suicide}: a low-score Scout box overlaps a crop hit and can suppress it before the Scout box itself is removed at the working threshold. Among 12,553 added false positives, 30.8\% lie within eight pixels of an internal crop edge, and 33.6\% exhibit low intersection over union (IoU) and high intersection over smaller area (IOS) with a Scout box. These observations motivate tracking the target IDs that survive each stage, alongside AP and recall.
+
+Map-YOLO uses the same first pass to place crops and establish detections to retain. The P3 Submodular Cluster Selector ranks candidate windows by unexplained objectness. Gutter-isolated packing processes four windows in one forward. Sniper-NWD provides crop-specific detection and CTCF calibrates local evidence while protecting qualifying Scout predictions. Packing and multi-shape CUDA Graph replay address dispatch overhead, which can leave a lower-FLOP route slower than a single pass. The controlled protocol holds crop forwards fixed when testing fusion and compares rankings at equal tiny false-positive rates.
+
+The study makes three contributions.
+\begin{itemize}
+\item The \textbf{Four-Stage Loss Waterfall} identifies failures in coverage, localization, recognition, and fusion. CTCF raises Stage-3 tiny \apt{} by 48.8\%--55.4\% relative to legacy fusion without retraining. Soft CTCF-Refine v2 reduces the lost Scout matches from hard replacement by 74.3\% on validation and 78.9\% on test-dev.
+\item \textbf{Controlled selection, scale, and training comparisons} separate the positive interaction between P3 selection and mosaic zoom from the gains due to crop fine-tuning and its NWD loss. The $2\times2\times5$ factorial measures the effects of crop weights, window policy, and fusion. Frozen test-dev compares these methods with a 1280-resolution-matched single pass under paired CUDA Graph timing and scene-level resampling.
+\item \textbf{Frozen v2 deployment regimes} cover the stride-4 P234 specialist with decoupled assignment, soft coordinate refinement, and dynamic allocation on VisDrone. On 6K--8K DOTA mosaics, the frozen 512-pixel Scout offers low latency but limited tiny recall. Higher-resolution and hierarchical Scouts improve the transfer, with different AP, recall, latency, and memory trade-offs. A separate synthetic forward stress test locates single-pass allocation failures on the same GPU.
+\end{itemize}

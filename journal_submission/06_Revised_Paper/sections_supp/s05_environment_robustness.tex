@@ -1,0 +1,43 @@
+\section{Complex Environment Robustness}
+\subsection{Complex Environment Robustness}
+\label{sec:robustness}
+
+The 93-run Stage-4 robustness archive includes development and parameter analysis. The frozen comparison below tests 512-pixel Scout models on VisDrone official validation. It evaluates the baseline T0$_{512}$, augmentation-only T6, scale-adapted T2, T9 (T2 with environmental augmentation), and T8 (T9 with the C3k2-DTAB block). The study uses classwise NMS at IoU 0.70, confidence 0.25, and class-agnostic matching at IoU 0.50. Large targets have geometric-mean sides of at least 48 pixels at the 640 reference. Regular-plus includes targets at least 24 pixels at that reference. This protocol measures first-pass robustness separately from the end-to-end reinspection routes.
+
+The seven synthetic perturbations are applied to all 548 validation images at fixed severity $s=0.8$. Most transformations share the training augmentation family. Synthetic partial occlusion masks part of selected annotated boxes for evaluation only, while training uses annotation-independent masks. The natural low-light group contains 22 unchanged images with mean HSV value below 88, a threshold determined on development and parameter images. Natural occlusion uses the VisDrone annotation levels, with level 0 unoccluded, level 1 occluded by 1--50\%, and level 2 occluded by 51--80\%.
+
+\begin{table}[!t]
+\caption{Stage-4 Scout large-target recall (\%). Clean and each synthetic condition contain 898 eligible large targets. The natural rows show the large-target count in parentheses. Worst and mean summarize the seven synthetic conditions.}
+\label{tab:robustness}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\fitresultstable{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Condition & T0$_{512}$ & T6 & T2 & T9 & T8 \\
+\midrule
+Clean & 89.9 & 89.3 & 88.5 & 90.0 & 88.6 \\
+\addlinespace
+\multicolumn{6}{@{}l}{Synthetic perturbations ($s=0.8$)} \\
+Low light & 57.1 & 80.0 & 62.1 & 79.5 & 76.9 \\
+Shadow & 88.9 & 88.2 & 88.1 & 88.6 & 87.9 \\
+Haze & 75.8 & 88.9 & 78.0 & 88.9 & 88.2 \\
+Motion blur & 85.9 & 86.2 & 84.9 & 86.5 & 83.7 \\
+Noise & 70.4 & 85.7 & 73.7 & 87.5 & 85.5 \\
+Low contrast & 77.7 & 85.6 & 77.5 & 86.1 & 84.9 \\
+Partial occlusion & 75.5 & 78.2 & 74.7 & 79.5 & 77.1 \\
+Worst & 57.1 & 78.2 & 62.1 & 79.5 & 76.9 \\
+Mean & 75.9 & 84.7 & 77.0 & 85.2 & 83.5 \\
+\midrule
+\multicolumn{6}{@{}l}{Natural conditions} \\
+Low light (36) & 88.9 & 86.1 & 86.1 & 88.9 & 83.3 \\
+Occlusion 0 (627) & 95.7 & 95.4 & 94.9 & 96.3 & 95.5 \\
+Occlusion 1 (243) & 79.8 & 79.4 & 77.4 & 79.8 & 77.8 \\
+Occlusion 2 (28) & 46.4 & 39.3 & 42.9 & 35.7 & 28.6 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+T9 raises worst-case synthetic large-target recall from 57.1\% for T0$_{512}$ and 62.1\% for T2 to 79.5\%. Its synthetic mean is 85.2\%, compared with 83.5\% for T8 (Table~\ref{tab:robustness}). Severe natural occlusion remains the hardest observed condition. At level 2, T9 reaches 35.7\% large-target recall and 29.6\% regular-plus recall. Its large-target result is two matches below T2 on a cohort of just 28 large targets. The synthetic gains characterize known perturbation types at the tested severity. Severe natural occlusion and unfamiliar weather require separate evaluation.

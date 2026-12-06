@@ -1,0 +1,49 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\DeclareMathSizes{10}{10}{7}{6}
+\DeclareMathSizes{9}{9}{7}{6}
+\DeclareMathSizes{8}{8}{6}{6}
+\DeclareMathSizes{7}{7}{6}{6}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,colortbl,multirow,cite,url}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\IEEEbibitemsep}{0pt plus 0.5pt}
+\graphicspath{{figures/}}
+\newcommand{\apt}{\ensuremath{\mathrm{AP}_{50:95}}}
+\newcommand{\apfifty}{\ensuremath{\mathrm{AP}_{50}}}
+\newcommand{\iou}{\operatorname{IoU}}
+\newcommand{\ios}{\operatorname{IOS}}
+\newcommand{\braw}{\ensuremath{\mathrm{T0}_{640}@1280}}
+\newcommand{\bmatched}{\ensuremath{\mathrm{T0}_{1280}@1280}}
+\newcommand{\fitresultstable}[1]{%
+  \resizebox{\ifdim\width>.99\linewidth .99\linewidth\else\width\fi}{!}{#1}}
+
+\renewcommand{\thesection}{S-\Roman{section}}
+\renewcommand{\thetable}{S-\Roman{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\title{Supplementary Material for Map-YOLO: Diagnostic-Driven Budgeted Reinspection for Real-Time Aerial Tiny-Object Detection}
+\author{Anonymous Authors}
+
+\begin{document}
+\bstctlcite{BSTcontrol}
+\maketitle
+\noindent This supplement documents the Map-YOLO inference and execution analysis,
+the frozen ablations, deployment measurements, native DOTA transfer, Scout
+robustness, and calibration and failure analyses. In the VisDrone experiments,
+tiny targets have geometric-mean box side below 12 pixels at the 640-pixel
+reference. DOTA uses native horizontal-box area at most $32^2$ pixels squared.
+AP denotes \apt{} unless otherwise stated. Working-point metrics use confidence
+0.25 and IoU 0.50. The environmental Scout experiment specifies its matching
+protocol in Section~\ref{sec:robustness}. Iso-FP Tiny Recall maximizes recall over
+score thresholds at a shared tiny false-positive rate. The reference rates are
+7.98 per image on official validation and 5.43 on frozen test-dev, as attained
+at the working point by the resolution-matched \bmatched{} detector.
+The notation \braw{} identifies the 640-trained detector at a 1280-pixel input.
+\input{sections_supp/s01_complexity_execution}
+\input{sections_supp/s02_route_b_ablations}
+\input{sections_supp/s03_budget_resources_uncertainty}
+\input{sections_supp/s04_native_dota_transfer}
+\input{sections_supp/s05_environment_robustness}
+\input{sections_supp/s06_failures_calibration}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

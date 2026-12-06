@@ -28,6 +28,14 @@ def tiers(dets, reliable_conf, suspect_conf):
     return s >= reliable_conf, (s >= suspect_conf) & (s < reliable_conf)
 
 
+def operating_indices(dets, image_shape, *, tau_large, tau_small, split_px=24):
+    """按预测框投影到 640 的尺度选择置信度阈值。"""
+    h, w = image_shape[:2]
+    sx, sy = effective_scales(w, h, 640)
+    side = np.sqrt((dets[:, 2] - dets[:, 0]) * sx * (dets[:, 3] - dets[:, 1]) * sy)
+    return np.where(side >= split_px, dets[:, 4] >= tau_large, dets[:, 4] >= tau_small)
+
+
 def draw_mask(shape, boxes, kind="rect", shrink=0.1, image=None):
     h, w = shape[:2]
     mask = np.zeros((h, w), np.uint8)
@@ -68,25 +76,35 @@ def rle(mask):
 
 
 def build_output(dets, image_shape, imgsz, *, reliable_conf, suspect_conf, mask_kind="rect", shrink=0.1,
-                 image=None, encode=False):
+                 image=None, encode=False, operating=None):
     h, w = image_shape[:2]
     ix, iy = effective_scales(w, h, imgsz)
     rx, ry = effective_scales(w, h, 640)
     rel, sus = tiers(dets, reliable_conf, suspect_conf)
+    accept = (np.zeros(len(dets), dtype=bool) if operating is None
+              else operating_indices(dets, image_shape, **operating))
     t0 = time.perf_counter()
     mask = draw_mask(image_shape, dets[rel, :4], mask_kind, shrink, image)
     mask_ms = (time.perf_counter() - t0) * 1e3
-    rows = []
-    for d, r, s in zip(dets, rel, sus):
-        if not (r or s):
+    reliable, suspects, accepted = [], [], []
+    for d, r, s, a in zip(dets, rel, sus, accept):
+        if not (r or s or a):
             continue
         bw, bh = float(d[2] - d[0]), float(d[3] - d[1])
-        rows.append(dict(xyxy=[float(v) for v in d[:4]], class_id=int(d[5]), class_name=CLASS_NAMES[int(d[5])],
-                         confidence=float(d[4]), input_side=sqrt(bw * ix * bh * iy), ref_side=sqrt(bw * rx * bh * ry),
-                         tier="reliable" if r else "suspect"))
+        row = dict(xyxy=[float(v) for v in d[:4]], class_id=int(d[5]), class_name=CLASS_NAMES[int(d[5])],
+                   confidence=float(d[4]), input_side=sqrt(bw * ix * bh * iy), ref_side=sqrt(bw * rx * bh * ry),
+                   tier="reliable" if r else "suspect" if s else "operating_only")
+        if r:
+            reliable.append(row)
+        if s:
+            suspects.append(row)
+        if a:
+            accepted.append(row)
     out = dict(image_shape=[h, w], imgsz=imgsz, reliable_conf=reliable_conf, suspect_conf=suspect_conf,
-               mask_kind=mask_kind, detections=[x for x in rows if x["tier"] == "reliable"],
-               suspect_regions=[x for x in rows if x["tier"] == "suspect"], mask_ms=mask_ms)
+               mask_kind=mask_kind, detections=reliable, suspect_regions=suspects, mask_ms=mask_ms)
+    if operating is not None:
+        # 工作点准许低分的大框输出。其分数仍须达到可靠阈值才允许生成硬掩码。
+        out.update(operating_detections=accepted, operating_rule=operating)
     out["reliable_mask"] = rle(mask) if encode else mask
     return out
 

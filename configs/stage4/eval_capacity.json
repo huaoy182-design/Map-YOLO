@@ -1,0 +1,17 @@
+[
+ {
+  "tag": "C_n@512",
+  "weights": "runs/stage4/training/C_n/weights/last.pt",
+  "imgsz": 512
+ },
+ {
+  "tag": "C_s@512",
+  "weights": "runs/stage4/training/C_s/weights/last.pt",
+  "imgsz": 512
+ },
+ {
+  "tag": "C_m@512",
+  "weights": "runs/stage4/training/C_m/weights/last.pt",
+  "imgsz": 512
+ }
+]

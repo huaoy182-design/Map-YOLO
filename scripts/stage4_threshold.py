@@ -14,20 +14,15 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from stage4_common import load_preds, load_split, save_json  # noqa: E402
 from map_yolo.recall_metrics import false_positives, match_split, recall_at  # noqa: E402
-from map_yolo.visdrone import effective_scales  # noqa: E402
+from map_yolo.stage1_interface import operating_indices  # noqa: E402
 
 GRID = (0.05, 0.075, 0.1, 0.125, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5)
 
 
 def filt(gt, preds, tl, ts, split_px=24):
-    sizes = {im["id"]: (im["width"], im["height"]) for im in gt["images"]}
-    out = {}
-    for k, p in preds.items():
-        sx, sy = effective_scales(*sizes[k], 640)
-        side = np.sqrt((p[:, 2] - p[:, 0]) * sx * (p[:, 3] - p[:, 1]) * sy)
-        keep = np.where(side >= split_px, p[:, 4] >= tl, p[:, 4] >= ts)
-        out[k] = p[keep]
-    return out
+    shapes = {im["id"]: (im["height"], im["width"]) for im in gt["images"]}
+    return {k: p[operating_indices(p, shapes[k], tau_large=tl, tau_small=ts, split_px=split_px)]
+            for k, p in preds.items()}
 
 
 def score(gt, preds, imgsz, tl, ts):

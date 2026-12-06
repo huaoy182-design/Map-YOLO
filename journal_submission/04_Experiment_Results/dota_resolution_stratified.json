@@ -1,0 +1,2438 @@
+{
+  "metadata": {
+    "dataset": "DOTA-v1.0 validation",
+    "counts": {
+      "Mid-Res (1600-2499 px)": {
+        "images": 39,
+        "tiny_gt": 2113,
+        "scout_missed": 2069
+      },
+      "Ultra-Res (2500-4500 px)": {
+        "images": 18,
+        "tiny_gt": 277,
+        "scout_missed": 276
+      },
+      "Overall": {
+        "images": 57,
+        "tiny_gt": 2390,
+        "scout_missed": 2345
+      }
+    },
+    "per_image": [
+      {
+        "file_name": "P0007.jpg",
+        "long_side": 2137,
+        "tiny_gt": 20,
+        "scout_missed": 20,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 3.74455424
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 15.70075136
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 4,
+            "highres_pixel_ratio": 0.5145518556089105,
+            "gflops": 15.019329408
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 20,
+            "highres_pixel_ratio": 1.029103711217821,
+            "gflops": 27.483940608
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 12,
+            "covered": 20,
+            "highres_pixel_ratio": 1.5436555668267313,
+            "gflops": 64.6347264
+          }
+        }
+      },
+      {
+        "file_name": "P0060.jpg",
+        "long_side": 3499,
+        "tiny_gt": 137,
+        "scout_missed": 137,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 3.47309248
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 14.51537152
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 24,
+            "highres_pixel_ratio": 0.20783314286613117,
+            "gflops": 14.804273536
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 55,
+            "highres_pixel_ratio": 0.41566628573226233,
+            "gflops": 27.268884736
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 35,
+            "covered": 137,
+            "highres_pixel_ratio": 1.8185400000786478,
+            "gflops": 188.51795200000018
+          }
+        }
+      },
+      {
+        "file_name": "P0170.jpg",
+        "long_side": 1966,
+        "tiny_gt": 7,
+        "scout_missed": 7,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 2.93201216
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 12.17410304
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 7,
+            "highres_pixel_ratio": 0.7709225190872021,
+            "gflops": 14.37534144
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 7,
+            "highres_pixel_ratio": 1.5418450381744042,
+            "gflops": 26.83995264
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 8,
+            "covered": 7,
+            "highres_pixel_ratio": 1.5418450381744042,
+            "gflops": 43.0898176
+          }
+        }
+      },
+      {
+        "file_name": "P0331.jpg",
+        "long_side": 2478,
+        "tiny_gt": 2,
+        "scout_missed": 2,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.83654528
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 20.54057472
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 2,
+            "highres_pixel_ratio": 0.2972924323979073,
+            "gflops": 15.66685632
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 2,
+            "highres_pixel_ratio": 0.5945848647958146,
+            "gflops": 28.13146752
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 25,
+            "covered": 2,
+            "highres_pixel_ratio": 1.8580777024869208,
+            "gflops": 134.6556800000001
+          }
+        }
+      },
+      {
+        "file_name": "P0336.jpg",
+        "long_side": 2885,
+        "tiny_gt": 1,
+        "scout_missed": 1,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 2.6623936
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 11.0182144
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 1,
+            "highres_pixel_ratio": 0.4042013852482777,
+            "gflops": 14.161465216
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 1,
+            "highres_pixel_ratio": 0.8084027704965554,
+            "gflops": 26.626076416
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 18,
+            "covered": 1,
+            "highres_pixel_ratio": 1.8189062336172497,
+            "gflops": 96.95208960000005
+          }
+        }
+      },
+      {
+        "file_name": "P0347.jpg",
+        "long_side": 3420,
+        "tiny_gt": 2,
+        "scout_missed": 2,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 2.6623936
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 10.44395648
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 2,
+            "highres_pixel_ratio": 0.30689578954860997,
+            "gflops": 14.161465216
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 2,
+            "highres_pixel_ratio": 0.6137915790972199,
+            "gflops": 26.626076416
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 21,
+            "covered": 2,
+            "highres_pixel_ratio": 1.6112028951302022,
+            "gflops": 113.11077120000007
+          }
+        }
+      },
+      {
+        "file_name": "P0420.jpg",
+        "long_side": 1620,
+        "tiny_gt": 5,
+        "scout_missed": 5,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 3.74455424
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 15.70075136
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 5,
+            "highres_pixel_ratio": 0.9046136177919124,
+            "gflops": 15.019329408
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 5,
+            "highres_pixel_ratio": 1.8092272355838248,
+            "gflops": 27.483940608
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 6,
+            "covered": 5,
+            "highres_pixel_ratio": 1.3569204266878685,
+            "gflops": 32.3173632
+          }
+        }
+      },
+      {
+        "file_name": "P0526.jpg",
+        "long_side": 2302,
+        "tiny_gt": 2,
+        "scout_missed": 2,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.0166304
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 16.8959616
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 2,
+            "highres_pixel_ratio": 0.42314443006184976,
+            "gflops": 15.019329408
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 2,
+            "highres_pixel_ratio": 0.8462888601236995,
+            "gflops": 27.483940608
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 20,
+            "covered": 2,
+            "highres_pixel_ratio": 2.115722150309249,
+            "gflops": 107.72454400000007
+          }
+        }
+      },
+      {
+        "file_name": "P0665.jpg",
+        "long_side": 1680,
+        "tiny_gt": 0,
+        "scout_missed": 0,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.28932096
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 17.49725312
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 0,
+            "highres_pixel_ratio": 0.7536615882829175,
+            "gflops": 15.234778496
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 0,
+            "highres_pixel_ratio": 1.507323176565835,
+            "gflops": 27.699389696
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 12,
+            "covered": 0,
+            "highres_pixel_ratio": 2.2609847648487524,
+            "gflops": 64.6347264
+          }
+        }
+      },
+      {
+        "file_name": "P0725.jpg",
+        "long_side": 1658,
+        "tiny_gt": 0,
+        "scout_missed": 0,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 3.74455424
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 15.10683264
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 0,
+            "highres_pixel_ratio": 0.8999804447608438,
+            "gflops": 14.804273536
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 0,
+            "highres_pixel_ratio": 1.7999608895216876,
+            "gflops": 27.268884736
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 6,
+            "covered": 0,
+            "highres_pixel_ratio": 1.3499706671412657,
+            "gflops": 32.3173632
+          }
+        }
+      },
+      {
+        "file_name": "P0761.jpg",
+        "long_side": 1618,
+        "tiny_gt": 6,
+        "scout_missed": 6,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.56262592
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 19.31587328
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 6,
+            "highres_pixel_ratio": 0.7423813476686398,
+            "gflops": 15.4506208
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 6,
+            "highres_pixel_ratio": 1.4847626953372797,
+            "gflops": 27.915232
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 9,
+            "covered": 6,
+            "highres_pixel_ratio": 1.6703580322544396,
+            "gflops": 48.476044800000004
+          }
+        }
+      },
+      {
+        "file_name": "P0763.jpg",
+        "long_side": 1658,
+        "tiny_gt": 5,
+        "scout_missed": 5,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 3.74455424
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 15.10683264
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 0,
+            "highres_pixel_ratio": 0.8999804447608438,
+            "gflops": 14.804273536
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 5,
+            "highres_pixel_ratio": 1.7999608895216876,
+            "gflops": 27.268884736
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 6,
+            "covered": 5,
+            "highres_pixel_ratio": 1.3499706671412657,
+            "gflops": 32.3173632
+          }
+        }
+      },
+      {
+        "file_name": "P0764.jpg",
+        "long_side": 1658,
+        "tiny_gt": 1,
+        "scout_missed": 1,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 3.74455424
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 15.10683264
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 1,
+            "highres_pixel_ratio": 0.8999804447608438,
+            "gflops": 14.804273536
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 1,
+            "highres_pixel_ratio": 1.7999608895216876,
+            "gflops": 27.268884736
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 6,
+            "covered": 1,
+            "highres_pixel_ratio": 1.3499706671412657,
+            "gflops": 32.3173632
+          }
+        }
+      },
+      {
+        "file_name": "P0795.jpg",
+        "long_side": 2437,
+        "tiny_gt": 8,
+        "scout_missed": 8,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.0166304
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 16.8959616
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 1,
+            "highres_pixel_ratio": 0.3785484294306617,
+            "gflops": 15.019329408
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 5,
+            "highres_pixel_ratio": 0.7570968588613234,
+            "gflops": 27.483940608
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 20,
+            "covered": 8,
+            "highres_pixel_ratio": 1.8927421471533084,
+            "gflops": 107.72454400000007
+          }
+        }
+      },
+      {
+        "file_name": "P0833.jpg",
+        "long_side": 1641,
+        "tiny_gt": 11,
+        "scout_missed": 9,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.0166304
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 16.29712768
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 9,
+            "highres_pixel_ratio": 0.8614457292871043,
+            "gflops": 15.019329408
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 9,
+            "highres_pixel_ratio": 1.7228914585742086,
+            "gflops": 27.483940608
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 9,
+            "covered": 9,
+            "highres_pixel_ratio": 1.9382528908959846,
+            "gflops": 48.476044800000004
+          }
+        }
+      },
+      {
+        "file_name": "P0882.jpg",
+        "long_side": 2383,
+        "tiny_gt": 46,
+        "scout_missed": 46,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 2.39338944
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 9.30281344
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 46,
+            "highres_pixel_ratio": 0.6889145475171913,
+            "gflops": 13.947982208
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 46,
+            "highres_pixel_ratio": 1.3778290950343826,
+            "gflops": 26.412593408
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 10,
+            "covered": 46,
+            "highres_pixel_ratio": 1.7222863687929784,
+            "gflops": 53.862272000000004
+          }
+        }
+      },
+      {
+        "file_name": "P0887.jpg",
+        "long_side": 2764,
+        "tiny_gt": 11,
+        "scout_missed": 11,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.28932096
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 17.49725312
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 2,
+            "highres_pixel_ratio": 0.2828073043824085,
+            "gflops": 15.234778496
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 4,
+            "highres_pixel_ratio": 0.565614608764817,
+            "gflops": 27.699389696
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 24,
+            "covered": 11,
+            "highres_pixel_ratio": 1.696843826294451,
+            "gflops": 129.2694528000001
+          }
+        }
+      },
+      {
+        "file_name": "P0964.jpg",
+        "long_side": 3498,
+        "tiny_gt": 1,
+        "scout_missed": 1,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 1.85722432
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 7.60953088
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 1,
+            "highres_pixel_ratio": 0.40693478065410593,
+            "gflops": 13.734892416000001
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 1,
+            "highres_pixel_ratio": 0.8138695613082119,
+            "gflops": 26.199503616
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 14,
+            "covered": 1,
+            "highres_pixel_ratio": 1.4242717322893708,
+            "gflops": 75.40718080000002
+          }
+        }
+      },
+      {
+        "file_name": "P0968.jpg",
+        "long_side": 2233,
+        "tiny_gt": 1,
+        "scout_missed": 1,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 2.12499968
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 8.73592832
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 1,
+            "highres_pixel_ratio": 0.8492146423180906,
+            "gflops": 13.947982208
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 1,
+            "highres_pixel_ratio": 1.6984292846361813,
+            "gflops": 26.412593408
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 10,
+            "covered": 1,
+            "highres_pixel_ratio": 2.1230366057952264,
+            "gflops": 53.862272000000004
+          }
+        }
+      },
+      {
+        "file_name": "P0970.jpg",
+        "long_side": 4275,
+        "tiny_gt": 0,
+        "scout_missed": 0,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 1.59006336
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 5.93836672
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 0,
+            "highres_pixel_ratio": 0.3361854929721966,
+            "gflops": 13.52219584
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 0,
+            "highres_pixel_ratio": 0.6723709859443932,
+            "gflops": 25.986807040000002
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 18,
+            "covered": 0,
+            "highres_pixel_ratio": 1.5128347183748845,
+            "gflops": 96.95208960000005
+          }
+        }
+      },
+      {
+        "file_name": "P0977.jpg",
+        "long_side": 2217,
+        "tiny_gt": 0,
+        "scout_missed": 0,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 5.11107904
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 21.77510656
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 0,
+            "highres_pixel_ratio": 0.35996916182156175,
+            "gflops": 15.66685632
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 0,
+            "highres_pixel_ratio": 0.7199383236431235,
+            "gflops": 28.13146752
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 20,
+            "covered": 0,
+            "highres_pixel_ratio": 1.7998458091078087,
+            "gflops": 107.72454400000007
+          }
+        }
+      },
+      {
+        "file_name": "P1088.jpg",
+        "long_side": 1903,
+        "tiny_gt": 8,
+        "scout_missed": 8,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.56262592
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 19.31587328
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 8,
+            "highres_pixel_ratio": 0.5384342618235188,
+            "gflops": 15.4506208
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 8,
+            "highres_pixel_ratio": 1.0768685236470377,
+            "gflops": 27.915232
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 12,
+            "covered": 8,
+            "highres_pixel_ratio": 1.6153027854705566,
+            "gflops": 64.6347264
+          }
+        }
+      },
+      {
+        "file_name": "P1434.jpg",
+        "long_side": 2006,
+        "tiny_gt": 6,
+        "scout_missed": 6,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 5.3862272
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 22.39605888
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 6,
+            "highres_pixel_ratio": 0.4265011753251993,
+            "gflops": 15.883485056
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 6,
+            "highres_pixel_ratio": 0.8530023506503986,
+            "gflops": 28.348096255999998
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 16,
+            "covered": 6,
+            "highres_pixel_ratio": 1.7060047013007973,
+            "gflops": 86.17963520000004
+          }
+        }
+      },
+      {
+        "file_name": "P1476.jpg",
+        "long_side": 2525,
+        "tiny_gt": 0,
+        "scout_missed": 0,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.56262592
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 18.70720896
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 0,
+            "highres_pixel_ratio": 0.31916934930089175,
+            "gflops": 15.234778496
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 0,
+            "highres_pixel_ratio": 0.6383386986017835,
+            "gflops": 27.699389696
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 20,
+            "covered": 0,
+            "highres_pixel_ratio": 1.5958467465044586,
+            "gflops": 107.72454400000007
+          }
+        }
+      },
+      {
+        "file_name": "P1478.jpg",
+        "long_side": 1986,
+        "tiny_gt": 1261,
+        "scout_missed": 1249,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 5.11107904
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 21.77510656
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 826,
+            "highres_pixel_ratio": 0.43951775373807384,
+            "gflops": 15.883485056
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 1170,
+            "highres_pixel_ratio": 0.8790355074761477,
+            "gflops": 28.348096255999998
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 16,
+            "covered": 1249,
+            "highres_pixel_ratio": 1.7580710149522953,
+            "gflops": 86.17963520000004
+          }
+        }
+      },
+      {
+        "file_name": "P1512.jpg",
+        "long_side": 1741,
+        "tiny_gt": 48,
+        "scout_missed": 43,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 5.3862272
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 23.0194688
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 43,
+            "highres_pixel_ratio": 0.548408130257642,
+            "gflops": 15.883485056
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 43,
+            "highres_pixel_ratio": 1.096816260515284,
+            "gflops": 28.348096255999998
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 16,
+            "covered": 43,
+            "highres_pixel_ratio": 2.193632521030568,
+            "gflops": 86.17963520000004
+          }
+        }
+      },
+      {
+        "file_name": "P1513.jpg",
+        "long_side": 4138,
+        "tiny_gt": 55,
+        "scout_missed": 55,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 3.47309248
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 14.51537152
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 7,
+            "highres_pixel_ratio": 0.14929866804884573,
+            "gflops": 14.804273536
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 20,
+            "highres_pixel_ratio": 0.29859733609769146,
+            "gflops": 27.268884736
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 40,
+            "covered": 55,
+            "highres_pixel_ratio": 1.4929866804884575,
+            "gflops": 215.44908800000022
+          }
+        }
+      },
+      {
+        "file_name": "P1786.jpg",
+        "long_side": 3667,
+        "tiny_gt": 1,
+        "scout_missed": 1,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 5.11107904
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 21.15661184
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 1,
+            "highres_pixel_ratio": 0.13405212896528268,
+            "gflops": 15.66685632
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 1,
+            "highres_pixel_ratio": 0.26810425793056536,
+            "gflops": 28.13146752
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 49,
+            "covered": 1,
+            "highres_pixel_ratio": 1.6421385798247128,
+            "gflops": 263.92513280000026
+          }
+        }
+      },
+      {
+        "file_name": "P1829.jpg",
+        "long_side": 1785,
+        "tiny_gt": 4,
+        "scout_missed": 2,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.28932096
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 18.10100224
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 0,
+            "highres_pixel_ratio": 0.642766910685843,
+            "gflops": 15.234778496
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 2,
+            "highres_pixel_ratio": 1.285533821371686,
+            "gflops": 27.699389696
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 12,
+            "covered": 2,
+            "highres_pixel_ratio": 1.928300732057529,
+            "gflops": 64.6347264
+          }
+        }
+      },
+      {
+        "file_name": "P1860.jpg",
+        "long_side": 1956,
+        "tiny_gt": 5,
+        "scout_missed": 5,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.83654528
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 20.54057472
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 5,
+            "highres_pixel_ratio": 0.48194925883828577,
+            "gflops": 15.66685632
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 5,
+            "highres_pixel_ratio": 0.9638985176765715,
+            "gflops": 28.13146752
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 16,
+            "covered": 5,
+            "highres_pixel_ratio": 1.927797035353143,
+            "gflops": 86.17963520000004
+          }
+        }
+      },
+      {
+        "file_name": "P1903.jpg",
+        "long_side": 1946,
+        "tiny_gt": 10,
+        "scout_missed": 10,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 3.74455424
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 15.10683264
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 9,
+            "highres_pixel_ratio": 0.6536740439059577,
+            "gflops": 14.804273536
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 10,
+            "highres_pixel_ratio": 1.3073480878119155,
+            "gflops": 27.268884736
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 12,
+            "covered": 10,
+            "highres_pixel_ratio": 1.9610221317178733,
+            "gflops": 64.6347264
+          }
+        }
+      },
+      {
+        "file_name": "P1957.jpg",
+        "long_side": 1733,
+        "tiny_gt": 1,
+        "scout_missed": 1,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 5.11107904
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 21.77510656
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 1,
+            "highres_pixel_ratio": 0.5761197924083981,
+            "gflops": 15.883485056
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 1,
+            "highres_pixel_ratio": 1.1522395848167961,
+            "gflops": 28.348096255999998
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 12,
+            "covered": 1,
+            "highres_pixel_ratio": 1.7283593772251942,
+            "gflops": 64.6347264
+          }
+        }
+      },
+      {
+        "file_name": "P1960.jpg",
+        "long_side": 1602,
+        "tiny_gt": 1,
+        "scout_missed": 1,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 5.11107904
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 21.77510656
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 1,
+            "highres_pixel_ratio": 0.6891654973062648,
+            "gflops": 15.66685632
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 1,
+            "highres_pixel_ratio": 1.3783309946125295,
+            "gflops": 28.13146752
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 9,
+            "covered": 1,
+            "highres_pixel_ratio": 1.5506223689390957,
+            "gflops": 48.476044800000004
+          }
+        }
+      },
+      {
+        "file_name": "P1973.jpg",
+        "long_side": 2003,
+        "tiny_gt": 0,
+        "scout_missed": 0,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.56262592
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 19.31587328
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 0,
+            "highres_pixel_ratio": 0.4842942808995506,
+            "gflops": 15.4506208
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 0,
+            "highres_pixel_ratio": 0.9685885617991012,
+            "gflops": 27.915232
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 16,
+            "covered": 0,
+            "highres_pixel_ratio": 1.9371771235982025,
+            "gflops": 86.17963520000004
+          }
+        }
+      },
+      {
+        "file_name": "P1982.jpg",
+        "long_side": 1947,
+        "tiny_gt": 14,
+        "scout_missed": 13,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 5.3862272
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 23.0194688
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 12,
+            "highres_pixel_ratio": 0.43578443459070865,
+            "gflops": 15.883485056
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 13,
+            "highres_pixel_ratio": 0.8715688691814173,
+            "gflops": 28.348096255999998
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 16,
+            "covered": 13,
+            "highres_pixel_ratio": 1.7431377383628346,
+            "gflops": 86.17963520000004
+          }
+        }
+      },
+      {
+        "file_name": "P1992.jpg",
+        "long_side": 1818,
+        "tiny_gt": 296,
+        "scout_missed": 296,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 3.47309248
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 14.51537152
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 264,
+            "highres_pixel_ratio": 0.7755680903718599,
+            "gflops": 14.804273536
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 293,
+            "highres_pixel_ratio": 1.5511361807437198,
+            "gflops": 27.268884736
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 12,
+            "covered": 296,
+            "highres_pixel_ratio": 2.3267042711155796,
+            "gflops": 64.6347264
+          }
+        }
+      },
+      {
+        "file_name": "P1995.jpg",
+        "long_side": 2145,
+        "tiny_gt": 15,
+        "scout_missed": 15,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 2.93201216
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 11.59492992
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 11,
+            "highres_pixel_ratio": 0.6975551085140126,
+            "gflops": 14.37534144
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 15,
+            "highres_pixel_ratio": 1.3951102170280252,
+            "gflops": 26.83995264
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 8,
+            "covered": 15,
+            "highres_pixel_ratio": 1.3951102170280252,
+            "gflops": 43.0898176
+          }
+        }
+      },
+      {
+        "file_name": "P2003.jpg",
+        "long_side": 1785,
+        "tiny_gt": 15,
+        "scout_missed": 12,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 3.74455424
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 15.10683264
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 11,
+            "highres_pixel_ratio": 0.7732697122656982,
+            "gflops": 14.804273536
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 11,
+            "highres_pixel_ratio": 1.5465394245313964,
+            "gflops": 27.268884736
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 12,
+            "covered": 12,
+            "highres_pixel_ratio": 2.3198091367970948,
+            "gflops": 64.6347264
+          }
+        }
+      },
+      {
+        "file_name": "P2027.jpg",
+        "long_side": 2176,
+        "tiny_gt": 16,
+        "scout_missed": 15,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 2.93201216
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 12.17410304
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 15,
+            "highres_pixel_ratio": 0.6535947712418301,
+            "gflops": 14.37534144
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 15,
+            "highres_pixel_ratio": 1.3071895424836601,
+            "gflops": 26.83995264
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 8,
+            "covered": 15,
+            "highres_pixel_ratio": 1.3071895424836601,
+            "gflops": 43.0898176
+          }
+        }
+      },
+      {
+        "file_name": "P2093.jpg",
+        "long_side": 1674,
+        "tiny_gt": 2,
+        "scout_missed": 2,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.28932096
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 17.49725312
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 2,
+            "highres_pixel_ratio": 0.7546133942035154,
+            "gflops": 15.234778496
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 2,
+            "highres_pixel_ratio": 1.5092267884070307,
+            "gflops": 27.699389696
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 12,
+            "covered": 2,
+            "highres_pixel_ratio": 2.263840182610546,
+            "gflops": 64.6347264
+          }
+        }
+      },
+      {
+        "file_name": "P2181.jpg",
+        "long_side": 3046,
+        "tiny_gt": 3,
+        "scout_missed": 3,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.28932096
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 18.10100224
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 3,
+            "highres_pixel_ratio": 0.22098839433264042,
+            "gflops": 15.234778496
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 3,
+            "highres_pixel_ratio": 0.44197678866528084,
+            "gflops": 27.699389696
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 30,
+            "covered": 3,
+            "highres_pixel_ratio": 1.657412957494803,
+            "gflops": 161.58681600000014
+          }
+        }
+      },
+      {
+        "file_name": "P2197.jpg",
+        "long_side": 2249,
+        "tiny_gt": 29,
+        "scout_missed": 29,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.28932096
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 17.49725312
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 25,
+            "highres_pixel_ratio": 0.4313212292760337,
+            "gflops": 15.234778496
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 25,
+            "highres_pixel_ratio": 0.8626424585520674,
+            "gflops": 27.699389696
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 20,
+            "covered": 29,
+            "highres_pixel_ratio": 2.156606146380169,
+            "gflops": 107.72454400000007
+          }
+        }
+      },
+      {
+        "file_name": "P2231.jpg",
+        "long_side": 2163,
+        "tiny_gt": 2,
+        "scout_missed": 2,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.28932096
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 18.10100224
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 2,
+            "highres_pixel_ratio": 0.43911100390627616,
+            "gflops": 15.234778496
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 2,
+            "highres_pixel_ratio": 0.8782220078125523,
+            "gflops": 27.699389696
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 16,
+            "covered": 2,
+            "highres_pixel_ratio": 1.7564440156251047,
+            "gflops": 86.17963520000004
+          }
+        }
+      },
+      {
+        "file_name": "P2242.jpg",
+        "long_side": 2799,
+        "tiny_gt": 2,
+        "scout_missed": 2,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 2.39338944
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 9.30281344
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 2,
+            "highres_pixel_ratio": 0.5020170766697492,
+            "gflops": 13.947982208
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 2,
+            "highres_pixel_ratio": 1.0040341533394983,
+            "gflops": 26.412593408
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 18,
+            "covered": 2,
+            "highres_pixel_ratio": 2.259076845013871,
+            "gflops": 96.95208960000005
+          }
+        }
+      },
+      {
+        "file_name": "P2570.jpg",
+        "long_side": 1799,
+        "tiny_gt": 11,
+        "scout_missed": 11,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.56262592
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 18.70720896
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 11,
+            "highres_pixel_ratio": 0.621657462336869,
+            "gflops": 15.4506208
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 11,
+            "highres_pixel_ratio": 1.243314924673738,
+            "gflops": 27.915232
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 12,
+            "covered": 11,
+            "highres_pixel_ratio": 1.864972387010607,
+            "gflops": 64.6347264
+          }
+        }
+      },
+      {
+        "file_name": "P2582.jpg",
+        "long_side": 1749,
+        "tiny_gt": 26,
+        "scout_missed": 26,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 5.3862272
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 22.39605888
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 6,
+            "highres_pixel_ratio": 0.5516866107572155,
+            "gflops": 15.883485056
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 26,
+            "highres_pixel_ratio": 1.103373221514431,
+            "gflops": 28.348096255999998
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 16,
+            "covered": 26,
+            "highres_pixel_ratio": 2.206746443028862,
+            "gflops": 86.17963520000004
+          }
+        }
+      },
+      {
+        "file_name": "P2587.jpg",
+        "long_side": 2882,
+        "tiny_gt": 3,
+        "scout_missed": 2,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.0166304
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 16.29712768
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 2,
+            "highres_pixel_ratio": 0.2754331886233182,
+            "gflops": 15.019329408
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 2,
+            "highres_pixel_ratio": 0.5508663772466365,
+            "gflops": 27.483940608
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 24,
+            "covered": 2,
+            "highres_pixel_ratio": 1.6525991317399094,
+            "gflops": 129.2694528000001
+          }
+        }
+      },
+      {
+        "file_name": "P2598.jpg",
+        "long_side": 2356,
+        "tiny_gt": 14,
+        "scout_missed": 9,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.83654528
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 19.9269952
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 9,
+            "highres_pixel_ratio": 0.3385666792857698,
+            "gflops": 15.4506208
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 9,
+            "highres_pixel_ratio": 0.6771333585715396,
+            "gflops": 27.915232
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 20,
+            "covered": 9,
+            "highres_pixel_ratio": 1.692833396428849,
+            "gflops": 107.72454400000007
+          }
+        }
+      },
+      {
+        "file_name": "P2608.jpg",
+        "long_side": 2451,
+        "tiny_gt": 108,
+        "scout_missed": 98,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.83654528
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 19.9269952
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 91,
+            "highres_pixel_ratio": 0.32045151117218673,
+            "gflops": 15.4506208
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 93,
+            "highres_pixel_ratio": 0.6409030223443735,
+            "gflops": 27.915232
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 20,
+            "covered": 98,
+            "highres_pixel_ratio": 1.6022575558609338,
+            "gflops": 107.72454400000007
+          }
+        }
+      },
+      {
+        "file_name": "P2610.jpg",
+        "long_side": 2407,
+        "tiny_gt": 72,
+        "scout_missed": 69,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.28932096
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 17.49725312
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 54,
+            "highres_pixel_ratio": 0.37033805553533783,
+            "gflops": 15.234778496
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 68,
+            "highres_pixel_ratio": 0.7406761110706757,
+            "gflops": 27.699389696
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 20,
+            "covered": 69,
+            "highres_pixel_ratio": 1.8516902776766893,
+            "gflops": 107.72454400000007
+          }
+        }
+      },
+      {
+        "file_name": "P2625.jpg",
+        "long_side": 4283,
+        "tiny_gt": 0,
+        "scout_missed": 0,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 3.20224512
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 13.33982208
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 0,
+            "highres_pixel_ratio": 0.15042689967901154,
+            "gflops": 14.58961088
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 0,
+            "highres_pixel_ratio": 0.3008537993580231,
+            "gflops": 27.054222080000002
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 45,
+            "covered": 0,
+            "highres_pixel_ratio": 1.6923026213888799,
+            "gflops": 242.38022400000025
+          }
+        }
+      },
+      {
+        "file_name": "P2630.jpg",
+        "long_side": 1830,
+        "tiny_gt": 35,
+        "scout_missed": 35,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.28932096
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 17.49725312
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 30,
+            "highres_pixel_ratio": 0.6413327696619537,
+            "gflops": 15.234778496
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 34,
+            "highres_pixel_ratio": 1.2826655393239075,
+            "gflops": 27.699389696
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 12,
+            "covered": 35,
+            "highres_pixel_ratio": 1.9239983089858612,
+            "gflops": 64.6347264
+          }
+        }
+      },
+      {
+        "file_name": "P2709.jpg",
+        "long_side": 2990,
+        "tiny_gt": 3,
+        "scout_missed": 3,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 4.56262592
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 18.70720896
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 0,
+            "highres_pixel_ratio": 0.22699248807818384,
+            "gflops": 15.234778496
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 2,
+            "highres_pixel_ratio": 0.4539849761563677,
+            "gflops": 27.699389696
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 30,
+            "covered": 3,
+            "highres_pixel_ratio": 1.7024436605863789,
+            "gflops": 161.58681600000014
+          }
+        }
+      },
+      {
+        "file_name": "P2733.jpg",
+        "long_side": 2827,
+        "tiny_gt": 10,
+        "scout_missed": 10,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 5.11107904
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 21.15661184
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 0,
+            "highres_pixel_ratio": 0.2218814310268896,
+            "gflops": 15.66685632
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 2,
+            "highres_pixel_ratio": 0.4437628620537792,
+            "gflops": 28.13146752
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 30,
+            "covered": 10,
+            "highres_pixel_ratio": 1.6641107327016718,
+            "gflops": 161.58681600000014
+          }
+        }
+      },
+      {
+        "file_name": "P2754.jpg",
+        "long_side": 3722,
+        "tiny_gt": 31,
+        "scout_missed": 31,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 5.11107904
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 21.77510656
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 2,
+            "highres_pixel_ratio": 0.12733394399327144,
+            "gflops": 15.66685632
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 10,
+            "highres_pixel_ratio": 0.2546678879865429,
+            "gflops": 28.13146752
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 56,
+            "covered": 31,
+            "highres_pixel_ratio": 1.7826752159058001,
+            "gflops": 301.6287232000003
+          }
+        }
+      },
+      {
+        "file_name": "P2781.jpg",
+        "long_side": 3555,
+        "tiny_gt": 4,
+        "scout_missed": 4,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 3.47309248
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 13.926368
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 0,
+            "highres_pixel_ratio": 0.20844505257881416,
+            "gflops": 14.58961088
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 4,
+            "highres_pixel_ratio": 0.4168901051576283,
+            "gflops": 27.054222080000002
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 35,
+            "covered": 4,
+            "highres_pixel_ratio": 1.8238942100646238,
+            "gflops": 188.51795200000018
+          }
+        }
+      },
+      {
+        "file_name": "P2794.jpg",
+        "long_side": 4441,
+        "tiny_gt": 13,
+        "scout_missed": 13,
+        "methods": {
+          "Full-640": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 0.0,
+            "gflops": 5.3862272
+          },
+          "Full-1280": {
+            "windows": 0,
+            "covered": 0,
+            "highres_pixel_ratio": 1.0,
+            "gflops": 23.0194688
+          },
+          "RB8 (640 px, K=4)": {
+            "windows": 4,
+            "covered": 8,
+            "highres_pixel_ratio": 0.08399952586205128,
+            "gflops": 15.883485056
+          },
+          "RB8 (640 px, K=8)": {
+            "windows": 8,
+            "covered": 10,
+            "highres_pixel_ratio": 0.16799905172410257,
+            "gflops": 28.348096255999998
+          },
+          "Full SAHI-640 / NMS": {
+            "windows": 81,
+            "covered": 13,
+            "highres_pixel_ratio": 1.7009903987065385,
+            "gflops": 436.2844032000005
+          }
+        }
+      }
+    ],
+    "highres_pixel_ratio": "Mean per-image nominal source-window area / native frame area; overlapping windows count once per pass. Whole-frame 1280 input counts as one frame, and ordinary whole-frame 512/640 inputs count as zero. Network padding and resampling are excluded.",
+    "route_b_freeze_sha256": "dea28d3040be8528b7f4be645070aa805d8b8f887f69c2f4c7e68f0152ea4e15",
+    "weights_sha256": {
+      "T0_640": "6b13ba07dc28e87fc8c4c14a9a7b926e4d206f6527a4dc127ebd047e4a3a7b66",
+      "T10": "7723f67dcc371ef5210d535a10354c47be211dcd7d82354081b42856699f383a",
+      "SniperNWD": "46dd5f37970bd9a20fdfc3747ff085b9222604184ff00ced16e271398256bec5"
+    },
+    "sniper_seed": 42,
+    "environment": {
+      "device": "cuda:0",
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "torch": "2.15.0+cu132",
+      "cuda": "13.2",
+      "half": false
+    },
+    "full_1280_checkpoint": "T0_640",
+    "work_conf": 0.25,
+    "work_iou": 0.5,
+    "tiny_native_hbb_area_max": 1024.0,
+    "coverage_min_target_fraction": 0.5,
+    "gflops": "Mean actual network forward shapes over every image in the tier; excludes coverage-only Scout replay."
+  },
+  "rows": [
+    {
+      "tier": "Mid-Res (1600-2499 px)",
+      "method": "Full-640",
+      "images": 39,
+      "tiny_gt": 2113,
+      "mean_long_side": 1971.6923076923076,
+      "windows": 0,
+      "coverage": 0.0,
+      "all_ap50_95": 0.07467294339789106,
+      "tiny_ap50_95": 0.03521157782784787,
+      "tiny_ap50": 0.10297926831093213,
+      "tiny_recall": 0.06341694273544723,
+      "highres_pixel_ratio": 0.0,
+      "gflops": 4.222062703589744
+    },
+    {
+      "tier": "Mid-Res (1600-2499 px)",
+      "method": "Full-1280",
+      "images": 39,
+      "tiny_gt": 2113,
+      "mean_long_side": 1971.6923076923076,
+      "windows": 0,
+      "coverage": 0.0,
+      "all_ap50_95": 0.2194687861768811,
+      "tiny_ap50_95": 0.21232049281347748,
+      "tiny_ap50": 0.4184509211626924,
+      "tiny_recall": 0.4406057737813535,
+      "highres_pixel_ratio": 1.0,
+      "gflops": 17.55722272820513
+    },
+    {
+      "tier": "Mid-Res (1600-2499 px)",
+      "method": "RB8 (640 px, K=4)",
+      "images": 39,
+      "tiny_gt": 2113,
+      "mean_long_side": 1971.6923076923076,
+      "windows": 4,
+      "coverage": 0.7375543740937651,
+      "all_ap50_95": 0.14455946491574784,
+      "tiny_ap50_95": 0.15560964794590534,
+      "tiny_ap50": 0.35277207317330656,
+      "tiny_recall": 0.3592049219119735,
+      "highres_pixel_ratio": 0.6033406044580636,
+      "gflops": 15.186148381538462
+    },
+    {
+      "tier": "Mid-Res (1600-2499 px)",
+      "method": "RB8 (640 px, K=8)",
+      "images": 39,
+      "tiny_gt": 2113,
+      "mean_long_side": 1971.6923076923076,
+      "windows": 8,
+      "coverage": 0.9531174480425326,
+      "all_ap50_95": 0.16945353293968618,
+      "tiny_ap50_95": 0.19093238917315303,
+      "tiny_ap50": 0.4121483035101826,
+      "tiny_recall": 0.4344533838144818,
+      "highres_pixel_ratio": 1.2066812089161272,
+      "gflops": 27.650759581538463
+    },
+    {
+      "tier": "Mid-Res (1600-2499 px)",
+      "method": "Full SAHI-640 / NMS",
+      "images": 39,
+      "tiny_gt": 2113,
+      "mean_long_side": 1971.6923076923076,
+      "windows": 13.333333333333334,
+      "coverage": 1.0,
+      "all_ap50_95": 0.2505651014162365,
+      "tiny_ap50_95": 0.25842884401356847,
+      "tiny_ap50": 0.47606044374545364,
+      "tiny_recall": 0.5754850922858495,
+      "highres_pixel_ratio": 1.810032536302501,
+      "gflops": 71.81636266666669
+    },
+    {
+      "tier": "Ultra-Res (2500-4500 px)",
+      "method": "Full-640",
+      "images": 18,
+      "tiny_gt": 277,
+      "mean_long_side": 3400.8888888888887,
+      "windows": 0,
+      "coverage": 0.0,
+      "all_ap50_95": 0.02946986458047558,
+      "tiny_ap50_95": 0.0023212716917991746,
+      "tiny_ap50": 0.011600111417791395,
+      "tiny_recall": 0.007220216606498195,
+      "highres_pixel_ratio": 0.0,
+      "gflops": 3.7348319644444445
+    },
+    {
+      "tier": "Ultra-Res (2500-4500 px)",
+      "method": "Full-1280",
+      "images": 18,
+      "tiny_gt": 277,
+      "mean_long_side": 3400.8888888888887,
+      "windows": 0,
+      "coverage": 0.0,
+      "all_ap50_95": 0.08975703280122206,
+      "tiny_ap50_95": 0.03958990463181769,
+      "tiny_ap50": 0.1004519949049229,
+      "tiny_recall": 0.10830324909747292,
+      "highres_pixel_ratio": 1.0,
+      "gflops": 15.390411946666667
+    },
+    {
+      "tier": "Ultra-Res (2500-4500 px)",
+      "method": "RB8 (640 px, K=4)",
+      "images": 18,
+      "tiny_gt": 277,
+      "mean_long_side": 3400.8888888888887,
+      "windows": 4,
+      "coverage": 0.19927536231884058,
+      "all_ap50_95": 0.06931829216173034,
+      "tiny_ap50_95": 0.014915434332187977,
+      "tiny_ap50": 0.040619504027911084,
+      "tiny_recall": 0.07942238267148015,
+      "highres_pixel_ratio": 0.2536053357128155,
+      "gflops": 14.842125952
+    },
+    {
+      "tier": "Ultra-Res (2500-4500 px)",
+      "method": "RB8 (640 px, K=8)",
+      "images": 18,
+      "tiny_gt": 277,
+      "mean_long_side": 3400.8888888888887,
+      "windows": 8,
+      "coverage": 0.4311594202898551,
+      "all_ap50_95": 0.09190243312708864,
+      "tiny_ap50_95": 0.03343769487197122,
+      "tiny_ap50": 0.08692026728842352,
+      "tiny_recall": 0.1588447653429603,
+      "highres_pixel_ratio": 0.507210671425631,
+      "gflops": 27.306737152
+    },
+    {
+      "tier": "Ultra-Res (2500-4500 px)",
+      "method": "Full SAHI-640 / NMS",
+      "images": 18,
+      "tiny_gt": 277,
+      "mean_long_side": 3400.8888888888887,
+      "windows": 32.666666666666664,
+      "coverage": 1.0,
+      "all_ap50_95": 0.18129787267512004,
+      "tiny_ap50_95": 0.11304253369785104,
+      "tiny_ap50": 0.2411399802387236,
+      "tiny_recall": 0.6101083032490975,
+      "highres_pixel_ratio": 1.6971709547891618,
+      "gflops": 175.95008853333348
+    },
+    {
+      "tier": "Overall",
+      "method": "Full-640",
+      "images": 57,
+      "tiny_gt": 2390,
+      "mean_long_side": 2423.0175438596493,
+      "windows": 0,
+      "coverage": 0.0,
+      "all_ap50_95": 0.06408816279367938,
+      "tiny_ap50_95": 0.031268863675246436,
+      "tiny_ap50": 0.08944748157653745,
+      "tiny_recall": 0.05690376569037657,
+      "highres_pixel_ratio": 0.0,
+      "gflops": 4.068200364912281
+    },
+    {
+      "tier": "Overall",
+      "method": "Full-1280",
+      "images": 57,
+      "tiny_gt": 2390,
+      "mean_long_side": 2423.0175438596493,
+      "windows": 0,
+      "coverage": 0.0,
+      "all_ap50_95": 0.1898146631038727,
+      "tiny_ap50_95": 0.19264683467387908,
+      "tiny_ap50": 0.38344868396060144,
+      "tiny_recall": 0.402092050209205,
+      "highres_pixel_ratio": 1.0,
+      "gflops": 16.872966691929825
+    },
+    {
+      "tier": "Overall",
+      "method": "RB8 (640 px, K=4)",
+      "images": 57,
+      "tiny_gt": 2390,
+      "mean_long_side": 2423.0175438596493,
+      "windows": 4,
+      "coverage": 0.6742004264392324,
+      "all_ap50_95": 0.12661027198463407,
+      "tiny_ap50_95": 0.1391227765097122,
+      "tiny_ap50": 0.31631357221709366,
+      "tiny_recall": 0.3267782426778243,
+      "highres_pixel_ratio": 0.4928978880121958,
+      "gflops": 15.077509719578948
+    },
+    {
+      "tier": "Overall",
+      "method": "RB8 (640 px, K=8)",
+      "images": 57,
+      "tiny_gt": 2390,
+      "mean_long_side": 2423.0175438596493,
+      "windows": 8,
+      "coverage": 0.8916844349680171,
+      "all_ap50_95": 0.1519822018013375,
+      "tiny_ap50_95": 0.17340268121529606,
+      "tiny_ap50": 0.3745083416874854,
+      "tiny_recall": 0.40251046025104603,
+      "highres_pixel_ratio": 0.9857957760243916,
+      "gflops": 27.54212091957895
+    },
+    {
+      "tier": "Overall",
+      "method": "Full SAHI-640 / NMS",
+      "images": 57,
+      "tiny_gt": 2390,
+      "mean_long_side": 2423.0175438596493,
+      "windows": 19.43859649122807,
+      "coverage": 1.0,
+      "all_ap50_95": 0.23295656920669586,
+      "tiny_ap50_95": 0.2363223343760875,
+      "tiny_ap50": 0.43895879394592585,
+      "tiny_recall": 0.5794979079497908,
+      "highres_pixel_ratio": 1.774392036877236,
+      "gflops": 104.70069715087726
+    }
+  ]
+}

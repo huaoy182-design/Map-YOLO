@@ -1,0 +1,658 @@
+\section{Experiments}
+\label{sec:experiments}
+\subsection{Setup and Frozen Evaluation Protocol}
+\label{sec:protocol}
+
+VisDrone2019-DET separates training, calibration, and evaluation by scene
+\cite{zhu2022visdrone}. The Stage-3 fusion ladder was selected on 220 parameter
+images. Final Route B uses a 100-image calibration set (\texttt{clean\_100})
+from 26 distinct scenes, combining 50 development and 50 parameter images.
+The calibration, training union, and 548-image official validation set
+(76 scenes) are scene-disjoint. The independent frozen test-dev replay uses
+1,610 images, 61 scenes, and 44,483 eligible tiny targets. The freeze audit
+checks filenames and scenes against five historical split lists. Test-dev
+uses the frozen checkpoints and settings with no retuning.
+
+The v1 Sniper fine-tunes $\mathrm{T0}_{640}$ on 3,200 scene-filtered crops
+(800 hard negatives) and monitors 300 held-out crops. AdamW starts at
+$5\times10^{-4}$, and the fixed 15-epoch schedule uses seeds 42, 1337, and
+2026 for the seed study. The resolution-matched comparator starts from
+the same initializer and fine-tunes on 4,306 full frames for 15 epochs at
+1280 pixels. We denote the raw and matched checkpoints at inference by
+\braw{} and \bmatched{}, respectively. The v2 specialist and policies
+are selected using \texttt{clean\_100} and applied unchanged to both
+VisDrone splits and stitched DOTA, with the Scout and budget variants in
+Section~\ref{sec:stitched-dota}.
+
+AP denotes COCO-style \apt{} at IoU 0.50--0.95 and is presented in
+percent \cite{lin2014coco}. VisDrone tiny, small, and regular targets have
+geometric-mean sides below 12, from 12 to below 24, and at least 24 pixels
+after aspect-preserving resize to a 640-pixel reference. VisDrone ignore
+regions and a 500-detection evaluation cap apply. Working-point metrics use
+confidence 0.25 and IoU 0.50. Coverage is the proportion of Scout-missed
+tiny targets with at least half their area in one window.
+The waterfall localizes at score $\geq0.001$ and IoU $\geq0.50$ and
+recognizes the correct class at score $\geq0.25$. Recovery and lost IDs are
+newly matched and no-longer-matched tiny targets after fusion, respectively.
+
+Iso-FP Tiny Recall uses COCO tiny-area matching at IoU 0.50 and is the
+highest pooled recall at a given tiny FP/image rate. Tied scores enter
+the threshold sweep as one block. The exact-reference budget is the
+rate attained by \bmatched{} at confidence 0.25, displayed as 7.98 on
+validation and 5.43 on test-dev. Iso-FP measures ranking under a shared
+FP constraint, while fixed-threshold results measure the frozen working
+point. We report absolute changes in percentage points (pp).
+
+\subsection{Four-Stage Loss Waterfall and CTCF}
+\label{sec:waterfall}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig2_map_yolo_architecture.pdf}
+\caption{Map-YOLO inference. The Scout supplies detections and P3 class probabilities from one forward. The selector uses the P3 objectness prior to allocate windows, the packer records each tile transform, and Sniper-NWD processes the mosaic. In the diagram $R_m$ denotes effective reliable-box attenuation. The zero loss annotation summarizes observed validation runs.}
+\label{fig:architecture}
+\end{figure*}
+
+On the cached Stage-3 C-8 predictions, 16,000 of 18,414 tiny misses are
+covered, 9,389 are localized with the correct class, 3,664 reach the
+working score, and 2,201 are recovered by legacy fusion
+(Table~\ref{tab:water}). The audit flags 1,262 of the 1,463 lost crop hits
+(86.3\%) when they overlap a same-class box from the top 300 Scout
+candidates at IoU at least 0.50 and Scout score in $[0.001,0.25)$.
+Of 12,553 added false positives, 3,872 are within eight pixels of an
+internal cut, and 4,214 have $\iou<0.50$ and $\ios\geq0.60$ with a Scout
+box. These diagnostic categories can overlap.
+
+On identical C-8 inputs, score upgrades alone (M1) recover 3,616 tiny
+targets and increase the FP rate to 41.34/image. Adding truncation and
+size controls (M2) improves AP and lowers FP. Full CTCF (M3) improves
+tiny AP from 2.78\% to 4.13\% (+48.8\%), reverses the regular AP
+change from $-1.14$ to $+0.65$\,pp, and reduces FP/image by 32.4\%.
+On A1-8, M3 raises tiny AP from 2.70\% to 4.20\% (+55.4\%).
+Every displayed variant preserves the Scout-matched tiny IDs at the
+working point. The gain comes from recovering previously missed targets
+and improving their ranking.
+
+\begin{table*}[!t]
+\caption{Stage-3 diagnosis and zero-retraining fusion on VisDrone validation. Panel (a) counts missed tiny target IDs, with same-class and wrong-class-only crop localizations. Panel (b) compares legacy fusion (M0), score upgrades (M1), truncation and size controls (M2), and full CTCF (M3). Regular AP differences use the full-frame Stage-3 Scout as reference. AP values are percentages.}
+\label{tab:water}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\fitresultstable{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\multicolumn{8}{@{}l}{(a) Four-Stage Loss Waterfall. Initial Scout misses = 18,414.} \\
+Route & Covered & Same class & Wrong class & Recognized & M0 recovered & Ghost losses & M3 recovered \\
+\midrule
+C-2 & 7,166 & 3,910 & 1,957 & 1,459 & 825 & 552 & 1,279 \\
+C-4 & 11,874 & 6,662 & 3,233 & 2,528 & 1,471 & 925 & 1,980 \\
+C-8 & \textbf{16,000} & 9,389 & 4,339 & 3,664 & 2,201 & 1,262 & \textbf{2,466} \\
+\midrule
+\multicolumn{8}{@{}l}{(b) Detection quality with the same cached input predictions.} \\
+Route / fusion & Tiny AP $\uparrow$ & Regular AP $\uparrow$ & $\Delta$ reg. (pp) $\uparrow$ & All FP/img $\downarrow$ & Recovered $\uparrow$ & Lost $\downarrow$ &  \\
+\midrule
+Scout & 1.92 & 19.02 & 0.00 & 14.81 & 0 & 0 &  \\
+C-2 / M3 & 2.91 & 19.28 & +0.26 & 20.56 & 1,279 & 0 &  \\
+C-4 / M3 & 3.61 & 19.46 & +0.44 & 22.68 & 1,980 & 0 &  \\
+C-8 / M0 & 2.78 & 17.88 & -1.14 & 35.38 & 2,201 & 0 &  \\
+C-8 / M1 & 3.66 & 18.14 & -0.88 & 41.34 & \textbf{3,616} & 0 &  \\
+C-8 / M2 & 3.95 & 19.73 & +0.71 & 30.65 & 3,206 & 0 &  \\
+\rowcolor{gray!10}
+C-8 / M3 & \textbf{4.13} & 19.67 & +0.65 & \textbf{23.91} & 2,466 & 0 &  \\
+A1-8 / M0 & 2.70 & 18.04 & -0.98 & 35.27 & 2,202 & 0 &  \\
+\rowcolor{gray!10}
+A1-8 / M3 & \textbf{4.20} & 19.71 & +0.69 & \textbf{23.94} & 2,509 & 0 &  \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Controlled Mechanisms and External Aerial Methods}
+\label{sec:controlled}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig3_selector_coverage_and_cudagraph.pdf}
+\caption{Window allocation and static execution on VisDrone validation. (a) Coverage of Scout-missed tiny objects on VisDrone (four windows) and DOTA (four or eight windows). P3 uses an existing detector output with measured extraction and selection costs. (b) Paired eager and CUDA Graph measurements separate the effect of execution mode from detector compute.}
+\label{fig:selector}
+\end{figure*}
+
+\paragraph{Selection, zoom, and loss}
+Selection and zoom are crossed with fixed Sniper-NWD, 320-pixel source
+windows, and $K=4$. Grid and P3 cover 39.74\% and 87.02\% of Scout misses,
+respectively. Native pack672 uses 7.86 GFLOPs and the $1.45\times$ pack960
+uses 14.38 GFLOPs. The zoom gain is larger with P3 by 1.92--2.22\,pp in
+tiny AP, as measured by the difference in differences across the three
+fusions (Table~\ref{tab:mechanism}). The four-window grid, residual, P3,
+and hybrid controls and the RB1--RB10 and seed sweeps are in
+Supplementary Section~S-II. Figure~\ref{fig:selector}(a) compares missed-target coverage at fixed budgets. Over the tested budget sweep, P3 coverage
+rises to 97.57\% at eight windows (Supplementary Section~S-III).
+The first canvas carries one, two, or four windows at the same
+estimated detector cost. Filling a second canvas lifts tiny recall
+under CTCF from 44.43\% at four windows to 49.98\% at eight. Across
+positive budgets, NMS leads tiny AP and Iso-FP recall while losing
+49--54 Scout matches. CTCF loses zero. This sweep fixes the underlying
+detectors and ranking so the gain measures the effect of extending
+the selected prefix.
+
+With P3-pack960 fixed, the matched seed-42 Sniper-CIoU and Sniper-NWD
+checkpoints share initializer, crop data, ignores, and training schedule.
+The move from full-frame weights to crop fine-tuning with cut ignores
+accounts for 72--83\% of the total tiny AP gain. Enabling a 0.5 NWD
+weight yields a further 0.37--0.49\,pp in tiny AP and 0.75--0.98\,pp in
+tiny AP$_{50}$. At the same windows, correct working-point crop
+recognitions of Scout-missed tiny targets rise from 5,480 for
+$\mathrm{T0}_{640}$ to 6,634 for Sniper-NWD and wrong-class
+localizations fall from 2,354 to 2,030.
+
+\begin{table}[!t]
+\caption{Decomposition of selection, zoom, and NWD on official validation. Values are tiny AP and AP$_{50}$ in percent or effects in pp. The selector and zoom effects average over the other factor.}
+\label{tab:mechanism}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\fitresultstable{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Setting or contrast & CTCF & NMS & SCAHI $f=13$ \\
+\midrule
+Grid-4, $1.00\times$ & 4.61 & 4.84 & 5.24 \\
+Grid-4, $1.45\times$ & 5.46 & 5.96 & 6.36 \\
+P3, $1.00\times$ & 7.70 & 8.89 & 9.52 \\
+P3, $1.45\times$ & 10.49 & 11.92 & 12.85 \\
+P3 main effect & +4.06 & +5.00 & +5.39 \\
+Zoom main effect & +1.82 & +2.08 & +2.23 \\
+Selection--zoom interaction & +1.95 & +1.92 & +2.22 \\
+\midrule
+T0 crop weights with P3-pack960 & 8.71 & 9.84 & 10.69 \\
+Sniper-CIoU with P3-pack960 & 10.00 & 11.50 & 12.48 \\
+NWD increment with P3-pack960 & +0.49 & +0.42 & +0.37 \\
+\addlinespace
+\multicolumn{4}{@{}l}{Tiny AP$_{50}$ with fixed P3-pack960} \\
+$\mathrm{T0}_{640}$ & 21.25 & 22.39 & 23.23 \\
+Sniper-CIoU & 23.88 & 25.35 & 26.11 \\
+Sniper-NWD & 24.86 & 26.24 & 26.87 \\
+NWD increment & +0.98 & +0.88 & +0.75 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph{Factorial and literature context}
+We cross P3-pack960 (G1, G2) and full SAHI-640 at 20\% overlap
+(G3, G4) with $\mathrm{T0}_{640}$ (G1, G3) and Sniper-NWD (G2, G4).
+Each group shares detector forwards across NMS, WBF, both SCAHI presets,
+and CTCF. On validation, swapping in Sniper-NWD at fixed P3-pack960
+raises tiny AP by 1.68--2.17\,pp and Iso-FP Tiny Recall by 4.04--5.89\,pp
+across fusions. With Sniper-NWD fixed, P3-pack960 leads full SAHI-640
+by 0.79--1.78\,pp in tiny AP at 14.38 versus 29.48 GFLOPs (51.2\% less).
+NMS uses same-class IoU 0.50. WBF uses IoU 0.55 and weights views by the tiles that cover each fused center. SCAHI pools dense class responses and box geometry over position and log scale, normalizing peaks by view coverage. The $f=5$ and $f=13$ presets use splat cutoffs 0.005 and 0.00125 and five and seven scale bins per octave, respectively. This window-policy contrast jointly changes crop placement, size,
+magnification, and execution. G2 SCAHI $f=13$ reaches 12.85\% tiny AP
+and 20.67\% all-area AP, versus 12.64\% and 23.49\% for the matched
+single pass. G2 NMS gives 39.50\% Iso-FP Tiny Recall at 7.98 tiny
+FP/image, versus 39.28\% for the matched pass. Supplementary
+Section~S-II gives the full factorial and fusion settings.
+
+Table~\ref{tab:published-external} gives published results from nine aerial
+methods under their original backbones and protocols. These results provide
+context for full-system performance. Mechanism comparisons use our shared
+YOLO26n Scout and Sniper checkpoints; each v1 checkpoint has 2.54\,M stored
+parameters, and RB8 stores 5.08\,M across both checkpoints.
+
+\begin{table*}[!t]
+\caption{Published VisDrone2019-DET-val literature results across backbones and protocols. AP and \apfifty{} are all-area percentages. A dash marks a value left unquoted. Repeated rows show different configurations of the same method.}
+\label{tab:published-external}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.05}
+\fitresultstable{%
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Method & Backbone and inference regime & AP & \apfifty{} \\
+\midrule
+ClusDet (ICCV 2019) \cite{yang2019clusdet} & ResNet-50, learned cluster proposals and scale estimation & 26.7 & 50.6 \\
+ClusDet (ICCV 2019) \cite{yang2019clusdet} & ResNeXt-101, single-scale inference with cluster crops & 28.4 & 53.2 \\
+DMNet (CVPRW 2020) \cite{li2020dmnet} & ResNet-50, crops from a learned density map & 28.2 & 47.6 \\
+UFPMP-Det (AAAI 2022) \cite{huang2022ufpmpdet} & ResNet-50, foreground mosaic and proposal-based detection & 36.6 & 62.4 \\
+UFPMP-Det (AAAI 2022) \cite{huang2022ufpmpdet} & ResNeXt-101, single-scale inference & 39.2 & 65.3 \\
+Focus-and-Detect (SPIC 2022) \cite{koyun2022focus} & GMM-supervised focus with ResNet-50, GFL-FPN detection with ResNeXt-101 & 42.06 & -- \\
+QueryDet (CVPR 2022) \cite{yang2022querydet} & ResNet-50 RetinaNet, cascaded sparse feature queries & 28.3 & -- \\
+CEASC \cite{du2023ceasc} & Scale-specific sparse head masks with global context & -- & -- \\
+CZDet \cite{meethal2023czdet} & Auxiliary dense-region class and a zoom-in cascade & -- & -- \\
+YOLC \cite{liu2024yolc} & CenterNet heatmap for zoomable clusters & -- & -- \\
+ESOD \cite{liu2024esod} & Feature-map patch slicing with a sparse detection head & -- & -- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\paragraph{Same-backbone controls}
+We replay all 548 validation images with the same 512-pixel
+$\mathrm{T0}_{640}$ Scout, Sniper-NWD, and four-window pack960 budget.
+SAHI-Grid4 uses uniform tiles. The DMNet-style control smooths decoded
+Scout boxes into a density map, and the ClusDet-style control clusters
+boxes around confidence-weighted centers. The adaptive selectors can
+fill with grid windows. P3 ranks highest in coverage, tiny AP, and
+working-point tiny recall under both shared fusions
+(Table~\ref{tab:external-controls}). On identical P3 crops, hard
+internal-border discard at 8 pixels followed by NMS loses 48 Scout
+matches, and NMS alone loses 49. CTCF and CTCF-CalibNet retain all
+Scout matches, and CalibNet reaches 47.45\% working-point tiny recall.
+NMS leads on tiny AP and Iso-FP Tiny Recall. The selector group
+changes where crops are allocated under the same processing budget.
+The fusion group evaluates the same P3 windows and crop candidates,
+isolating their treatment by each fusion rule. The CTCF values here
+use the mechanism benchmark's operating setup, and the factorial
+values use the separately frozen CTCF run.
+Figure~\ref{fig:v3-stress-external}(b) displays the controlled contrasts.
+
+\begin{table*}[!t]
+\caption{Controlled mechanisms on VisDrone official validation. Coverage, tiny \apt{} (AP), working-point recall (R), and Iso-FP Tiny Recall (Iso-FP) are percentages. Iso-FP uses the shared reference budget from Section~\ref{sec:protocol}. Lost counts previously matched tiny IDs. The fusion panel shares P3 windows and crop detections.}
+\label{tab:external-controls}
+\centering
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\fitresultstable{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{CTCF} & \multicolumn{2}{c}{NMS} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Selector & Cov. & AP & R & AP & R \\
+\midrule
+SAHI-Grid4 & 39.74 & 5.14 & 25.85 & 5.71 & 25.47 \\
+DMNet-style density & 73.13 & 8.74 & 39.09 & 9.97 & 38.89 \\
+ClusDet-style boxes & 84.73 & 9.59 & 43.92 & 11.12 & 43.31 \\
+P3 submodular & \textbf{87.02} & \textbf{9.78} & \textbf{44.44} & \textbf{11.32} & \textbf{43.80} \\
+\bottomrule
+\end{tabular}%
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\fitresultstable{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\multicolumn{5}{@{}l}{Identical P3-pack960 crops} \\
+\cmidrule(lr){1-5}
+Fusion & AP & R & Iso-FP & Lost \\
+\midrule
+Hard border discard + NMS & 11.16 & 41.63 & 38.66 & 48 \\
+NMS & \textbf{11.32} & 43.80 & \textbf{39.04} & 49 \\
+Handcrafted CTCF & 9.78 & 44.44 & 34.82 & 0 \\
+CTCF-CalibNet & 9.72 & \textbf{47.45} & 33.43 & 0 \\
+\bottomrule
+\end{tabular}%
+}
+\end{minipage}
+\end{table*}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig10_4k8k_oom_and_external_cmp.pdf}
+\caption{FP16 forward memory and controlled external mechanisms. (a) Synthetic square single-pass inputs exceed dedicated GPU memory at 6144 pixels and raise OOM at 7680 and 8192 pixels. The OOM markers sit at device capacity. The packed trace summarizes the near-flat allocation across budgets, including the 67.3\,MiB reading in Table~\ref{tab:4k8k-stress}. (b) Tiny AP and working-point recall on official validation. The grid, density, and box controls use handcrafted CTCF. The four P3 fusion variants share crop detections.}
+\label{fig:v3-stress-external}
+\end{figure*}
+
+\subsection{Frozen VisDrone Test-Dev, CUDA Graph P90, and Calibration}
+\label{sec:testdev}
+
+With the same P3-pack960 inputs, Sniper-NWD improves tiny AP on test-dev by
+1.05\,pp under NMS, 0.98\,pp under SCAHI $f=13$, and 0.90\,pp under CTCF.
+G2 SCAHI obtains 8.55\% tiny AP, versus 8.08\% for \braw{}, 8.76\%
+for \bmatched{}, and 8.51\% for G4 SCAHI
+(Table~\ref{tab:test}). Packed and full-grid SCAHI use 4.00 and 6.11
+windows and 14.50 and 36.87 GFLOPs, respectively (60.7\% lower compute
+for packing). At 5.43 tiny FP/image, G2 NMS reaches 29.80\% recall,
+G4 NMS reaches 28.95\%, and the matched single pass reaches 32.63\%.
+
+\begin{table*}[!t]
+\caption{Selected frozen VisDrone test-dev results on 1,610 images. Timed rows use paired end-to-end CUDA Graph FP16 trials. AP and Iso-FP Tiny Recall are percentages and the FP budgets are per image. The lower panel summarizes paired scene-bootstrap tiny AP differences in pp (95\% percentile CIs). G2, G1, and G4 use SCAHI $f=13$ in those contrasts. Supplementary Section~S-II gives the full lineup.}
+\label{tab:test}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\fitresultstable{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Method & Windows & All AP $\uparrow$ & Tiny AP $\uparrow$ & Iso-FP 5.43 $\uparrow$ & Iso-FP 10.00 $\uparrow$ & GFLOPs $\downarrow$ & Median (ms) $\downarrow$ & P90 (ms) $\downarrow$ \\
+\midrule
+Full-512 & 0.00 & 9.46 & 2.19 & 13.83 & 16.65 & \textbf{2.04} & \textbf{8.55} & \textbf{11.05} \\
+Full-640 & 0.00 & 11.85 & 3.59 & 18.58 & 21.95 & 3.37 & 9.19 & 11.38 \\
+\braw & 0.00 & 17.05 & 8.08 & 31.70 & 36.84 & 13.58 & 12.64 & 15.64 \\
+\bmatched & 0.00 & \textbf{18.85} & 8.76 & \textbf{32.63} & \textbf{38.05} & 13.58 & 13.02 & 15.54 \\
+\rowcolor{gray!10}
+RB7 pack672 / CTCF & 4.00 & 12.41 & 5.50 & 23.67 & 29.35 & 7.99 & 17.53 & 23.04 \\
+\rowcolor{gray!10}
+G2 NMS & 4.00 & 14.60 & 7.89 & 29.80 & 34.61 & -- & -- & -- \\
+\rowcolor{gray!10}
+G2 SCAHI $f=13$ & 4.00 & 16.02 & 8.55 & 28.33 & 33.13 & 14.50 & 34.94 & 55.56 \\
+\rowcolor{gray!10}
+G2 CTCF (RB8) & 4.00 & 13.23 & 6.94 & 26.90 & 32.76 & 14.50 & 21.74 & 26.59 \\
+G3 NMS & 6.11 & 16.28 & 7.96 & 29.19 & 34.78 & 36.87 & 39.25 & 53.72 \\
+G3 SCAHI $f=13$ & 6.11 & 17.98 & \textbf{8.98} & 29.15 & 34.31 & 36.87 & 46.34 & 70.45 \\
+G4 NMS & 6.11 & 16.39 & 7.53 & 28.95 & 34.58 & -- & -- & -- \\
+G4 SCAHI $f=13$ & 6.11 & 17.90 & 8.51 & 28.11 & 33.59 & -- & -- & -- \\
+\bottomrule
+\end{tabular}%
+}
+
+\par\smallskip
+\fitresultstable{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Paired contrast & \multicolumn{2}{c}{Official validation} & \multicolumn{2}{c}{Frozen test-dev} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Tiny AP comparison & $\Delta$ & 95\% CI & $\Delta$ & 95\% CI \\
+\midrule
+G2 vs.\ \bmatched{} & $+0.21$ & [$-0.83$, $+0.89$] & $-0.21$ & [$-0.82$, $+1.23$] \\
+G2 vs.\ G1 & $+2.17$ & [$+1.32$, $+2.88$] & -- & -- \\
+G2 vs.\ G4 & $+1.78$ & [$+0.82$, $+2.46$] & $+0.05$ & [$-1.04$, $+0.78$] \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+The 35\,ms P90 criterion is met by CTCF routes RB7 and RB8
+(23.04 and 26.59\,ms) and by the matched single pass (15.54\,ms). The
+paired RTX 5060 Laptop GPU runs time 30 test-dev images twice, including
+JPEG decode and preprocessing, inference, and postprocessing. RB7
+uses 7.99 versus 13.58 GFLOPs and 62.81 versus 69.48\,MiB peak CUDA
+allocation for the matched single pass. G2 SCAHI reaches 55.56\,ms P90
+and 128.92\,MiB, versus 26.59\,ms and 66.85\,MiB for G2 CTCF.
+In the paired validation timing (Fig.~\ref{fig:selector}(b)), CUDA
+Graph replay reduces RB7 and RB8 FP16 median end-to-end latency from
+39.07 and 41.65\,ms to 17.08 and 21.55\,ms. Four sequential crop
+forwards still require 35.98\,ms in graph mode. The paired validation
+run shows that RB7 saves detector compute over \braw{} (7.86 versus
+12.76 GFLOPs) while taking longer on average end to end (17.39 versus
+13.87\,ms). Additional packing, remapping, and fusion can outweigh
+a reduction in forward cost. Supplementary Section~S-III reports
+stage timings, graph warm-up, memory, and the full resource and F1 audit.
+
+
+We use 2,000 paired scene draws per split (seed 42) and recompute pooled
+metrics from cached matches, retaining repeated images and score ties.
+The 95\% percentile intervals in Table~\ref{tab:test} support the
+positive validation checkpoint and packed-policy contrasts. The
+corresponding test-dev window-policy interval and both comparisons to
+the matched single pass span zero. Supplementary Section~S-III gives
+the Iso-FP and refinement contrasts, with the shared budgets and
+bootstrap $p$ values.
+
+\paragraph{CTCF-CalibNet}
+Keeping both detector outputs fixed, the calibrator raises working-point
+tiny recall on both VisDrone splits and on native DOTA
+(Table~\ref{tab:calibnet}). Gains from unrounded results are 3.02, 2.93,
+and 0.75\,pp, respectively. Both CTCF variants retain all Scout-matched
+tiny IDs on VisDrone. Tiny AP falls on validation and DOTA and rises
+slightly on test-dev. Iso-FP Tiny Recall falls from 34.82\% to
+33.43\% on validation and from 26.52\% to 26.23\% on test-dev. On test-dev, the
+working-point gain is 1,304 additional recovered tiny IDs. The
+calibrator is frozen across all cohorts. The DOTA comparison uses eight native 640-pixel windows on the 57-image
+cohort described in Supplementary Section~S-IV.
+
+\begin{table}[!t]
+\caption{Handcrafted CTCF (HC) and frozen CTCF-CalibNet (Net). AP and recall are percentages. A dash marks an unreported Scout-match loss count.}
+\label{tab:calibnet}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\fitresultstable{%
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Cohort & Rule & All AP & Tiny AP & Tiny \apfifty{} & Tiny R & Lost \\
+\midrule
+VisDrone val & HC & 17.46 & 9.78 & 23.10 & 44.44 & 0 \\
+ & Net & 16.96 & 9.72 & 22.90 & 47.45 & 0 \\
+\addlinespace
+VisDrone test-dev & HC & 13.03 & 6.70 & 16.36 & 31.79 & 0 \\
+ & Net & 12.57 & 6.73 & 16.39 & 34.72 & 0 \\
+\addlinespace
+DOTA-v1.0 & HC & 15.20 & 17.34 & 37.45 & 40.25 & -- \\
+ & Net & 15.05 & 17.04 & 37.05 & 41.00 & -- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Unified Map-YOLO v2 on VisDrone}
+\label{sec:v2-experiments}
+
+\paragraph{P1. Decoupled P234 specialist}
+With the same crop schedule at epoch 15, decoupled P345 attains
+39.19\% crop-validation AP$_{50}$ versus 18.46\% for coupled P345.
+The longer-trained P234 wins the fixed-$K=4$, pack960, soft-fusion
+comparison on \texttt{clean\_100}. Its pre-fusion parameter count is
+1.82\,M versus 2.54\,M for YOLO26n (28.4\% fewer from the exact counts).
+On official validation, fixed-window P234 raises working-point tiny
+recall by 1.79\,pp under either CTCF variant and 2.11\,pp with NMS,
+while all-area AP decreases for all three fusions. Under CTCF,
+tiny AP rises from 10.49\% to 10.55\%. The P234 comparison combines
+architecture, schedule, and assignment changes. Supplementary
+Section~S-VI gives the fixed-window table and paired P234/P345
+FP16 forward measurements.
+
+\paragraph{P2. Soft refinement}
+The dedicated replay holds the v1 specialist, windows, and crop predictions
+fixed. The hard-refinement grid had no zero-loss setting on calibration.
+The frozen relaxed hard rule increases RB8 tiny AP by 0.15 and
+0.09\,pp on the two holdouts but loses 35 and 38 Scout-matched tiny
+IDs. Soft refinement loses 9 and 8 (74.3\% and 78.9\% fewer) while
+improving tiny AP by 0.07 and 0.05\,pp over unrefined CTCF
+(Table~\ref{tab:v2-visdrone}).
+Supplementary Section~S-VI reports the full soft grid and holdout details.
+
+\paragraph{P3 and the unified system}
+Figure~\ref{fig:v2-unified}(a) and Table~\ref{tab:v2-visdrone} show the
+frozen progression. On validation, the $\lambda=0.12$ policy uses
+$K=0,4,8$ for 7.5\%, 87.8\%, and 4.7\% of images. At 3.89 mean
+windows it improves tiny AP and recall by 0.20 and 2.64\,pp against
+four-window RB8. At $\lambda=0.05$, the gains rise to 0.97 and
+6.44\,pp at 5.97 windows. On test-dev, the lower penalty averages
+5.77 windows and adds 0.17\,pp tiny AP, 0.80\,pp tiny AP$_{50}$,
+and 5.11\,pp tiny recall, using unrounded metrics. The
+$\lambda=0.12$ policy improves test-dev tiny recall and lowers tiny
+AP versus RB8. Window count measures allocation. The reported v2
+VisDrone timings cover specialist forwards.
+
+\begin{table}[!t]
+\caption{Frozen VisDrone results for fixed four-window v1 RB8 and dynamic v2. The v2 rows give $\lambda$, and $\mathrm{E}[K]$ is the mean window count. AP without a subscript denotes \apt{}. AP and working-point tiny recall (R) are percentages. The lower panel summarizes the fixed-window refinement replay with v1 Sniper-NWD.}
+\label{tab:v2-visdrone}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\fitresultstable{%
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Split & Route & $\mathrm{E}[K]$ & All AP & Tiny AP & Tiny \apfifty & Tiny R \\
+\midrule
+Official val & v1 RB8 & 4.00 & 17.86 & 10.49 & 24.86 & 44.43 \\
+             & v2, 0.12 & 3.89 & 17.40 & 10.69 & 24.99 & 47.07 \\
+             & v2, 0.05 & 5.97 & 17.88 & 11.46 & 26.67 & 50.87 \\
+\midrule
+Test-dev & v1 RB8 & 4.00 & 13.23 & 6.94 & 17.07 & 31.77 \\
+         & v2, 0.12 & 3.67 & 12.74 & 6.32 & 16.11 & 32.55 \\
+         & v2, 0.05 & 5.77 & 13.32 & 7.11 & 17.87 & 36.89 \\
+\bottomrule
+\end{tabular}%
+}
+
+\par\smallskip
+\fitresultstable{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Lost tiny IDs} & \multicolumn{2}{c}{Hard AP gain (pp)} & \multicolumn{2}{c}{Soft AP gain (pp)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Split & Hard & Soft & All & Tiny & All & Tiny \\
+\midrule
+Official val & 35 & 9 & +0.32 & +0.15 & +0.20 & +0.07 \\
+Test-dev & 38 & 8 & +0.27 & +0.09 & +0.18 & +0.05 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig11_v2_unified_system.pdf}
+\caption{Map-YOLO v2 on VisDrone and stitched DOTA. (a) Tiny AP and working-point tiny recall on VisDrone official validation for fixed-window and dynamic routes. (b) Working-point tiny recall versus peak PyTorch CUDA allocation (log axis) on stitched 6K--8K DOTA, with tiny AP annotated. OOM labels mark failed configurations without measured peaks. The v2 curves summarize the plotted fixed detector shapes. Table~\ref{tab:v2-dota-ultrahd} includes latency and all benchmark rows.}
+\label{fig:v2-unified}
+\end{figure*}
+
+\subsection{4K--8K Stress and High-Resolution Scout on Stitched DOTA}
+\label{sec:stitched-dota}
+
+\paragraph{Synthetic FP16 forward stress}
+On an RTX 5060 Laptop GPU with 8,150.6\,MiB dedicated VRAM, the
+synthetic stress test measures eager forwards after three warm-up and
+ten timed repeats per setting. Both detectors remain resident. Single
+pass feeds square tensors to Sniper-NWD. The packed route feeds a
+$512\times512$ Scout and reuses a $960\times960$ input for each group
+of four windows. The packed nominal source size labels the comparison.
+Median forward time exceeds 35\,ms for single pass by 2560 pixels.
+At 6144, the 2,439.40\,ms median and 11,013.1\,MiB peak allocation
+are consistent with host-memory paging. The run did not instrument
+paging. The 7680 and 8192 single passes raise CUDA OOM, while all
+packed budgets complete at 8192. Packed peak allocation is 62.5\,MiB
+in eight settings and 67.3\,MiB at 4096 for $K=4$. Median time rises
+from 30.5--31.9\,ms at $K=4$ to 60.3--61.4\,ms at $K=12$,
+consistent with a full forward for each additional canvas. Figure~\ref{fig:v3-stress-external}(a)
+and Table~\ref{tab:4k8k-stress} show the memory scaling. These
+measurements concern detector tensors on the laptop GPU.
+
+
+\begin{table*}[!t]
+\caption{Synthetic FP16 forward stress on the RTX 5060 Laptop GPU. Entries give median ms and peak allocated MiB. Side denotes square input for single pass and nominal source side for fixed-shape packed forwards. A dash indicates an untested packed setting.}
+\label{tab:4k8k-stress}
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\fitresultstable{%
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Side (px) & Single pass & Packed $K=4$ & Packed $K=8$ & Packed $K=12$ \\
+\midrule
+640 & 14.50 / 49.8 & -- & -- & -- \\
+1280 & 19.45 / 79.9 & -- & -- & -- \\
+2048 & 23.19 / 209.7 & -- & -- & -- \\
+2560 & 42.84 / 433.4 & -- & -- & -- \\
+3840 & 106.58 / 1,842.4 & -- & -- & -- \\
+4096 & 124.80 / 2,340.8 & 30.53 / 67.3 & 45.34 / 62.5 & 60.93 / 62.5 \\
+5120 & 261.07 / 5,451.5 & -- & -- & -- \\
+6144 & 2,439.40 / 11,013.1 & 31.94 / 62.5 & 46.39 / 62.5 & 61.43 / 62.5 \\
+7680 & OOM & -- & -- & -- \\
+8192 & OOM & 30.82 / 62.5 & 46.29 / 62.5 & 60.30 / 62.5 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+
+\paragraph{Frozen 6K--8K stitched DOTA benchmark}
+We use 12 mosaics composed without rescaling from 48 distinct DOTA-v1.0
+validation images, prioritizing vehicle-positive images with tiny
+instances (scene seed 42) \cite{xia2018dota}. Width ranges from
+6,305 to 8,000 pixels and height from 6,054 to 8,138 pixels, including
+$6305\times8000$ and $8000\times8138$ mosaics. The translations preserve
+all 1,123 horizontal vehicle boxes, including 395 tiny boxes of area at
+most 1,024\,px$^2$. VisDrone car, van, truck, and bus detections map
+to vehicle after fusion. Full and Scout share the frozen
+$\mathrm{T0}_{640}$ weights, and v2 uses the frozen
+P234 decoupled NWD-TAL specialist and CTCF-Refine v2. There is zero
+DOTA retraining or calibration. FP16 measurements start from decoded
+mosaics and include preprocessing, eager forwards, selection, and fusion.
+Peak memory is PyTorch CUDA allocation after warm-up.
+
+The earlier Scout-512 replay is retained for context on the same
+scenes, with memory and latency labeled as a separate run. For its
+$\lambda=0.12$ policy, the first gate opens on none of the scenes.
+At $\lambda=0.05$, the first threshold is zero and one scene opens a
+second canvas, resulting in 4.33 windows on average. That protocol
+allows a third canvas using the same $\tau_{c2}$ as the second.
+The new hierarchical dynamic runs instead apply the frozen
+$\lambda=0.05$ continuation threshold to each group (Section~\ref{sec:v2-method}).
+
+
+\begin{table*}[!t]
+\caption{Complete high-resolution Scout benchmark on 12 stitched 6K--8K DOTA mosaics, with the earlier Scout-512 reference routes. AP, tiny AP$_{50}$, working-point tiny recall (R), and tiny precision (P) are percentages. FP is tiny false positives per image. Dynamic limits are maximum window budgets. Milliseconds and peak allocated MiB use the named run. OOM entries report failed allocation sizes.}
+\label{tab:v2-dota-ultrahd}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\fitresultstable{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{5}{c}{Tiny vehicles} & & & \multicolumn{2}{c}{Latency (ms)} \\
+\cmidrule(lr){3-7}\cmidrule(l){10-11}
+Configuration & All AP & AP & AP$_{50}$ & R & P & FP & $\mathrm{E}[K]$ & MiB & Median & P90 \\
+\midrule
+Full-1280 & 3.79 & 0.59 & 2.70 & 1.01 & 100.00 & 0.00 & 0.00 & 76.3 & 89.1 & 97.0 \\
+Full-2560 & 8.48 & 3.26 & 11.54 & 19.24 & 28.79 & 15.67 & 0.00 & 433.1 & 119.1 & 140.7 \\
+Full-4096 & 12.38 & 7.07 & 20.77 & 41.27 & 15.73 & 72.75 & 0.00 & 2,335.5 & 288.5 & 508.1 \\
+Full-6144 & \multicolumn{10}{l}{CUDA OOM (4.75\,GiB allocation failed)} \\
+Full-8192 & \multicolumn{10}{l}{CUDA OOM (10.26\,GiB allocation failed)} \\
+\midrule
+\multicolumn{11}{@{}l}{Map-YOLO v2 with frozen high-resolution or hierarchical Scout} \\
+Scout-1024, $K=12$ & 5.84 & 5.90 & 14.48 & 24.30 & 20.92 & 30.25 & 12.00 & 76.2 & 256.1 & 287.2 \\
+Scout-1280, $K=12$ & 4.41 & 4.12 & 11.15 & 25.82 & 22.47 & 29.33 & 12.00 & 79.4 & 234.8 & 257.5 \\
+Hier-$2\times2$@1024, $K=12$ & 6.79 & 2.90 & 8.67 & 25.06 & 21.20 & 30.67 & 12.00 & 70.4 & 267.5 & 371.4 \\
+Hier-$2\times2$@1024, $K=16$ & 6.64 & 2.83 & 8.54 & 25.06 & 20.25 & 32.50 & 16.00 & 70.4 & 305.8 & 365.8 \\
+Hier-$2\times2$@1024, Dyn$\leq16$ & 6.69 & 2.79 & 8.56 & 25.06 & 20.45 & 32.08 & 15.33 & 62.5 & 301.3 & 354.1 \\
+Hier-$2\times2$@1280, $K=16$ & 8.04 & 2.95 & 8.19 & 32.66 & 17.65 & 50.17 & 16.00 & 98.7 & 347.1 & 448.5 \\
+Hier-$2\times2$@1280, Dyn$\leq16$ & 8.03 & 2.95 & 8.26 & 32.66 & 17.84 & 49.50 & 15.00 & 106.7 & 326.3 & 453.7 \\
+\midrule
+\multicolumn{11}{@{}l}{Earlier Scout-512 replay on the same mosaics} \\
+Scout-512, v1 $K=8$ & 1.84 & 0.17 & 1.09 & 1.27 & 8.77 & 4.33 & 8.00 & 89.6 & 75.5 & 138.8 \\
+Scout-512, v2 Dyn ($\lambda=0.12$) & 0.97 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 83.9 & 21.5 & 22.8 \\
+Scout-512, v2 Dyn ($\lambda=0.05$) & 2.37 & 0.19 & 0.55 & 2.53 & 6.94 & 11.17 & 4.33 & 109.0 & 67.5 & 76.8 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+
+\paragraph{AP, recall, and allocation}
+At an 8,000-pixel long side, the 512-pixel Scout downsamples by
+$15.6\times$, leaving about 1.3 input pixels across a native 20-pixel
+vehicle. Under this sampling limit, both the box and stride-8 P3
+signals can weaken. The 1024-pixel Scout with $K=12$ increases
+tiny AP from 0.19\% to 5.90\% ($31\times$) and recall from 2.53\%
+to 24.30\% ($9.6\times$) over the earlier $\lambda=0.05$ Scout-512
+route. It exceeds Full-2560 by 2.64\,pp tiny AP and 5.06\,pp tiny
+recall at 17.6\% of the peak allocation (433.1 versus 76.2\,MiB,
+a factor of 5.7). Full-2560 is faster at 140.7 versus 287.2\,ms P90.
+Scout-1024 retains 83.5\% of Full-4096 tiny AP, uses
+$30.6\times$ less allocation, and has a P90 of 287.2\,ms versus 508.1\,ms ($1.77\times$ the Scout-1024 P90).
+Scout-1280 reaches 25.82\% recall with 4.12\% tiny AP, indicating
+that a larger Scout input does not guarantee better ranking.
+
+Both Hier-$2\times2$@1280 settings reach 32.66\% tiny recall. The
+dynamic route averages 15.00 windows and uses 106.7\,MiB, retaining
+79.1\% of Full-4096 recall at a $21.9\times$ reduction in peak allocation.
+It reaches $12.9\times$ the working-point recall of Scout-512 at
+$\lambda=0.05$ and $1.70\times$ that of Full-2560, with 2.95\% tiny
+AP. These hierarchical settings also reach 8.03\%--8.04\% all-area
+AP, above both single-view Scout variants and close to Full-2560 at
+8.48\%. Full-4096 reaches 12.38\% all-area AP, 7.07\% tiny AP, and
+41.27\% tiny recall, at 2,335.5\,MiB and 508.1\,ms P90. The four quadrant passes see smaller fields of view at finer
+sampling. A plausible source of the recall gain and AP cost is the
+additional medium-confidence base detections under the frozen VisDrone
+weights. CTCF protects qualifying Scout detections, allowing true
+and false base positives to survive. In the dynamic hierarchical
+run, working-point tiny precision is 17.84\%, versus 20.92\% for
+Scout-1024, and tiny FP/image rises from 30.25 to 49.50. The dynamic 1280-pixel quadrant
+policy opens two, three, and four canvases on one, one, and ten
+mosaics, respectively. It preserves the fixed-$K=16$ recall with
+one fewer window on average, while the observed P90 is 453.7\,ms
+versus 448.5\,ms for the fixed policy.
+Figure~\ref{fig:v2-unified}(b) shows the recall--memory trade-off.
+The benchmark changes Scout geometry and window allocation together,
+so these outcomes do not isolate a separate quadrant-fusion effect.
+
+Full-6144 and Full-8192 fail with CUDA allocation requests of 4.75 and
+10.26\,GiB on the 8\,GiB laptop GPU. The synthetic test and real-image
+runs use different input workloads and allocation histories.

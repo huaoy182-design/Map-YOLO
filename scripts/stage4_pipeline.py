@@ -4,6 +4,7 @@
 official_val 只在所有配置冻结后统一评价。每个训练与评价都在独立子进程中运行。
 """
 
+import argparse
 import json
 import subprocess
 import sys
@@ -11,7 +12,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PY = [str(ROOT / ".venv/Scripts/python.exe"), "-X", "utf8"]
+PY = [sys.executable, "-X", "utf8"]
 OUT = ROOT / "runs/stage4"
 PIPE = OUT / "pipeline"
 CFG = ROOT / "configs/stage4"
@@ -144,8 +145,45 @@ def combination():
                 best_single_primary=sel["variants"][best_single]["primary"], final=final)
 
 
+KINDS = ("lowlight", "shadow", "haze", "motion_blur", "noise", "low_contrast", "occlusion")
+
+
+def robust_params(tag):
+    """parameters 上的合成扰动召回；返回各扰动大目标召回与最差值（工作点 0.25）。"""
+    run = OUT / "robustness" / f"{tag}-512"
+    s_path = run / "summary.json"
+    if not (s_path.exists() and "parameters" in json.loads(s_path.read_text(encoding="utf-8"))
+            and len(json.loads(s_path.read_text(encoding="utf-8"))["parameters"]) >= 12):
+        sh(["scripts/stage4_robustness.py", "--weights", w(tag), "--imgsz", "512", "--tag", tag, "--run", str(run),
+            "--splits", "parameters", "--lowlight-ids", "runs/stage4/data/lowlight.json"], f"robust_{tag}")
+    s = json.loads(s_path.read_text(encoding="utf-8"))["parameters"]
+    large = {k: s[k]["0.25"]["large"] for k in KINDS}
+    return dict(per_kind=large, worst=min(large.values()), worst_kind=min(large, key=large.get),
+                clean=s["clean"]["0.25"]["large"])
+
+
+@step("deploy")
+def deploy():
+    clean_final = combination()["final"]
+    cfg = json.loads((CFG / f"{clean_final}.json").read_text(encoding="utf-8"))
+    if cfg.get("recall", {}).get("env_p", 0) > 0:
+        return dict(clean_final=clean_final, deploy=clean_final, reason="干净最优配方已含环境增强")
+    t9 = dict(cfg, name="T9_envF", note=f"单变量：在干净最优配方 {clean_final} 上加入环境扰动增强 env_p=0.5",
+              recall={**cfg.get("recall", {}), "env_p": 0.5})
+    (CFG / "T9_envF.json").write_text(json.dumps(t9, ensure_ascii=False, indent=1), encoding="utf-8")
+    train("T9_envF")
+    sh(["scripts/stage4_eval_models.py", write_jobs("eval_T9", [dict(tag="T9_envF@512", weights=w("T9_envF"),
+                                                                     imgsz=512)])], "eval_T9")
+    rf, r9 = robust_params(clean_final), robust_params("T9_envF")
+    pf, _ = primary(f"{clean_final}@512")
+    p9, _ = primary("T9_envF@512")
+    ok = (r9["worst"] - rf["worst"]) >= 0.05 and (pf - p9) <= 0.01
+    return dict(clean_final=clean_final, deploy="T9_envF" if ok else clean_final, accepted=ok,
+                clean_primary=pf, t9_primary=p9, clean_robust=rf, t9_robust=r9)
+
+
 def final_cfg():
-    final = combination()["final"]
+    final = deploy()["deploy"]
     return final, json.loads((CFG / f"{final}.json").read_text(encoding="utf-8"))
 
 
@@ -160,8 +198,10 @@ def dtab():
     sh(["scripts/stage4_eval_models.py", jobs], "eval_T8")
     p8, l8 = primary("T8_dtab@512")
     pf, lf = primary(f"{final}@512")
+    rb, r8 = robust_params(final), robust_params("T8_dtab")
+    ok = (p8 - pf) >= 0.01 or ((r8["worst"] - rb["worst"]) >= 0.03 and (pf - p8) <= 0.01)
     return dict(base=final, base_primary=pf, base_large=lf, dtab_primary=p8, dtab_large=l8,
-                accepted=(p8 - pf) >= 0.01 and (lf - l8) <= 0.02)
+                base_robust=rb, dtab_robust=r8, accepted=ok)
 
 
 @step("capacity")
@@ -182,7 +222,7 @@ def capacity():
 
 def all_jobs():
     jobs = json.loads((CFG / "eval_strategies.json").read_text(encoding="utf-8"))
-    for name in ("eval_T7", "eval_T8", "eval_capacity"):
+    for name in ("eval_T7", "eval_T9", "eval_T8", "eval_capacity"):
         if (CFG / f"{name}.json").exists():
             jobs += json.loads((CFG / f"{name}.json").read_text(encoding="utf-8"))
     return jobs
@@ -199,7 +239,7 @@ def official_val():
 def robustness():
     final, _ = final_cfg()
     runs = {}
-    tags = ["T0_512", "T6_env", final, "T8_dtab"]
+    tags = ["T0_512", "T6_env", deploy()["clean_final"], final, "T8_dtab"]
     for tag in dict.fromkeys(tags):
         run = OUT / "robustness" / f"{tag}-512"
         sh(["scripts/stage4_robustness.py", "--weights", w(tag), "--imgsz", "512", "--tag", tag, "--run", str(run),
@@ -245,16 +285,28 @@ def timing():
     jobs[-6]["tag"] = "final_nms_conf0.25"
     jobs[-5]["tag"] = "final_nms_conf0.05"
     jobs.append(dict(tag="final_nms_fp16", weights=w(final), imgsz=512, mode="nms", conf=0.25, half=True))
-    for tag in ("T8_dtab", "C_n", "C_s", "C_m"):
-        jobs.append(dict(tag=f"{tag}@512", weights=w(tag), imgsz=512, mode="nms", conf=0.25))
+    jobs.append(dict(tag="T8_dtab@512", weights=w("T8_dtab"), imgsz=512, mode="nms", conf=0.25))
+    for tag in ("C_n", "C_s", "C_m"):
+        conf = ev(f"{tag}@512", "parameters")["budgets"]["10"]["conf"]
+        jobs.append(dict(tag=f"{tag}@512", weights=w(tag), imgsz=512, mode="nms", conf=conf))
+    operating = json.loads((CFG / "stage1_operating_point.json").read_text(encoding="utf-8"))
+    jobs.append(dict(tag="stage1_interface", weights=operating["weights"], imgsz=operating["imgsz"],
+                     interface=operating["interface"], **operating["predict"]))
+    if (OUT / "training/T10_tiny_assignment/stage4_training.json").exists():
+        jobs.append(dict(jobs[-1], tag="stage1_assignment_interface", weights=w("T10_tiny_assignment")))
     path = write_jobs("timing_jobs", jobs)
     sh(["scripts/stage4_timing.py", path, "--output", str(OUT / "timing/timing.json")], "timing")
     return str(OUT / "timing/timing.json")
 
 
 if __name__ == "__main__":
+    tasks = dict(variants_trained=variants_trained, variants_evaluated=variants_evaluated, selection=selection,
+                 combination=combination, deploy=deploy, dtab=dtab, capacity=capacity, official_val=official_val,
+                 robustness=robustness, postprocess=postprocess, threshold_interface=threshold_interface, timing=timing)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--steps", nargs="+", choices=tuple(tasks), default=list(tasks))
+    args = parser.parse_args()
     log("pipeline start")
-    for fn in (variants_trained, variants_evaluated, selection, combination, dtab, capacity, official_val,
-               robustness, postprocess, threshold_interface, timing):
-        fn()
+    for name in args.steps:
+        tasks[name]()
     log("pipeline finished")

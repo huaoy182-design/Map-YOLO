@@ -1,0 +1,7 @@
+{
+  "name": "T10_tiny_assignment",
+  "init": "runs/stage3/training/20261127-112012-937441/weights/last.pt",
+  "note": "单变量复核：与 T9 同配方，将极小框的忽略范围扩至 YOLO26 正样本分配器会检查的网格点。比较 T9 与 T10 的固定工作点，不在官方验证集调参。",
+  "train": {"epochs": 30, "imgsz": 512, "batch": 16, "workers": 4},
+  "recall": {"tiny_ignore_px": 9.6, "env_p": 0.5, "tiny_ignore_assignment_region": true}
+}

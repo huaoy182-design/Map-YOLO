@@ -8,6 +8,7 @@ import json
 import pickle
 import statistics
 import sys
+import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
@@ -55,8 +56,15 @@ def read_json(path):
 def save_preds(path, preds):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.open(path, "wb") as f:
-        pickle.dump({int(k): v.astype(np.float32) for k, v in preds.items()}, f)
+    # 中途退出只能留下临时文件。下次只读取完整落盘的预测缓存。
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as temp:
+        temporary_path = Path(temp.name)
+    try:
+        with gzip.open(temporary_path, "wb") as f:
+            pickle.dump({int(k): v.astype(np.float32) for k, v in preds.items()}, f)
+        temporary_path.replace(path)
+    finally:
+        temporary_path.unlink(missing_ok=True)
 
 
 def load_preds(path):
@@ -83,14 +91,17 @@ def predict_split(detector, gt, *, transform=None, **kwargs):
     return preds
 
 
-def time_detector(detector, files, *, repeats=2, warmup=3, **kwargs):
+def time_detector(detector, files, *, repeats=2, warmup=3, interface=None, **kwargs):
     """端到端实测：读图前同步，检测结果回到主机后停止。与第三阶段相同的同步口径。"""
-    import cv2
     import torch
+    from map_yolo.stage1_interface import build_output
 
     dev = detector.device
     for f in files[:warmup]:
-        detector.detect(imread(f), **kwargs)
+        img = imread(f)
+        preds = detector.detect(img, **kwargs)
+        if interface is not None:
+            build_output(preds, img.shape, detector.imgsz, image=img, encode=True, **interface)
     torch.cuda.synchronize(dev)
     torch.cuda.reset_peak_memory_stats(dev)
     rows = []
@@ -100,7 +111,12 @@ def time_detector(detector, files, *, repeats=2, warmup=3, **kwargs):
             t0 = time.perf_counter()
             img = imread(f)
             parts = {}
-            detector.detect(img, timing=parts, **kwargs)
+            preds = detector.detect(img, timing=parts, **kwargs)
+            if interface is not None:
+                interface_start = time.perf_counter()
+                build_output(preds, img.shape, detector.imgsz, image=img, encode=True, **interface)
+                parts["interface_ms"] = (time.perf_counter() - interface_start) * 1e3
+            torch.cuda.synchronize(dev)
             t1 = time.perf_counter()
             rows.append(dict(file=Path(f).name, repeat=r, e2e_ms=(t1 - t0) * 1e3, **parts))
     peak = torch.cuda.max_memory_allocated(dev) / 2**20

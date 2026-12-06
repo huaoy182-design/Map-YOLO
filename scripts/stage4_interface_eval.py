@@ -35,6 +35,10 @@ def choose_thresholds(gt, preds, imgsz):
 
 def evaluate_masks(gt, preds, imgsz, tr, ts, kinds=KINDS, limit=None):
     objects, _ = match_split(gt, preds, input_size=imgsz)
+    boxes = {}
+    for ann in gt["annotations"]:
+        x, y, w, h = ann["bbox"]
+        boxes[ann["id"]] = (x, y, x + w, y + h)
     by_image = {}
     for o in objects:
         by_image.setdefault(o["image_id"], []).append(o)
@@ -50,10 +54,11 @@ def evaluate_masks(gt, preds, imgsz, tr, ts, kinds=KINDS, limit=None):
             name = f"{k}{'' if s == 0 else s}"
             out = build_output(dets, img.shape, imgsz, reliable_conf=tr, suspect_conf=ts, mask_kind=k, shrink=s,
                                image=img)
-            _acc(res[name], out["reliable_mask"], objs, tr, out["mask_ms"])
+            _acc(res[name], out["reliable_mask"], objs, boxes, tr, out["mask_ms"])
         t0 = time.perf_counter()
         hard = draw_mask(img.shape, dets[dets[:, 4] >= ts, :4], "rect")
-        _acc(res["rect_with_suspects"], hard, objs, ts, (time.perf_counter() - t0) * 1e3)
+        # 此对照只改变掩码覆盖的框。疑似框不能反过来被算成可靠检出。
+        _acc(res["rect_with_suspects"], hard, objs, boxes, tr, (time.perf_counter() - t0) * 1e3)
     n = len(imgs)
     for v in res.values():
         v["tiny_mis_rate"] = v["tiny_mis"] / v["tiny"] if v["tiny"] else None
@@ -65,11 +70,11 @@ def evaluate_masks(gt, preds, imgsz, tr, ts, kinds=KINDS, limit=None):
     return res
 
 
-def _acc(acc, mask, objs, thr, ms):
+def _acc(acc, mask, objs, boxes, thr, ms):
     acc["area"] += float(mask.mean())
     acc["ms"].append(ms)
     for o in objs:
-        box = _box(o)
+        box = boxes[o["annotation_id"]]
         if o["ref_side"] < 12:
             acc["tiny"] += 1
             found = o["conf_any"] is not None and o["conf_any"] >= thr
@@ -80,38 +85,35 @@ def _acc(acc, mask, objs, thr, ms):
             acc["reg_cov"] += coverage(mask, box) >= 0.5
 
 
-_ANN = {}
-
-
-def _box(o):
-    return _ANN[o["annotation_id"]]
-
-
 def main(a):
     out = {}
     pgt = load_split("parameters")
-    tr, ts = choose_thresholds(pgt, load_preds(a.param_preds), a.imgsz)
-    out["thresholds"] = dict(reliable_conf=tr, suspect_conf=ts, chosen_on="parameters")
+    if a.interface_config:
+        interface = read_json(a.interface_config)["interface"]
+        tr, ts = (interface[key] for key in ("reliable_conf", "suspect_conf"))
+        source = str(a.interface_config)
+    else:
+        tr, ts = choose_thresholds(pgt, load_preds(a.param_preds), a.imgsz)
+        source = "parameters"
+    out["thresholds"] = dict(reliable_conf=tr, suspect_conf=ts, chosen_on=source)
     print("thresholds", tr, ts, flush=True)
+    kinds = tuple((name, shrink) for name, shrink in KINDS if name in a.kinds)
     for split, path in (("parameters", a.param_preds), ("official_val", a.val_preds)):
         if not path:
             continue
         gt = load_split(split)
-        for ann in gt["annotations"]:
-            x, y, w, h = ann["bbox"]
-            _ANN[ann["id"]] = (x, y, x + w, y + h)
-        out[split] = evaluate_masks(gt, load_preds(path), a.imgsz, tr, ts)
+        out[split] = evaluate_masks(gt, load_preds(path), a.imgsz, tr, ts, kinds=kinds)
         for k, v in out[split].items():
             print(split, k, {kk: round(vv, 4) if isinstance(vv, float) else vv for kk, vv in v.items()}, flush=True)
     # 接口样例：一张官方验证图的完整输出（掩码以压缩位图编码）
-    if a.val_preds:
+    if a.val_preds and (a.sample_output or not a.interface_config):
         gt = load_split("official_val")
         im = gt["images"][0]
         img = imread(image_path(gt, im))
         sample = build_output(load_preds(a.val_preds)[im["id"]], img.shape, a.imgsz, reliable_conf=tr,
                               suspect_conf=ts, encode=True)
         sample["image"] = im["file_name"]
-        save_json(Path(a.output).with_name("interface_sample.json"), sample)
+        save_json(a.sample_output or Path(a.output).with_name("interface_sample.json"), sample)
     save_json(a.output, out)
 
 
@@ -120,5 +122,8 @@ if __name__ == "__main__":
     p.add_argument("--imgsz", type=int, required=True)
     p.add_argument("--param-preds", required=True)
     p.add_argument("--val-preds")
+    p.add_argument("--interface-config", type=Path, help="使用已经冻结的可靠和疑似分数阈值")
+    p.add_argument("--kinds", choices=[kind for kind, _ in KINDS], nargs="*", default=[kind for kind, _ in KINDS])
+    p.add_argument("--sample-output", type=Path)
     p.add_argument("--output", required=True)
     main(p.parse_args())

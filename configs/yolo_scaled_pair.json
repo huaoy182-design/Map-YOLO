@@ -1,0 +1,14 @@
+{
+  "pilot_config": "configs/yolo_training_pilot.json",
+  "screen_protocol": "configs/yolo_frontier_screen.json",
+  "output": "runs/opencode-yolo-scaled-20261204",
+  "sample_name": "optimizer-480x6",
+  "train_images": 480,
+  "monitor_images": 48,
+  "sample_seed": 142,
+  "train_overrides": {"epochs": 6, "batch": 16, "seed": 736},
+  "crop_side": 320,
+  "crop_windows": 2,
+  "max_added_fp_per_image": 2.0,
+  "min_added_tiny_targets": 5
+}

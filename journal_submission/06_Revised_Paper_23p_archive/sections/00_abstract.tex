@@ -1,0 +1,7 @@
+\begin{abstract}
+Aerial detectors must resolve tiny targets in large images under limited inference budgets. Map-YOLO uses a four-stage loss diagnosis to guide reinspection. A low-resolution Scout supplies stride-8 objectness for window selection, mosaics pack four windows per forward, and Coverage- and Truncation-Calibrated Fusion (CTCF) protects qualifying Scout boxes. Map-YOLO v2 trains a YOLO26n-P234 crop detector with decoupled task-aligned assignment that uses normalized Wasserstein distance to rank tiny-target candidates. It refines Scout boxes by soft coordinate blending and uses an Active-Vision policy to choose the number of canvases per frame. In a fixed-detector replay, soft refinement cuts Scout-match losses from 35 to 9 on VisDrone validation and from 38 to 8 on test-dev. The unified route averages 3.89 windows on validation and reaches 10.69\% tiny AP and 47.07\% tiny recall, compared with 10.49\% and 44.43\% for the four-window v1 route. At a larger budget of 5.77 windows on frozen test-dev, v2 reaches 7.11\% tiny AP and 36.89\% tiny recall. On 12 stitched 6K--8K DOTA mosaics, v2 records 109.0\,MiB of peak GPU allocation and 76.8\,ms P90, with 2.53\% tiny recall versus 41.27\% for Full-4096. At an 8,000-pixel frame side, a 20-pixel vehicle spans about 1.3 Scout pixels, limiting the detail available to guide reinspection.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Aerial imagery, tiny-object detection, budgeted inference, sliced inference, detection fusion, CUDA Graphs.
+\end{IEEEkeywords}

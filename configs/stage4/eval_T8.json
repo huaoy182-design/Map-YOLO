@@ -1,0 +1,7 @@
+[
+ {
+  "tag": "T8_dtab@512",
+  "weights": "runs/stage4/training/T8_dtab/weights/last.pt",
+  "imgsz": 512
+ }
+]

@@ -1,0 +1,198 @@
+\section{Method}
+\label{sec:method}
+\subsection{Overview and Four-Stage Loss Waterfall}
+
+Given an image, the default 512-pixel Scout produces full-frame boxes and
+stride-8 class probabilities in one forward. Its P3 field selects up to
+$K$ source-image windows, which are packed in groups of four for the
+Sniper. Mapped crop boxes are fused with the Scout boxes in source coordinates.
+Figure~\ref{fig:architecture} gives the inference path. The diagnostic
+waterfall follows the Scout-missed target cohort through window coverage,
+geometric localization, correct-class recognition, and final recovery.
+Coverage gates the diagnostic crop path. Fusion can also lose previously
+matched Scout targets, which we count separately.
+
+\subsection{P3 Submodular Selection and Gutter-Isolated Packing}
+\label{sec:selector}
+The P3 prior aggregates class probabilities and attenuates areas already explained by reliable Scout detections. We slice the first $(H_{\mathrm{in}}/8)(W_{\mathrm{in}}/8)$ anchors of the decoded one-to-many head and retain anchor centers inside the rounded letterboxed content. At each retained anchor $v$, the objectness proxy is $p_{\mathrm{raw}}(v)=1-\prod_c[1-p_c(v)]$. Bilinear interpolation at uniform content-cell centers gives the aligned map $p$. For P3 and hybrid routes, the nonnegative weight is
+\begin{equation}
+a_u=\big[(1-\alpha)\mathcal{N}(p^{1/2})_u
++\alpha\mathcal{N}(R)_u\big](1-0.5m_u),
+\end{equation}
+where $\mathcal{N}$ divides by the map maximum when positive, $R$ is the aligned high-pass residual, and $m_u$ is the fractional cell area covered by the union of shrunk reliable boxes. We use $\alpha=0$ for P3 and 0.25 for hybrid, with a 10\% inward shrink per box edge before integer rounding. Reliability requires score at least 0.375 and effective geometric-mean side at least 24 pixels at the 640 reference scale. The optional T10 Scout deposits weighted confidence for small low-score suspects into the powered semantic map before normalization.
+
+The selector greedily maximizes the remaining weighted cell mass over in-bounds windows. For a candidate set $S$, let $n_u(S)$ count selected windows containing cell center $u$. The objective and the marginal gain of window $W$ are
+\begin{align}
+ F(S)&=\sum_u a_u\frac{1-\rho^{n_u(S)}}{1-\rho},\\
+ \Delta(W\mid S)&=\sum_{u\in W}a_u\rho^{n_u(S)},\qquad \rho=0.05.
+\end{align}
+Candidates start on the projected grid or at the far image edge. A summed-area table provides each marginal via four lookups, after which we update the selected cells and remove windows with pairwise IoU above 0.35. Nonnegative $a_u$ and decreasing marginals imply monotone submodularity. Cardinality-only greedy has the classical $1-1/e$ guarantee \cite{nemhauser1978submodular}. The implemented IoU exclusion changes the feasible family, so that bound applies to the cardinality-only formulation. Each selection discounts its cells again by $\rho$ before the next integral image is built, discouraging redundant coverage even between eligible windows. With $U$ prior cells and $M$ candidate windows, each greedy round costs $O(U+M)$ for marginal scoring, plus candidate overlap checks. The P3 proxy reuses the class head in the same forward. In the controlled benchmark, if the selector returns fewer than four windows, available unique grid windows fill the remainder.
+
+
+\paragraph{Four-window packing}
+\label{sec:packing}
+A fixed layout amortizes four evaluations into one forward and preserves a
+per-window coordinate map.
+The mosaic places four crops in row-major order with a 32-pixel gray gutter. With tile side $t$, the slot origin is $\mathbf{o}_j=(j\bmod 2,\lfloor j/2\rfloor)(t+32)$ for four tiles. Each canvas axis rounds up to a multiple of 32, and gutters, empty slots, and bottom/right alignment padding use fill value 114. A window with top-left $\mathbf{l}_j$ and dimensions $(w_j,h_j)$ maps an image point $\mathbf{x}$ to
+\begin{equation}
+ \mathbf{z}=\mathbf{o}_j+
+ \operatorname{diag}(t/w_j,t/h_j)(\mathbf{x}-\mathbf{l}_j).
+\end{equation}
+Upsampling uses bilinear interpolation, downsampling uses area interpolation, and equal-sized crops are copied. For 320-pixel crops the $t=304,320,464$ configurations give pack640, pack672, and pack960, with nominal scales $0.95$, $1.00$, and $1.45$, respectively.
+
+The inverse mapping assigns each prediction to the active slot containing its center. A box penetrating a neighboring tile by more than 4 pixels along every separating axis, with positive overlap on the other axis, is discarded. The remaining box is clipped to its slot, transformed back with the two stored axis scales, and clipped to the original window. The gutter and geometric filter limit cross-tile artifacts. The convolutional receptive field can still span a gutter. The inverse map retains window provenance so the later border taper measures clearance on the original crop boundaries.
+
+
+\subsection{Sniper-NWD and the Decoupled P234 Specialist}
+\label{sec:sniper}
+Sniper-NWD fine-tunes the same detector family on annotated windows with explicit ignore masks. We initialize from $\mathrm{T0}_{640}$ and fine-tune the YOLO26 crop detector for 15 epochs at a 416-pixel input. Crop preparation assigns fragments retaining less than half their source area to ignore class 10. The affine training path also masks positive-area fragments retaining less than half the warped area or having a visible side below 2 pixels. Ignore regions are excluded from task-aligned positive assignment and zero the classification loss for background anchor centers strictly inside them. Assigned foreground anchors retain their classification supervision.
+
+The classification loss supports separate foreground and background normalizers when scale reweighting is enabled. Let $q_{ic}$ be the assigned class target for anchor $i$ and class $c$, $w_i$ the foreground weight, and $B_i$ the summed per-class binary cross-entropy after anchor weighting and ignore masking. The implementation computes
+\begin{equation}
+ L_{\mathrm{cls}}
+ =\frac{\sum_{i\in\mathcal{P}} B_i}{D_{\mathrm{fg}}}
+ +\frac{\sum_{i\notin\mathcal{P}} B_i}{\max(1,\sum_{ic}q_{ic})},
+\end{equation}
+where $D_{\mathrm{fg}}=\max(1,\sum_{ic}w_iq_{ic})$ for step or sigmoid reweighting and equals the raw denominator otherwise. The Sniper-NWD and Sniper-CIoU checkpoints use \texttt{scale\_mode=null} and uniform foreground weights $w_i=1$. Their foreground and background denominators therefore coincide, so the enabled decoupling flag reduces algebraically to standard normalization of the masked loss. The normalizers differ only when nonuniform scale reweighting changes the foreground target-score sum.
+
+The regression loss interpolates CIoU with NWD for size-qualified matches. In network-input pixels, let $\mathbf{c}$ and $\mathbf{d}=(w,h)$ denote box center and size, and let stars denote the target. We compute in at least FP32
+\begin{align}
+ D^2 &= \|\mathbf{c}-\mathbf{c}^*\|_2^2+
+             \tfrac14\|\mathbf{d}-\mathbf{d}^*\|_2^2,\\
+ \widetilde D &=
+ \big[\sqrt{D^2+\epsilon}
+ -\sqrt{\epsilon}\,[1-D^2/\epsilon]_+^2\big]_+,\\
+ \mathrm{NWD}&=\exp(-\widetilde D/12.8).
+\end{align}
+Here $\epsilon=10^{-7}$ and $[x]_+=\max(0,x)$. Per positive anchor the geometric term is $(1-\lambda)(1-\mathrm{CIoU})+\lambda(1-\mathrm{NWD})$, where $\lambda=0.5$ for $\sqrt{w^*h^*}\leq32$ and zero otherwise. The implementation adds the weighted correction to native CIoU using task-aligned scores and leaves the native distributional or L1 regression path in place.
+
+\paragraph{P1. Decoupled NWD-TAL v2 and YOLO26n-P234}
+Task-aligned assignment (TAL) ranks candidate anchors by classification and localization agreement. For a candidate with ground-truth class score $p_a$, let $q_a=[\mathrm{CIoU}_a]_+$ and $r_a=(1-\omega)q_a+\omega\,\mathrm{NWD}_a$. We set $\omega=0.5$ for targets with geometric-mean side at most 32 network-input pixels and zero otherwise. The alignment metric is $p_a^{\alpha_{\mathrm{TAL}}}r_a^{\beta_{\mathrm{TAL}}}$. In the coupled variant, the same blend also supplies the overlap used for assignment conflicts and as the quality cap in the normalized class targets. For tiny boxes, NWD can give a displaced anchor a high overlap value even at low CIoU. Decoupled NWD-TAL v2 uses the blend for ranking and supplies clamped CIoU alone to the overlap tensor for conflict resolution and target-score calibration. The native candidate selection, regression loss, and ignore handling are retained.
+
+The YOLO26n-P234 specialist replaces the stride-32 P5 detection output with a stride-4 P2 output and predicts at strides $(4,8,16)$. Its backbone still supplies P5 context to the neck. The specialist inherits matching tensors from $\mathrm{T0}_{640}$, transferring 84.2\% of its pre-fusion parameters, and trains on the same crop protocol for 60 epochs at a 416-pixel input with initial learning rate 0.002.
+
+
+\subsection{CTCF, Learned Calibration, and Convex Refinement}
+\label{sec:fusion}
+CTCF first remaps raw crop scores to a common working point and attenuates internal-edge predictions. For crop score $s$, window budget $K$, cutoff $\tau_K$, temperature $T$, and working score $q=0.25$, the calibrated score is
+\begin{equation}
+ \widehat{s}=\sigma\!\left(\operatorname{logit}q+
+            \frac{\operatorname{logit}s-\operatorname{logit}\tau_K}{T}\right).
+\end{equation}
+For a box at nearest internal-edge clearance $d$, measured in original pixels and clamped below by zero, the multiplier is $\gamma_d+(1-\gamma_d)(1-\cos(\pi\min(d/\delta,1)))/2$ with $\delta=12$ and $\gamma_d=0.25$. Image boundaries do not enter $d$. CTCF removes a same-class crop nested in a larger Scout box with score at least 0.25 when intersection over crop area is at least 0.60. It scales scores of remaining crop boxes with 640-reference side at least 24 pixels by the frozen regular factor when enabled. It then greedily deduplicates crops in stable descending score order at same-class IoU 0.50. A higher-scoring larger crop also suppresses a smaller crop from another window at IOS at least 0.80, where IOS is intersection divided by the smaller box area.
+
+CTCF next merges crop candidates with the original Scout geometry at the working point. Same-class Scout matches require IoU at least 0.50 and prefer protected Scout boxes, then higher IoU and Scout score. A match with a Scout score at least $q$ retains that box and score. A subthreshold match can be upgraded once, using the geometry of the higher-scoring member and the score
+\begin{equation}
+ s_{\mathrm{up}}=s_{\mathrm{hi}}+
+             \eta\,s_{\mathrm{lo}}(1-s_{\mathrm{hi}}).
+\end{equation}
+Unmatched crops can be added. The output is score-sorted and capped at 500. Stage-3 M3 uses $(T,\eta)=(1.35,1)$, $\tau_{2,4,8}=(0.25,0.30,0.36)$, and a regular factor of 0.40. The final four-window T0 and Sniper-NWD families use $\tau_4=0.20$, a regular factor of 1.00, and $(T,\eta)=(1.35,0.5)$ and $(1.00,1)$, respectively. The optional match-order guard is disabled in these configurations.
+
+
+On a match, keeping the original coordinates and score protects the Scout
+candidate at merge time. Final match retention also depends on greedy
+evaluation matching and the 500-detection cap.
+
+\paragraph{Hard and soft coordinate refinement}
+CTCF-Refine considers same-class crop candidates after calibration and
+fragment filtering and before crop deduplication. For Scout box $b_s$ with
+score $s_s$ and crop box $b_c$ with adjusted score $s_c$, eligibility requires
+$\iou(b_s,b_c)\geq\theta_{\mathrm{ref}}$, $s_c\geq
+s_s+\delta_{\mathrm{ref}}$, and the configured internal-cut clearance.
+The highest-score eligible candidate wins, with higher Scout IoU breaking
+ties. The hard rule replaces coordinates. Soft CTCF-Refine v2 applies
+\begin{equation}
+ b_{\mathrm{ref}}=(1-\alpha)b_s+\alpha b_c .
+\end{equation}
+Both apply the update after the CTCF merge, preserving scores, order,
+and count. The frozen soft setting on \texttt{clean\_100} uses
+$(\alpha,\theta_{\mathrm{ref}},\delta_{\mathrm{ref}})=(0.50,0.65,-0.05)$
+and zero minimum clearance. It maximizes tiny AP subject to zero lost
+Scout matches and at most 0.15\,pp regular AP loss. Even high crop--Scout overlap cannot certify retention. For two
+unit-width boxes of equal height, horizontal offset $1/3$ gives IoU
+0.50. If the Scout box has this offset from the ground truth,
+shifting it farther away by any positive distance moves it below
+the threshold, although its overlap with the original Scout box
+approaches one as the displacement tends to zero. A convex blend
+attenuates the displacement, which leaves retention near the
+matching boundary an empirical question. Supplementary Section~S-VI
+shows two cases from the held-out data.
+
+\paragraph{Learnable Calibration (CTCF-CalibNet)}
+\label{sec:calibnet-method}
+CTCF-CalibNet learns how score, size, and crop truncation jointly affect the reliability of a crop candidate. Let $s_c$ be its raw confidence, $r_{640}$ its geometric-mean side in the 640-pixel reference, and $d_{\mathrm{cut}}$ its distance to the nearest internal cut in original-image pixels. The six dimensionless inputs are
+\begin{equation}
+\begin{aligned}
+ \mathbf{x}=[&\operatorname{logit}(s_c),\ \log(\max(r_{640},1)/16),\\
+             &\min(d_{\mathrm{cut}}/16,2),\ \ios_{\mathrm{S}}^{\max},\
+               \iou_{\mathrm{S}}^{\max},\ s_{\mathrm{S}}^{\mathrm{match}}].
+\end{aligned}
+\end{equation}
+The confidence is clipped before taking its logit. The IOS feature takes the maximum overlap with a larger, protected same-class Scout box, divided by crop-box area. The IoU feature takes the maximum over all same-class Scout boxes, and the last feature gives the confidence of that best-IoU box or zero when none overlaps.
+
+A 129-parameter $6\!\to\!16\!\to\!1$ SiLU MLP $g_\theta$ predicts a residual on the crop logit, yielding $\widehat{s}_c=\sigma(x_1+g_\theta(\mathbf{x}))$, where $x_1$ is the first feature. We fit it only on 46,344 crop candidates from the 26-scene \texttt{clean\_100} cohort. A candidate is positive if it overlaps an eligible same-class annotation at IoU $\geq0.50$. Unweighted binary cross-entropy is a strictly proper scoring rule for this match event. The final training loss is 0.3172.
+
+The learned score replaces the handcrafted crop-score remapping, internal-edge taper, Scout-overlap fragment gate, and regular-scale attenuation. CTCF-CalibNet still deduplicates across windows, retains qualifying Scout boxes during the merge, upgrades corroborated subthreshold Scout boxes, and caps the score-sorted output. Table~\ref{tab:calibnet} evaluates the same fitted weights across the VisDrone and DOTA cohorts.
+
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\refstepcounter{mapalgorithm}\label{alg:map-yolo}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}r@{\hspace{5pt}}p{\dimexpr\columnwidth-24pt\relax}@{}}
+\toprule
+\multicolumn{2}{@{}l@{}}{\textbf{Algorithm \themapalgorithm. Map-YOLO inference}} \\
+\midrule
+ & \textbf{Input} Frame $I$, budget or gate, fusion mode. \\
+1 & Run Scout and decode boxes and P3 probabilities. For a quadrant Scout, map proposals to $I$ and merge across views. \\
+2 & Rank native windows with the attenuated P3 prior. Use the fixed budget or the gated prefix. For $K=0$, return Scout detections. \\
+3 & Pack each group of up to four windows with gutters. Run Sniper on the canvas and map slot-clipped boxes back to $I$. \\
+4 & Fuse crop and Scout boxes with CTCF. Apply eligible coordinate updates in refinement modes and return ranked detections. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Dynamic Budget and 6K--8K Scout Variants}
+\label{sec:v2-method}
+The Scout ranks up to eight windows as in Section~\ref{sec:selector}. We then recompute the marginal gains of those windows using the P3 weights before peak normalization, with the same attenuation and overlap decay. Each gain is divided by the number of P3 grid cells to account for grid size. The sum of the gains for windows 1--4 gives $g_1$, and the sum for windows 5--8 gives $g_2$. Retaining the absolute response scale lets the policy discriminate weak and strong priors across images. It opens the first canvas when $g_1\geq\tau_{c1}$ and a second when the first opens and $g_2\geq\tau_{c2}$, yielding $K\in\{0,4,8\}$. Both gates use the Scout outputs before local inference.
+
+For each $\lambda$, the thresholds are fitted only on \texttt{clean\_100} by searching a quantile grid for a policy $\pi$ that maximizes
+\begin{equation}
+ \max_{\pi}\ \mathrm{E}\!
+ \left[U_{\mathrm{detection}}-\lambda C_{\mathrm{compute}}\right].
+ \label{eq:active-vision}
+\end{equation}
+Per image, $U_{\mathrm{detection}}$ is the matched tiny true-positive count divided by the cohort mean tiny-target count. Its cohort mean is the pooled calibration recall. The compute proxy $C_{\mathrm{compute}}$ uses detector FLOPs at the chosen budget relative to the four-window route. Calibration uses fixed-budget v1 Sniper-NWD and CTCF outputs to estimate utility. The frozen gates are replayed with the P234 specialist and soft refinement in v2. 
+
+\paragraph{Higher-resolution and hierarchical Scouts}
+On 6K--8K mosaics, one Scout forward at 1024 or 1280 pixels increases
+spatial sampling at fixed crop count $K=12$. The hierarchical variant
+runs the same frozen Scout sequentially on four quadrants, each extended
+64 native pixels across its interior midlines. It translates detections
+and candidate windows to full-image coordinates. Class-aware NMS at
+IoU 0.55 merges base detections and retains at most 500. The
+per-quadrant selector proposes up to $\max\{4,\lceil K_{\max}/2\rceil\}$
+windows. A global sort uses the per-quadrant P3
+marginal gains and rejects a window if an earlier window covers at least
+half its area. The selected prefix uses fixed $K$ or sequential batches
+of four windows up to $K=16$. In the latter case, each batch must reach
+the frozen VisDrone $\tau_{c2}$ from $\lambda=0.05$ before it opens,
+and the policy stops at the first batch below threshold. All v2
+stitched routes use native 640-pixel windows, pack960, and the same
+soft fusion. Algorithm~\ref{alg:map-yolo} summarizes the routes.
+
+\paragraph{Complexity and execution}
+At fixed Scout input side $S_0$, linear sampling scales as
+$S_0/\max(H,W)$, and the diagnostic recall gain with full Scout-match
+retention is bounded by the missed fraction times window coverage.
+The default detector cost is
+$F_{\mathrm{scout}}+\lceil K/4\rceil F_{\mathrm{sniper}}$, and the
+hierarchical route uses four Scout forwards. Sequential canvas reuse
+keeps detector tensor shapes and peak forward allocation bounded for a
+fixed Scout shape and crop mode. End-to-end time additionally includes
+dispatch, data preparation, selection, and fusion. Multi-shape CUDA
+Graph replay caches forwards by model, shape, precision, and device,
+with maximum absolute raw-output difference 0.00 in same-precision
+checks. Supplementary Section~S-I derives the recall, compute, and
+latency conditions and describes graph capture and replay.

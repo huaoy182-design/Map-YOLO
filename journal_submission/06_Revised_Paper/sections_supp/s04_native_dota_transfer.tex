@@ -1,0 +1,85 @@
+\section{Native DOTA-v1.0 Resolution-Stratified Transfer}
+\subsection{Zero-Shot DOTA Transfer}
+\label{sec:dota}
+
+The DOTA experiment tests how fixed-budget reinspection scales to larger images under a vehicle-only label mapping. We select the 57 DOTA-v1.0 validation images with a long side from 1,600 to 4,500 pixels and vehicle annotations \cite{xia2018dota}. The evaluation uses horizontal envelopes of oriented vehicle annotations and maps VisDrone car, van, truck, and bus predictions to the vehicle category after fusion. The subset includes 4,759 vehicles and 2,390 tiny vehicles, defined by native horizontal-box area at most $32^2$ pixels squared. The Scout and seed-42 Sniper-NWD weights transfer without DOTA training. The transfer sweep varies crop size and window budget, with the $K=8$ routes using two canvases and the frozen four-window anchor $\tau=0.20$. Coverage uses the same 512-pixel Scout reference for all methods and the timing benchmark uses 15 images and two repeats.
+
+
+\begin{table*}[!tp]
+\caption{Native DOTA-v1.0 transfer with frozen vehicle mapping. AP, recall, coverage (Cov.) and $\rho_{\mathrm{px}}$ are percentages. The upper panel reports the pooled transfer sweep, with compute and FP16 end-to-end (E2E) latency from the paired 15-image timing subset. The lower panel averages detector GFLOPs over all images in each resolution tier.}
+\label{tab:dota}
+\label{tab:dota-tiers}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\fitresultstable{% 
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Method & Windows & Coverage $\uparrow$ & All AP $\uparrow$ & Tiny AP $\uparrow$ & Tiny recall $\uparrow$ & GFLOPs $\downarrow$ & E2E (ms) $\downarrow$ \\
+\midrule
+Full-640 & 0.00 & 0.00 & 6.41 & 3.13 & 5.69 & \textbf{3.82} & \textbf{17.36} \\
+Full-1280 & 0.00 & 0.00 & 18.98 & 19.26 & 40.21 & 15.74 & 23.48 \\
+Uniform grid / pack672 & 4.00 & 9.89 & 6.00 & 3.70 & 10.08 & 8.39 & 26.17 \\
+RB7, 320 px, $K=4$ & 4.00 & 30.87 & 9.75 & 9.70 & 23.43 & 8.39 & 30.32 \\
+RB8, 320 px, $K=4$ & 4.00 & 30.87 & 10.35 & 10.71 & 25.56 & 14.91 & 31.92 \\
+RB8, 320 px, $K=8$ & 8.00 & 47.21 & 14.70 & 16.62 & 39.00 & 27.37 & 50.15 \\
+RB8, 640 px, $K=4$ & 4.00 & 67.42 & 12.66 & 13.91 & 32.68 & 14.91 & 43.06 \\
+\rowcolor{gray!10}
+RB8, 640 px, $K=8$ & 8.00 & \textbf{89.17} & 15.20 & 17.34 & \textbf{40.25} & 27.37 & 76.73 \\
+Full SAHI-640 / NMS & 19.44 & \textbf{100.00} & \textbf{23.30} & \textbf{23.63} & \textbf{57.95} & 108.44 & 119.04 \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip
+\fitresultstable{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Method & Windows & Cov. & All \apt{} & Tiny \apt{} & Tiny \apfifty{} & Tiny recall & $\rho_{\mathrm{px}}$ & GFLOPs \\
+\midrule
+\multicolumn{9}{@{}l}{Mid-Res (1,600--2,499 px), 39 images and 2,113 tiny vehicles} \\
+Full-640 & 0.00 & 0.00 & 7.47 & 3.52 & 10.30 & 6.34 & 0.00 & 4.22 \\
+Full-1280 & 0.00 & 0.00 & 21.95 & 21.23 & 41.85 & 44.06 & 100.00 & 17.56 \\
+RB8, $K=4$ & 4.00 & 73.76 & 14.46 & 15.56 & 35.28 & 35.92 & 60.33 & 15.19 \\
+RB8, $K=8$ & 8.00 & 95.31 & 16.95 & 19.09 & 41.21 & 43.45 & 120.67 & 27.65 \\
+Full SAHI-640 & 13.33 & 100.00 & 25.06 & 25.84 & 47.61 & 57.55 & 181.00 & 71.82 \\
+\midrule
+\multicolumn{9}{@{}l}{Ultra-Res (2,500--4,500 px), 18 images and 277 tiny vehicles} \\
+Full-640 & 0.00 & 0.00 & 2.95 & 0.23 & 1.16 & 0.72 & 0.00 & 3.73 \\
+Full-1280 & 0.00 & 0.00 & 8.98 & 3.96 & 10.05 & 10.83 & 100.00 & 15.39 \\
+RB8, $K=4$ & 4.00 & 19.93 & 6.93 & 1.49 & 4.06 & 7.94 & 25.36 & 14.84 \\
+RB8, $K=8$ & 8.00 & 43.12 & 9.19 & 3.34 & 8.69 & 15.88 & 50.72 & 27.31 \\
+Full SAHI-640 & 32.67 & 100.00 & 18.13 & 11.30 & 24.11 & 61.01 & 169.72 & 175.95 \\
+\midrule
+\multicolumn{9}{@{}l}{Overall (pooled), 57 images and 2,390 tiny vehicles} \\
+Full-640 & 0.00 & 0.00 & 6.41 & 3.13 & 8.94 & 5.69 & 0.00 & 4.07 \\
+Full-1280 & 0.00 & 0.00 & 18.98 & 19.26 & 38.34 & 40.21 & 100.00 & 16.87 \\
+RB8, $K=4$ & 4.00 & 67.42 & 12.66 & 13.91 & 31.63 & 32.68 & 49.29 & 15.08 \\
+RB8, $K=8$ & 8.00 & 89.17 & 15.20 & 17.34 & 37.45 & 40.25 & 98.58 & 27.54 \\
+Full SAHI-640 & 19.44 & 100.00 & 23.30 & 23.63 & 43.90 & 57.95 & 177.44 & 104.70 \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+
+
+
+Larger windows and higher fixed budgets improve DOTA coverage at higher latency. Four 320-pixel crops cover 30.87\% of Scout misses, while four 640-pixel crops cover 67.42\% and eight 640-pixel crops cover 89.17\%. The eight-window 640-pixel route reaches 40.25\% tiny recall using 27.37 GFLOPs and 76.73\,ms E2E, versus 57.95\%, 108.44 GFLOPs, and 119.04\,ms for full SAHI-640. Full-1280 reaches 40.21\% tiny recall and 19.26\% tiny \apt{} at 15.74 GFLOPs, compared with 17.34\% tiny \apt{} for the eight-window route. Table~\ref{tab:dota} and Fig.~\ref{fig:qual} (lower panel) therefore characterize a compute--coverage trade-off against full slicing on this subset.
+
+
+\subsection{DOTA Resolution-Stratified Scaling}
+\label{sec:dota-tiers}
+
+Stratification exposes the sensitivity of both full-frame inference and fixed-budget coverage to source resolution. The mid-resolution tier spans long sides of 1,600--2,499 pixels and contains 39 images and 2,113 tiny vehicles. The ultra-resolution tier spans 2,500--4,500 pixels and contains 18 images and 277 tiny vehicles, with a mean long side of 3,401 pixels. The overall results pool all 57 images and 2,390 tiny vehicles. Table~\ref{tab:dota-tiers} recomputes AP on each pooled set and averages detector FLOPs over all native frames in that set. The FLOP count excludes the Scout forward used only to define the coverage reference for the single-pass and full-grid methods. The transfer Full-1280 uses the $\mathrm{T0}_{640}$ checkpoint.
+
+
+
+Full-1280 tiny recall falls from 44.06\% in the mid-resolution tier to 10.83\% in the ultra-resolution tier, and tiny \apt{} falls from 21.23\% to 3.96\% (Fig.~\ref{fig:budget-scaling}(b)). In the ultra-resolution tier, RB8 at $K=8$ attains 15.88\% tiny recall and 3.34\% tiny \apt{}. Its 27.31 GFLOPs exceed the single-pass cost but are a factor of $6.44$ below the 175.95 GFLOPs of full SAHI-640, which attains 61.01\% tiny recall. The eight-window route covers 43.12\% of misses from the 512-pixel Scout, down from 95.31\% in the mid-resolution tier. Its nominal pixel ratio also drops from 120.67\% to 50.72\%. The difference across tiers reflects both input scale and a change in the evaluated images, so these descriptive comparisons do not isolate a causal resolution effect.
+
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{fig8_stage_latency_and_pixel_ratio.pdf}
+\caption{Execution cost and native pixel allocation. (a) Mean CUDA Graph FP16 stage times on the paired validation images. Markers show the measured end-to-end median and P90. Full-1280 uses \braw{}. (b) Tiny working-point recall versus the nominal source pixel ratio for the VisDrone CTCF budget sweep and the pooled DOTA transfer results. Marker area encodes detector GFLOPs. The far-right point is full SAHI-640 at 57.95\% recall and $\rho_{\mathrm{px}}=1.77$. The datasets use their respective tiny-object definitions.}
+\label{fig:latency-pixels}
+\end{figure*}

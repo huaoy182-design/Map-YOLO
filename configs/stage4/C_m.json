@@ -1,0 +1,15 @@
+{
+ "name": "C_m",
+ "init": "weights/yolo26m.pt",
+ "note": "容量对比：YOLO26m，COCO 官方权重初始化，训练策略同 T9_envF",
+ "train": {
+  "epochs": 30,
+  "imgsz": 512,
+  "batch": 16,
+  "workers": 4
+ },
+ "recall": {
+  "tiny_ignore_px": 9.6,
+  "env_p": 0.5
+ }
+}

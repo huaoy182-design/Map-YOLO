@@ -1,0 +1,1 @@
+[{"tag":"S3w@640","weights":"runs/stage3/training/20261127-112012-937441/weights/last.pt","imgsz":640},{"tag":"S3w@1280","weights":"runs/stage3/training/20261127-112012-937441/weights/last.pt","imgsz":1280},{"tag":"T0_640@1280","weights":"runs/stage4/training/T0_640/weights/last.pt","imgsz":1280}]

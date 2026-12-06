@@ -1,0 +1,143 @@
+\section{Visual Failure Cases and Extended v2 Calibration}
+\subsection{Failure Case Analysis}
+\label{sec:failures}
+
+Figure~\ref{fig:failures} shows six distinct frames mined from official validation with frozen models, confidence 0.25, and matching IoU 0.50. RB8 uses four 320-pixel source windows and pack960. Full-1280 in these panels is \bmatched{}. The cases trace failures to specific pipeline stages. Frame selection is descriptive, so the examples illustrate mechanisms and trade-offs.
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{fig9_failure_cases.pdf}
+\caption{Six mined VisDrone validation frames. (a) Persistent Scout misses inside and near a selected window. (b) A false positive in a P3-selected background region. (c) Uncovered tiny targets at the four-window budget. (d) Overlapping tiny targets that remain missed inside the crop coverage. (e) A refinement-induced shift below the working IoU threshold. (f) A frame favoring the resolution-matched single pass. Boxes and crop boundaries follow the legend.}
+\label{fig:failures}
+\end{figure*}
+
+\begin{table*}[!t]
+\caption{Extended v2 calibration and paired forward timing. AP and working-point recall are percentages. In the soft grid, each entry gives tiny AP and lost IDs, and the columns identify crop-score margin and minimum clearance (pixels). In the timing panel, both latencies are in ms and peak allocation is in MiB.}
+\label{tab:extended-v2}
+\centering
+\footnotesize
+\begin{minipage}[t]{.54\linewidth}
+\vspace{0pt}
+\centering
+\setlength{\tabcolsep}{2.5pt}
+\fitresultstable{%
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$\alpha$ & $\theta_{\mathrm{ref}}$ & $-0.05,\ 0$ & $-0.05,\ 12$ & $+0.05,\ 0$ & $+0.05,\ 12$ \\
+\midrule
+0.25 & 0.65 & 10.38 / 0 & 10.38 / 0 & 10.38 / 0 & 10.38 / 0 \\
+0.25 & 0.75 & 10.35 / 0 & 10.35 / 0 & 10.35 / 0 & 10.35 / 0 \\
+0.25 & 0.85 & 10.34 / 0 & 10.34 / 0 & 10.34 / 0 & 10.34 / 0 \\
+\addlinespace
+0.50 & 0.65 & 10.41 / 0 & 10.41 / 0 & 10.41 / 0 & 10.40 / 0 \\
+0.50 & 0.75 & 10.36 / 0 & 10.35 / 0 & 10.36 / 0 & 10.35 / 0 \\
+0.50 & 0.85 & 10.34 / 0 & 10.34 / 0 & 10.34 / 0 & 10.34 / 0 \\
+\addlinespace
+0.75 & 0.65 & 10.42 / 4 & 10.42 / 4 & 10.41 / 3 & 10.41 / 3 \\
+0.75 & 0.75 & 10.35 / 3 & 10.35 / 3 & 10.35 / 2 & 10.35 / 2 \\
+0.75 & 0.85 & 10.34 / 1 & 10.34 / 1 & 10.34 / 1 & 10.34 / 1 \\
+\addlinespace
+1.00 & 0.65 & 10.41 / 5 & 10.41 / 5 & 10.41 / 4 & 10.40 / 4 \\
+1.00 & 0.75 & 10.34 / 3 & 10.34 / 3 & 10.35 / 2 & 10.35 / 2 \\
+1.00 & 0.85 & 10.34 / 1 & 10.34 / 1 & 10.34 / 1 & 10.34 / 1 \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip
+\fitresultstable{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Lost IDs} & \multicolumn{2}{c}{Soft AP gain (pp)} & Hard tiny AP gain (pp) \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Split & Hard & Soft & All & Tiny & Tiny \\
+\midrule
+Val & 35 & 9 & +0.20 & +0.07 & +0.15 \\
+Test-dev & 38 & 8 & +0.18 & +0.05 & +0.09 \\
+\bottomrule
+\end{tabular}%
+}
+\end{minipage}\hfill
+\begin{minipage}[t]{.44\linewidth}
+\vspace{0pt}
+\centering
+\setlength{\tabcolsep}{2.5pt}
+\fitresultstable{%
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Fusion & Sniper & All AP & Tiny AP & Tiny \apfifty & Tiny R \\
+\midrule
+CTCF & v1 NWD & 17.86 & 10.49 & 24.86 & 44.43 \\
+     & P345 & 17.70 & 10.09 & 24.29 & 45.22 \\
+     & P234 & 17.11 & 10.55 & 24.83 & 46.22 \\
+\midrule
+Refine & v1 NWD & 18.07 & 10.57 & 24.90 & 44.48 \\
+       & P345 & 17.91 & 10.17 & 24.31 & 45.25 \\
+       & P234 & 17.30 & 10.62 & 24.86 & 46.27 \\
+\midrule
+NMS & v1 NWD & 19.32 & 11.92 & 26.24 & 43.80 \\
+    & P345 & 19.29 & 11.62 & 25.78 & 44.83 \\
+    & P234 & 18.45 & 11.92 & 26.30 & 45.91 \\
+\bottomrule
+\end{tabular}
+}
+\par\smallskip
+\fitresultstable{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Sniper & Median & P90 & MiB \\
+\midrule
+P345 & 9.04 & 12.79 & 89.7 \\
+P234 & 9.14 & 12.98 & 95.7 \\
+\bottomrule
+\end{tabular}%
+}
+\end{minipage}
+\end{table*}
+
+\paragraph{Scout signal and window allocation}
+Panel (a) contains 42 covered tiny Scout misses that remain unmatched in the highlighted window and 29 neighboring misses outside all selected windows. Coverage and downstream recovery both constrain detection. In panel (b), the highlighted window covers no annotated target at the 50\% area criterion. Its mean P3 score is 0.0096 versus the frame mean of 0.0032, and it yields one added false positive. In panel (c), 70 persistent Scout misses lie outside all four windows. Full-1280 matches 44 tiny targets to RB8's 27 on this frame.
+
+\paragraph{Crowding and box geometry}
+Panel (d) contains 81 overlapping, geometrically covered tiny Scout misses that remain unmatched after CTCF. This case leaves ambiguity among instance separation, recognition, and fusion as causes of the residual misses. In panel (e), CTCF-Refine loses two Scout matches. The shifts reduce ground-truth IoU from 0.73 to 0.43 and from 0.61 to 0.46 at unchanged scores, moving both boxes below the 0.50 matching threshold.
+
+\paragraph{Single-pass advantage}
+Panel (f) shows 55 tiny true positives for Full-1280 and 38 for RB8, a difference of 17 under tiny-area matching. Full-1280 exceeds RB8's tiny true-positive count on 130 validation frames in the manifest's per-frame comparison. The frame-level counts use the tiny-area matching protocol, while the coverage and Scout-ID losses above use all-area matches restricted to tiny targets. A high-resolution global view can recover candidates that the packed route leaves outside its budget or fails to recognize locally.
+
+
+
+\subsection{Extended Specialist and Refinement Calibration}
+
+The YOLO26n-P234 crop specialist adds a stride-4 output and uses decoupled
+Normalized Wasserstein Distance task-aligned assignment. Its comparison with
+the decoupled P345 specialist and the v1 Sniper-NWD checkpoint holds the
+Scout, four P3-selected windows, and pack960 inputs fixed. On the crop
+validation split at epoch 15, P345 coupled versus decoupled assignment
+attains 18.46\% versus 39.19\% AP$_{50}$. The selected P234 checkpoint
+trains for 60 epochs and retains 1.74\,M fused parameters. P234 and P345
+are timed separately on 30 paired $960\times960$ FP16 forwards on the RTX
+5060 Laptop GPU. Table~\ref{tab:extended-v2} reports forward time and peak
+allocation. P234 and P345 use different trained checkpoints.
+
+The soft-refinement grid uses 100 VisDrone calibration images from 26
+scene-disjoint development and parameter scenes. It crosses blend weight
+$\alpha\in\{0.25,0.50,0.75,1.00\}$, overlap threshold
+$\theta_{\mathrm{ref}}\in\{0.65,0.75,0.85\}$, crop score margin
+$\delta_{\mathrm{ref}}\in\{-0.05,+0.05\}$, and cut clearance
+$d_{\min}\in\{0,12\}$ pixels, yielding 48 settings. The unrefined
+calibration reference is 10.34\% tiny AP and 27.02\% regular AP. Of the
+48 settings, 24 have zero lost tiny IDs and satisfy the regular-AP
+drop limit of 0.15\,pp. The selected $(0.50,0.65,-0.05,0)$ yields
+10.41\% tiny AP and 27.25\% regular AP, with zero losses. The unconstrained
+tiny-AP maximum uses $(0.75,0.65,-0.05,0)$ and loses four matches.
+The paired grid outcomes are tabulated as tiny AP and lost IDs.
+
+The earlier hard-replacement grid crosses $\theta_{\mathrm{ref}}\in
+\{0.55,0.65,0.75\}$ with $\delta_{\mathrm{ref}}\in\{-0.05,0,+0.05\}$.
+Every setting loses working-point Scout matches on calibration. The
+relaxed $(0.55,-0.05)$ setting maximizes mean tiny AP across RB7 and RB8
+subject to a regular AP drop of at most 0.15 pp per route. On the held-out
+splits that setting increases RB8 tiny AP by 0.15 and 0.09 pp and
+loses 35 and 38 matches, respectively. It loses 29 and 52 for RB7.
+The separate RB8 paired test-dev run gives 22.21\,ms P90 for CTCF
+and 22.72\,ms for hard replacement. The dedicated soft replay holds
+the v1 Sniper-NWD checkpoint and windows fixed.

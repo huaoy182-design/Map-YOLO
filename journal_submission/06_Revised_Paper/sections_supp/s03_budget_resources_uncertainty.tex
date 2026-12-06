@@ -1,0 +1,249 @@
+\section{Window Budget, Resource Audit, Timing, and Uncertainty}
+\subsection{Window Budget Sensitivity and Resource Audit}
+\label{sec:budget-audit}
+
+The VisDrone budget sweep isolates the effect of increasing the number of inspected windows. On official validation, all budgets take prefixes of the same ranked list of eight 320-pixel windows, with unique grid windows filling the list when needed. The 512-pixel Scout and seed-42 Sniper-NWD are fixed, and all positive budgets use the 960-pixel canvas. CTCF uses $\tau_K=0.20$ and $T=\eta=1$ throughout. NMS uses IoU 0.50 on boxes from the same forwards. At $K=0$, both rows use the Scout output directly.
+
+\begin{table*}[!tp]
+\caption{Window-budget sensitivity on VisDrone official validation. Coverage (Cov.), nominal crop-to-frame ratio $\rho_{\mathrm{px}}$, and all AP and recall values are percentages. Tiny AP is \apt{}. Working recall uses confidence 0.25 and IoU 0.50. Iso-FP uses the \bmatched{} reference rate of 7.98 tiny false positives per image. Lost counts track Scout-matched tiny target IDs.}
+\label{tab:budget}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\fitresultstable{%
+\begin{tabular}{@{}rrrrrrrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{2}{c}{Tiny AP} & \multicolumn{2}{c}{Tiny working recall} & \multicolumn{2}{c}{Iso-FP Tiny Recall} & \multicolumn{2}{c}{Lost} \\
+\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(l){11-12}
+$K$ & Cov. & $\rho_{\mathrm{px}}$ & Est. GFLOPs & CTCF & NMS & CTCF & NMS & CTCF & NMS & CTCF & NMS \\
+\midrule
+0 & 0.00 & 0.00 & 1.91 & 2.86 & 2.86 & 13.54 & 13.54 & 17.12 & 17.12 & 0 & 0 \\
+1 & 48.81 & 11.86 & 14.38 & 8.02 & 9.21 & 31.18 & 31.28 & 29.29 & 31.86 & 0 & 50 \\
+2 & 66.72 & 23.72 & 14.38 & 8.89 & 10.15 & 37.10 & 37.17 & 32.54 & 35.72 & 0 & 52 \\
+4 & 87.02 & 47.44 & 14.38 & 10.49 & 11.92 & 44.43 & 43.80 & 35.74 & 39.50 & 0 & 49 \\
+6 & 94.12 & 71.16 & 26.84 & 11.30 & 12.75 & 47.84 & 46.90 & 36.75 & 40.66 & 0 & 54 \\
+8 & 97.57 & 94.89 & 26.84 & 11.79 & 13.25 & 49.98 & 48.93 & 37.55 & 41.38 & 0 & 50 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+Coverage rises from 48.81\% at one window to 87.02\% at four and 97.57\% at eight (Fig.~\ref{fig:budget-scaling}(a) and Table~\ref{tab:budget}). One, two, and four windows share the 14.38 GFLOP estimate. Six and eight require a second canvas at 26.84 GFLOPs. Filling that second canvas raises CTCF tiny recall from 47.84\% to 49.98\% as the nominal source pixel ratio rises from 71.16\% to 94.89\%. Across positive budgets, NMS attains higher tiny AP and Iso-FP Tiny Recall, while CTCF retains all working-point Scout-matched tiny IDs. NMS loses 49--54 of those IDs depending on the budget. At $K=8$, the gap between 97.57\% coverage and 49.98\% final CTCF tiny recall indicates losses downstream of selection.
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=.91\textwidth]{fig7_k_budget_and_dota_scaling.pdf}
+\caption{Window budget and image scale. (a) VisDrone validation coverage of Scout-missed tiny targets and tiny \apt{} for CTCF and NMS. The upper axis gives the nominal crop-to-frame pixel ratio. (b) Tiny vehicle \apt{} for the two DOTA-v1.0 long-side tiers. DOTA RB8 uses native 640-pixel windows.}
+\label{fig:budget-scaling}
+\end{figure*}
+
+The resource audit separates stored weights, source-pixel allocation, and execution cost. Each audited YOLO26n checkpoint contains exactly 2,538,260 stored parameters (2.54\,M) before deployment-layer fusion, excluding buffers. RB7 and RB8 store separate Scout and Sniper-NWD checkpoints, totaling 5,076,520 parameters (5.08\,M). A shared-checkpoint route counts its parameters once. Table~\ref{tab:resource-audit} records all 83 archived evidence rows, with all-area precision, recall, and F1 at the fixed working point alongside AP and the matching timing evidence. Peak VRAM is peak allocated GPU memory. The ratio $\rho_{\mathrm{px}}$ counts nominal source crop area, so overlapping full-grid tiles can exceed 100\%. In the cross-method audit, the high-resolution full-frame baseline has $\rho_{\mathrm{px}}=100\%$, and Scout-only inference has $\rho_{\mathrm{px}}=0$.
+
+\begin{table*}[!tp]
+\caption{Full archived resource and detection audit by evidence cohort. P, R, F1, AP, and nominal crop-to-frame ratio $\rho_{\mathrm{px}}$ are percentages. Parameters count unique stored weights in millions. VRAM is peak MiB, FPS uses the reciprocal median, and E2E times are in ms. Dashes denote missing entries in the corresponding archive row.}
+\label{tab:resource-audit}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\fitresultstable{%
+\begin{tabular}{@{}llrrrrrrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Working point} & \multicolumn{2}{c}{AP} & & & & & & & \multicolumn{3}{c}{E2E (ms)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(l){14-16}
+Evidence & Method & P & R & F1 & All & Tiny & Win. & $\rho_{\mathrm{px}}$ & M param. & GFLOPs & VRAM & FPS & Mean & Median & P90 \\
+\midrule
+Val Route B & Full-512 & 62.74 & 33.02 & 43.26 & 11.23 & 2.86 & 0.00 & 0.00 & 2.54 & 1.91 & 31.73 & 124.66 & 8.31 & 8.02 & 10.77 \\
+Val Route B & Full-640 & 64.73 & 38.79 & 48.51 & 13.89 & 4.68 & 0.00 & 0.00 & 2.54 & 3.20 & 33.04 & 114.22 & 9.28 & 8.75 & 12.29 \\
+Val Route B & \braw{} & 66.43 & 51.94 & 58.30 & 19.90 & 11.06 & 0.00 & 100.00 & 2.54 & 12.76 & 38.55 & 72.59 & 13.87 & 13.78 & 17.01 \\
+Val Route B & Grid-4 / pack672 & 56.92 & 39.54 & 46.66 & 12.67 & 4.08 & 4.00 & 47.44 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Val Route B & RB1 & 55.02 & 45.27 & 49.67 & 13.93 & 5.78 & 4.00 & 47.44 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Val Route B & RB2 & 55.43 & 50.20 & 52.68 & 15.75 & 7.12 & 4.00 & 47.44 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Val Route B & RB3 & 53.77 & 49.78 & 51.70 & 14.99 & 6.79 & 4.00 & 47.44 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Val Route B & RB4 & 55.29 & 51.59 & 53.38 & 15.67 & 8.80 & 4.00 & 47.44 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Val Route B & RB5 & 55.71 & 51.07 & 53.29 & 15.94 & 8.96 & 4.00 & 47.44 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Val Route B & RB6 & 56.44 & 52.20 & 54.23 & 16.44 & 7.52 & 4.00 & 47.44 & 5.08 & 7.30 & 34.34 & 51.10 & 19.87 & 19.57 & 22.31 \\
+Val Route B & RB7 & 55.68 & 52.74 & 54.17 & 16.52 & 7.70 & 4.00 & 47.44 & 5.08 & 7.86 & 34.34 & 58.54 & 17.39 & 17.08 & 20.52 \\
+Val Route B & RB8 & 56.67 & 56.56 & 56.61 & 17.86 & 10.49 & 4.00 & 47.44 & 5.08 & 14.38 & 38.38 & 46.41 & 21.81 & 21.55 & 25.25 \\
+Val Route B & RB9 & 57.09 & 55.98 & 56.53 & 18.09 & 10.49 & 4.00 & 47.44 & 5.08 & -- & -- & -- & -- & -- & -- \\
+Val Route B & RB10 & 59.80 & 51.96 & 55.61 & 17.17 & 9.37 & 4.00 & 47.44 & 5.08 & -- & -- & -- & -- & -- & -- \\
+Val factorial & Full-512 & 62.74 & 33.02 & 43.26 & 11.23 & 2.86 & 0.00 & 0.00 & 2.54 & 1.91 & 31.73 & 124.66 & 8.31 & 8.02 & 10.77 \\
+Val factorial & Full-640 & 64.73 & 38.79 & 48.51 & 13.89 & 4.68 & 0.00 & 0.00 & 2.54 & 3.20 & 33.04 & 114.22 & 9.28 & 8.75 & 12.29 \\
+Val factorial & \braw{} & 66.43 & 51.94 & 58.30 & 19.90 & 11.06 & 0.00 & 100.00 & 2.54 & 12.76 & 38.55 & 72.59 & 13.87 & 13.78 & 17.01 \\
+Val factorial & \bmatched{} & 70.01 & 54.59 & 61.35 & 23.49 & 12.64 & 0.00 & 100.00 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Val factorial & $\mathrm{T0} {1280}@640$ & 66.72 & 37.51 & 48.02 & 14.27 & 4.21 & 0.00 & 0.00 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Val factorial & G1 / NMS & 58.55 & 50.92 & 54.47 & 16.17 & 9.84 & 4.00 & 47.44 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Val factorial & G1 / WBF & 75.83 & 38.37 & 50.96 & 16.69 & 9.55 & 4.00 & 47.44 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Val factorial & G1 / SCAHI f5 & 75.72 & 39.86 & 52.23 & 17.84 & 10.59 & 4.00 & 47.44 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Val factorial & G1 / SCAHI f13 & 72.38 & 38.50 & 50.26 & 17.96 & 10.69 & 4.00 & 47.44 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Val factorial & G1 / CTCF & 55.29 & 51.59 & 53.38 & 15.67 & 8.80 & 4.00 & 47.44 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Val factorial & G2 / NMS & 61.11 & 56.10 & 58.50 & 19.32 & 11.92 & 4.00 & 47.44 & 5.08 & -- & -- & -- & -- & -- & -- \\
+Val factorial & G2 / WBF & 77.20 & 41.94 & 54.36 & 18.98 & 11.38 & 4.00 & 47.44 & 5.08 & -- & -- & -- & -- & -- & -- \\
+Val factorial & G2 / SCAHI f5 & 76.53 & 43.84 & 55.75 & 20.43 & 12.44 & 4.00 & 47.44 & 5.08 & -- & -- & -- & -- & -- & -- \\
+Val factorial & G2 / SCAHI f13 & 73.31 & 42.60 & 53.88 & 20.67 & 12.85 & 4.00 & 47.44 & 5.08 & -- & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[!tp]
+\centering
+\textbf{Table~\ref{tab:resource-audit} (continued)}\par\smallskip
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\fitresultstable{%
+\begin{tabular}{@{}llrrrrrrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Working point} & \multicolumn{2}{c}{AP} & & & & & & & \multicolumn{3}{c}{E2E (ms)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(l){14-16}
+Evidence & Method & P & R & F1 & All & Tiny & Win. & $\rho_{\mathrm{px}}$ & M param. & GFLOPs & VRAM & FPS & Mean & Median & P90 \\
+\midrule
+Val factorial & G2 / CTCF & 56.67 & 56.56 & 56.61 & 17.86 & 10.49 & 4.00 & 47.44 & 5.08 & 14.38 & 38.38 & 46.41 & 21.81 & 21.55 & 25.25 \\
+Val factorial & G3 / NMS & 55.93 & 54.82 & 55.37 & 18.40 & 9.62 & 5.19 & 216.24 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Val factorial & G3 / WBF & 76.38 & 42.59 & 54.69 & 18.97 & 9.80 & 5.19 & 216.24 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Val factorial & G3 / SCAHI f5 & 78.83 & 40.50 & 53.51 & 19.95 & 10.32 & 5.19 & 216.24 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Val factorial & G3 / SCAHI f13 & 76.60 & 39.18 & 51.84 & 20.26 & 10.51 & 5.19 & 216.24 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Val factorial & G3 / CTCF & 51.57 & 57.00 & 54.15 & 17.07 & 8.73 & 5.19 & 216.24 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Val factorial & G4 / NMS & 58.82 & 56.75 & 57.77 & 20.28 & 10.67 & 5.19 & 216.24 & 5.08 & -- & -- & -- & -- & -- & -- \\
+Val factorial & G4 / WBF & 78.50 & 44.11 & 56.48 & 20.59 & 10.59 & 5.19 & 216.24 & 5.08 & -- & -- & -- & -- & -- & -- \\
+Val factorial & G4 / SCAHI f5 & 78.95 & 42.17 & 54.97 & 21.30 & 10.78 & 5.19 & 216.24 & 5.08 & -- & -- & -- & -- & -- & -- \\
+Val factorial & G4 / SCAHI f13 & 76.97 & 40.86 & 53.38 & 21.80 & 11.08 & 5.19 & 216.24 & 5.08 & -- & -- & -- & -- & -- & -- \\
+Val factorial & G4 / CTCF & 52.90 & 59.04 & 55.80 & 18.10 & 9.43 & 5.19 & 216.24 & 5.08 & -- & -- & -- & -- & -- & -- \\
+Test-dev & Full-512 & 60.20 & 29.13 & 39.26 & 9.46 & 2.19 & 0.00 & 0.00 & 2.54 & 2.04 & 60.63 & 117.02 & -- & 8.55 & 11.05 \\
+Test-dev & Full-640 & 62.24 & 34.97 & 44.78 & 11.85 & 3.59 & 0.00 & 0.00 & 2.54 & 3.37 & 61.57 & 108.82 & -- & 9.19 & 11.38 \\
+Test-dev & \braw{} & 63.95 & 47.89 & 54.77 & 17.05 & 8.08 & 0.00 & 100.00 & 2.54 & 13.58 & 69.48 & 79.13 & -- & 12.64 & 15.64 \\
+Test-dev & \bmatched{} & 67.45 & 48.38 & 56.34 & 18.85 & 8.76 & 0.00 & 100.00 & 2.54 & 13.58 & 69.48 & 76.80 & -- & 13.02 & 15.54 \\
+Test-dev & RB7 & 51.92 & 43.06 & 47.08 & 12.08 & 5.31 & 4.00 & 35.05 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Test-dev & RB7 & 52.74 & 44.13 & 48.05 & 12.41 & 5.50 & 4.00 & 35.05 & 5.08 & 7.99 & 62.81 & 57.03 & -- & 17.53 & 23.04 \\
+Test-dev & G1 / NMS & 55.28 & 44.60 & 49.37 & 12.93 & 6.84 & 4.00 & 35.05 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Test-dev & G1 / WBF & 71.84 & 34.27 & 46.40 & 13.08 & 6.71 & 4.00 & 35.05 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Test-dev & G1 / SCAHI f13 & 68.32 & 35.92 & 47.08 & 14.66 & 7.57 & 4.00 & 35.05 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Test-dev & G1 / CTCF & 53.32 & 43.71 & 48.04 & 12.40 & 6.04 & 4.00 & 35.05 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Test-dev & G2 / NMS & 57.05 & 46.98 & 51.53 & 14.60 & 7.89 & 4.00 & 35.05 & 5.08 & -- & -- & -- & -- & -- & -- \\
+Test-dev & G2 / WBF & 73.32 & 35.54 & 47.87 & 14.36 & 7.58 & 4.00 & 35.05 & 5.08 & -- & -- & -- & -- & -- & -- \\
+Test-dev & G2 / SCAHI f13 & 68.80 & 38.06 & 49.01 & 16.02 & 8.55 & 4.00 & 35.05 & 5.08 & 14.50 & 128.92 & 28.62 & -- & 34.94 & 55.56 \\
+Test-dev & G2 / CTCF & 54.38 & 46.26 & 49.99 & 13.23 & 6.94 & 4.00 & 35.05 & 5.08 & 14.50 & 66.85 & 46.00 & -- & 21.74 & 26.59 \\
+Test-dev & RB10 & 58.06 & 42.85 & 49.31 & 13.11 & 6.46 & 4.00 & 35.05 & 5.08 & -- & -- & -- & -- & -- & -- \\
+Test-dev & G3 / NMS & 49.73 & 51.55 & 50.62 & 16.28 & 7.96 & 6.11 & 205.27 & 2.54 & 36.87 & 62.45 & 25.48 & -- & 39.25 & 53.72 \\
+Test-dev & G3 / WBF & 72.68 & 39.96 & 51.57 & 16.30 & 8.10 & 6.11 & 205.27 & 2.54 & -- & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[!tp]
+\centering
+\textbf{Table~\ref{tab:resource-audit} (continued)}\par\smallskip
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\fitresultstable{%
+\begin{tabular}{@{}llrrrrrrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Working point} & \multicolumn{2}{c}{AP} & & & & & & & \multicolumn{3}{c}{E2E (ms)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(l){14-16}
+Evidence & Method & P & R & F1 & All & Tiny & Win. & $\rho_{\mathrm{px}}$ & M param. & GFLOPs & VRAM & FPS & Mean & Median & P90 \\
+\midrule
+Test-dev & G3 / SCAHI f13 & 73.48 & 38.16 & 50.23 & 17.98 & 8.98 & 6.11 & 205.27 & 2.54 & 36.87 & 189.57 & 21.58 & -- & 46.34 & 70.45 \\
+Test-dev & G3 / CTCF & 46.08 & 52.44 & 49.05 & 14.34 & 6.92 & 6.11 & 205.27 & 2.54 & -- & -- & -- & -- & -- & -- \\
+Test-dev & G4 / NMS & 51.37 & 50.80 & 51.08 & 16.39 & 7.53 & 6.11 & 205.27 & 5.08 & -- & -- & -- & -- & -- & -- \\
+Test-dev & G4 / SCAHI f13 & 72.00 & 37.73 & 49.51 & 17.90 & 8.51 & 6.11 & 205.27 & 5.08 & -- & -- & -- & -- & -- & -- \\
+Test-dev & G4 / CTCF & 46.71 & 52.24 & 49.32 & 13.96 & 6.52 & 6.11 & 205.27 & 5.08 & -- & -- & -- & -- & -- & -- \\
+Val refine & RB7 & 55.68 & 52.74 & 54.17 & 16.52 & 7.70 & 4.00 & 47.44 & 5.08 & 7.86 & 34.34 & 58.54 & 17.39 & 17.08 & 20.52 \\
+Val refine & RB7 CTCF Refine & 55.82 & 52.88 & 54.31 & 16.82 & 7.83 & 4.00 & 47.44 & 5.08 & -- & -- & -- & -- & -- & -- \\
+Val refine & RB8 & 56.67 & 56.56 & 56.61 & 17.86 & 10.49 & 4.00 & 47.44 & 5.08 & 14.38 & 38.38 & 46.41 & 21.81 & 21.55 & 25.25 \\
+Val refine & RB8 CTCF Refine & 56.78 & 56.66 & 56.72 & 18.18 & 10.64 & 4.00 & 47.44 & 5.08 & -- & -- & -- & -- & -- & -- \\
+Test refine & RB7 & 52.74 & 44.13 & 48.05 & 12.41 & 5.50 & 4.00 & 35.05 & 5.08 & -- & -- & -- & -- & -- & -- \\
+Test refine & RB7 CTCF Refine & 52.84 & 44.20 & 48.14 & 12.65 & 5.58 & 4.00 & 35.05 & 5.08 & -- & -- & -- & -- & -- & -- \\
+Test refine & RB8 & 54.38 & 46.26 & 49.99 & 13.23 & 6.94 & 4.00 & 35.05 & 5.08 & 14.50 & 25.20 & 51.56 & -- & 19.39 & 22.21 \\
+Test refine & RB8 CTCF Refine & 54.47 & 46.33 & 50.07 & 13.50 & 7.03 & 4.00 & 35.05 & 5.08 & 14.50 & 25.20 & 50.43 & -- & 19.83 & 22.72 \\
+Val timing & Full-512 & -- & -- & -- & -- & -- & 0.00 & 0.00 & 2.54 & 1.91 & 61.33 & 108.86 & 9.81 & 9.19 & 12.47 \\
+Val timing & Full-640 & -- & -- & -- & -- & -- & 0.00 & 0.00 & 2.54 & 3.20 & 62.55 & 101.40 & 10.62 & 9.86 & 13.83 \\
+Val timing & \braw{} & -- & -- & -- & -- & -- & 0.00 & 100.00 & 2.54 & 12.76 & 72.51 & 60.58 & 17.29 & 16.51 & 20.79 \\
+Val timing & RB6 & -- & -- & -- & -- & -- & 4.00 & 47.44 & 5.08 & 7.30 & 65.18 & 44.35 & 23.04 & 22.55 & 27.26 \\
+Val timing & RB7 & -- & -- & -- & -- & -- & 4.00 & 47.44 & 5.08 & 7.86 & 66.08 & 50.59 & 20.94 & 19.77 & 25.39 \\
+Val timing & RB8 & -- & -- & -- & -- & -- & 4.00 & 47.44 & 5.08 & 14.38 & 72.22 & 39.14 & 26.56 & 25.55 & 31.40 \\
+Val timing & seq 4x640 & -- & -- & -- & -- & -- & 4.00 & 47.44 & 5.08 & 23.46 & 65.18 & 23.49 & 43.64 & 42.58 & 48.41 \\
+Val timing & Full-512 & -- & -- & -- & -- & -- & 0.00 & 0.00 & 2.54 & 1.91 & 31.73 & 124.66 & 8.31 & 8.02 & 10.77 \\
+Val timing & Full-640 & -- & -- & -- & -- & -- & 0.00 & 0.00 & 2.54 & 3.20 & 33.04 & 114.22 & 9.28 & 8.75 & 12.29 \\
+Val timing & \braw{} & -- & -- & -- & -- & -- & 0.00 & 100.00 & 2.54 & 12.76 & 38.55 & 72.59 & 13.87 & 13.78 & 17.01 \\
+Val timing & RB6 & -- & -- & -- & -- & -- & 4.00 & 47.44 & 5.08 & 7.30 & 34.34 & 51.10 & 19.87 & 19.57 & 22.31 \\
+Val timing & RB7 & -- & -- & -- & -- & -- & 4.00 & 47.44 & 5.08 & 7.86 & 34.34 & 58.54 & 17.39 & 17.08 & 20.52 \\
+Val timing & RB8 & -- & -- & -- & -- & -- & 4.00 & 47.44 & 5.08 & 14.38 & 38.38 & 46.41 & 21.81 & 21.55 & 25.25 \\
+Val timing & seq 4x640 & -- & -- & -- & -- & -- & 4.00 & 47.44 & 5.08 & 23.46 & 34.34 & 27.79 & 36.17 & 35.98 & 41.61 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+
+The stage profile in Fig.~\ref{fig:latency-pixels}(a) tests the latency condition in Section~\ref{sec:complexity}. On the paired validation images, RB7 uses 7.86 GFLOPs and 34.34\,MiB versus 12.76 GFLOPs and 38.55\,MiB for \braw{}. RB7 nevertheless takes 17.39\,ms mean end-to-end versus 13.87\,ms for \braw{}. The added processing includes prior extraction and selection, packing, a separate crop pass, remapping, and fusion. Figure~\ref{fig:latency-pixels}(b) in Section~\ref{sec:dota-tiers} relates detector compute and source-pixel allocation to working-point recall. The plotted budget sweep reports quality and estimated detector FLOPs. The latency bars report the measured routes from the paired timing benchmark.
+
+
+
+
+\subsection{Eager Versus CUDA Graph Timing}
+\label{sec:runtime}
+
+The paired validation-image benchmark identifies the eager launch floor as a major component of detector time. Measurements use an RTX 5060 Laptop GPU, PyTorch 2.15.0 and CUDA 13.2 on Windows, with 30 shared images and two alternating repeats. End-to-end timing includes JPEG decode and all processing stages, while no-decode timing starts from a decoded frame. Timing uses an inference confidence of 0.05 and a 300-detection cap in the validation timing runner. Eager FP32 single-pass forward times rise from 11.14 to 11.82\,ms as detector compute grows from 1.91 to 12.76 GFLOPs. In the eager FP16 RB8 run, median P3 extraction takes 0.26\,ms and the selector takes 0.41\,ms. Figure~\ref{fig:selector} relates allocation to execution.
+
+\begin{table*}[!tp]
+\caption{Paired validation-image stage timing on an RTX 5060 Laptop GPU. Times are in milliseconds. All timing columns except P90 are medians. Per-route forward stage times sum the Scout and Sniper stage medians, and GPU-event time measures the captured forwards. Graph no-decode time retains the other pipeline stages.}
+\label{tab:timing}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\fitresultstable{%
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Method & \shortstack{Eager FP32\\forward $\downarrow$} & \shortstack{Eager FP16\\forward $\downarrow$} & \shortstack{Eager FP16\\E2E $\downarrow$} & \shortstack{Graph FP16\\forward $\downarrow$} & \shortstack{Graph FP16\\GPU event $\downarrow$} & \shortstack{Graph FP16\\fusion $\downarrow$} & \shortstack{Graph FP16\\no decode $\downarrow$} & \shortstack{Graph FP16\\E2E $\downarrow$} & \shortstack{Graph FP16\\P90 $\downarrow$} \\
+\midrule
+Full-512 & 11.14 & 13.03 & \textbf{19.75} & 2.30 & 2.30 & -- & 4.68 & \textbf{8.02} & \textbf{10.77} \\
+Full-640 & 11.45 & 13.23 & 20.43 & 2.75 & 2.75 & -- & 5.36 & 8.75 & 12.29 \\
+Full-1280 & 11.82 & 13.43 & 22.24 & 5.71 & 5.71 & -- & 10.29 & 13.78 & 17.01 \\
+RB6 & 22.39 & 25.67 & 41.84 & 5.74 & 5.74 & 0.99 & 16.03 & 19.57 & 22.31 \\
+\rowcolor{gray!10}
+RB7 & 22.93 & 25.77 & \textbf{39.07} & 6.13 & 6.13 & 1.03 & 13.90 & \textbf{17.08} & \textbf{20.52} \\
+\rowcolor{gray!10}
+RB8 & 22.76 & 25.84 & 41.65 & 7.86 & 7.87 & 1.16 & 18.14 & 21.55 & 25.25 \\
+Sequential-4 & 53.87 & 61.05 & 85.50 & 15.79 & 15.79 & 1.20 & 32.81 & 35.98 & 41.61 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+Graph replay and mosaic packing reduce different parts of end-to-end cost. CUDA Graph FP16 reduces RB7 and RB8 median end-to-end times from 39.07 and 41.65\,ms to 17.08 and 21.55\,ms. The reciprocals are 58.5 and 46.4 frames/s, or 72.0 and 55.1 frames/s for decoded frames. The four sequential forwards still take 35.98\,ms end to end in graph mode. Six static graphs took 327--419\,ms to capture across the two tested precisions, outside the steady-state latency measurements. Same-precision parity used five images and 15 raw calls per precision and observed zero raw, coordinate, or count discrepancy. On test-dev, the GPU-event medians are 3.53 and 4.50\,ms for RB7 and RB8, illustrating that stage timings also depend on image shape and measurement protocol.
+
+
+\subsection{Scene-Level Uncertainty}
+\label{sec:scene-ci}
+
+Paired scene resampling measures uncertainty while retaining the within-scene dependence of images. For each split we draw its original number of scenes with replacement, using 2,000 shared draws per method pair and seed 42. We recompute the pooled metrics from cached evaluation matches, including images repeated by resampling. We report 95\% percentile intervals for paired differences and twice the smaller inclusive tail proportion around zero, capped at one. For contrasts with zero empirical tail mass, we report $p<0.0005$ at the resampling resolution. Iso-FP uses fixed rounded budgets of 7.98 and 5.43 tiny FP per image for validation and test-dev. This accounts for the small differences from exact-reference Iso-FP estimates in Tables~\ref{tab:factorial} and~\ref{tab:supp-test}.
+
+\begin{table}[!t]
+\caption{Paired scene bootstrap contrasts. Contrasts use tiny \apt{} unless marked IR. Differences and 95\% confidence intervals are in pp. S and N denote SCAHI $f=13$ and NMS. M and U denote \bmatched{} and \braw{}, respectively. Ref denotes RB8 CTCF-Refine versus CTCF. IR denotes Iso-FP Tiny Recall.}
+\label{tab:scene-ci}
+\centering
+\footnotesize
+\fitresultstable{%
+\begin{tabular}{@{}l@{\hspace{5pt}}r@{\hspace{5pt}}r@{\hspace{5pt}}r@{}}
+\toprule
+Contrast (left vs.\ right) & $\Delta$ & 95\% CI & $p$ \\
+\midrule
+\multicolumn{4}{@{}l}{Official validation (76 scenes)} \\
+G2-S vs. M & +0.21 & [$-$0.83, +0.89] & 0.579 \\
+G2-N vs. M (IR) & +0.25 & [$-$0.75, +1.27] & 0.586 \\
+G2-S vs. G1-S & +2.17 & [+1.32, +2.88] & $<\!0.0005$ \\
+G2-S vs. G4-S & +1.78 & [+0.82, +2.46] & $<\!0.0005$ \\
+Ref & +0.15 & [+0.12, +0.19] & $<\!0.0005$ \\
+\midrule
+\multicolumn{4}{@{}l}{Test-dev (61 scenes)} \\
+G2-S vs. M & $-$0.21 & [$-$0.82, +1.23] & 0.777 \\
+G2-S vs. U & +0.48 & [$-$0.11, +2.20] & 0.104 \\
+G2-S vs. G4-S & +0.05 & [$-$1.04, +0.78] & 0.973 \\
+G2-N vs. G4-N (IR) & +0.85 & [$-$1.34, +2.70] & 0.330 \\
+Ref & +0.09 & [+0.06, +0.17] & $<\!0.0005$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+The bootstrap supports positive validation contrasts for the crop checkpoint and packed window policy under SCAHI $f=13$. G2 exceeds G1 by 2.17 pp (95\% CI [1.32, 2.88]) and G4 by 1.78 pp ([0.82, 2.46]), both with $p<0.0005$. The RB8 refinement differences also have positive intervals on both splits (Table~\ref{tab:scene-ci}). In comparison, the G2 SCAHI tiny \apt{} intervals against \bmatched{} span zero on validation and test-dev. The same holds for G2 versus G4 on test-dev and for the two bootstrap Iso-FP contrasts. These intervals leave the direction of the corresponding population differences unresolved.

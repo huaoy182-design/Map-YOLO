@@ -29,7 +29,7 @@ def variants(tags, splits=("parameters", "development"), name="variants"):
                ("大目标召回 @0.25", lambda r: r["confs"]["0.25"]["groups"]["large"]["any"]["recall"]),
                ("每图 FP @0.25", lambda r: r["confs"]["0.25"]["fp_any"]["fp_per_image"]))
     width = 0.8 / len(splits)
-    for ax, (title, fn) in zip(axes, metrics):
+    for k_ax, (ax, (title, fn)) in enumerate(zip(axes, metrics)):
         for i, s in enumerate(splits):
             ax.bar([k + i * width for k in range(len(tags))], [fn(data[t][s]) for t in tags], width,
                    label=s, color=C[i])
@@ -37,10 +37,10 @@ def variants(tags, splits=("parameters", "development"), name="variants"):
                       fontsize=8)
         ax.set_title(title)
         ax.grid(axis="y", alpha=0.3)
-        if "FP" not in title:
+        if k_ax < 2:
             vals = [fn(data[t][s]) for t in tags for s in splits]
             ax.set_ylim(max(0, min(vals) - 0.08), min(1, max(vals) + 0.04))
-    axes[0].legend()
+    axes[0].legend(loc="lower right", fontsize=8)
     fig.tight_layout()
     FIG.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIG / f"{name}.png", dpi=150)
@@ -103,7 +103,8 @@ def robustness(runs, split="parameters", conf="0.25", name="robustness", group="
     ax.set_xticks([k + width * (len(runs) - 1) / 2 for k in range(len(kinds))], kinds)
     ax.set_ylabel(f"{group} 类别无关召回 @{conf}")
     ax.set_title(f"{split}：固定强度 0.8 的环境扰动")
-    ax.legend()
+    ax.set_ylim(0.3, 1.0)
+    ax.legend(loc="lower center", ncol=len(runs), fontsize=8)
     ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
     fig.savefig(FIG / f"{name}.png", dpi=150)
@@ -117,14 +118,16 @@ def resolution_cost(run, timing, flops, name="resolution_cost", split="official_
     res = [256, 320, 416, 512, 640, 960, 1280]
     fig, axes = plt.subplots(1, 2, figsize=(11, 4))
     ms = [t[f"res{R}"]["summary"]["e2e_median_ms"] for R in res]
-    for g, c in (("large", C[2]), ("regular", C[1]), ("small", C[0]), ("tiny", C[5])):
+    for g, label, c in (("large", "大目标", C[2]), ("regular", "常规目标", C[1]),
+                        ("small", "小目标", C[0]), ("tiny", "极小目标", C[5])):
         y = [ev[f"{split}-{R}"]["confs"]["0.25"]["groups"][g]["any"]["recall"] for R in res]
-        axes[0].plot(ms, y, "-o", color=c, label=g)
+        axes[0].scatter(ms, y, color=c, label=label)
         for R, x, v in zip(res, ms, y):
             if g == "large":
                 axes[0].annotate(str(R), (x, v), fontsize=7, xytext=(2, 4), textcoords="offset points")
     axes[0].set_xlabel("端到端中位时延 ms（单图，含读图）")
     axes[0].set_ylabel("类别无关召回 @0.25")
+    axes[0].margins(x=0.1)
     axes[0].legend()
     axes[0].grid(alpha=0.3)
     axes[1].bar([str(R) for R in res], [fl[str(R)]["gflops_1360x765"] for R in res], color=C[0])

@@ -1,0 +1,22 @@
+{
+  "seed": 142,
+  "weights": "runs/stage4/training/T0_640/weights/last.pt",
+  "sizes": [320, 480, 640],
+  "thresholds": [4, 6, 8, 12, 16, 24],
+  "modes": ["hard_ignore", "step_weight", "sigmoid_weight"],
+  "screen_size": 480,
+  "small_weight": 0.25,
+  "sharpness": 4.0,
+  "env_p": 0.35,
+  "degrade_p": 0.25,
+  "degrade_range": [0.5, 0.85],
+  "training": {"batch": 16, "workers": 0, "lr0": 0.001, "optimizer": "AdamW", "amp": true, "mosaic": 0.5},
+  "smoke": {"images": 24, "epochs": 1, "monitor": 8},
+  "screen": {"images": 192, "epochs": 3, "monitor": 24},
+  "confirm": {"images": 960, "epochs": 8, "monitor": 80},
+  "target_band_480": 12,
+  "structural_gate_min_gain": 0.01,
+  "confidence": 0.25,
+  "fp_per_image_budget": 10,
+  "selection": "参数集上以各臂相同的 480 有效边长 ≥12 px 真值为主。按每图类别无关 FP≤10 的网格工作点比较同类召回，选最佳非 uniform 与 uniform 在三个输入尺寸确认。短跑对照只用同一训练尺寸判断策略变化。P3 结构门槛只用开发集：同类召回至少提高 1 个百分点，按场景配对区间下界为正，且每图 FP≤10。官方集不参与选择。"
+}

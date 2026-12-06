@@ -1,0 +1,38 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\DeclareMathSizes{10}{10}{7}{6}
+\DeclareMathSizes{9}{9}{7}{6}
+\DeclareMathSizes{8}{8}{6}{6}
+\DeclareMathSizes{7}{7}{6}{6}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,colortbl,multirow,cite,url}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\IEEEbibitemsep}{0pt plus 0.5pt}
+\graphicspath{{figures/}}
+\newcommand{\apt}{\ensuremath{\mathrm{AP}_{50:95}}}
+\newcommand{\apfifty}{\ensuremath{\mathrm{AP}_{50}}}
+\newcommand{\iou}{\operatorname{IoU}}
+\newcommand{\ios}{\operatorname{IOS}}
+\newcommand{\braw}{\ensuremath{\mathrm{T0}_{640}@1280}}
+\newcommand{\bmatched}{\ensuremath{\mathrm{T0}_{1280}@1280}}
+% Algorithm numbering is independent of IEEEtran table numbering.
+\newcounter{mapalgorithm}
+\newcommand{\fitresultstable}[1]{%
+  \resizebox{\ifdim\width>.99\linewidth .99\linewidth\else\width\fi}{!}{#1}}
+\title{Map-YOLO: Diagnostic-Driven Budgeted Reinspection for Real-Time Aerial Tiny-Object Detection}
+% Insert the author byline, affiliations, correspondence, and funding after author approval.
+\author{Anonymous Authors\thanks{Manuscript prepared for IEEE Transactions submission. Code, frozen manifests, and evaluation logs are archived in the Map-YOLO repository.}}
+\begin{document}
+\bstctlcite{BSTcontrol}
+\maketitle
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_method}
+\input{sections/04_experiments}
+\input{sections/05_discussion}
+\input{sections/06_conclusion}
+% Compile supplementary.tex separately for the extended analyses.
+\IEEEtriggeratref{17}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

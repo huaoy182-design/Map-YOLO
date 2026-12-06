@@ -1,0 +1,3 @@
+[
+  {"tag": "T10_tiny_assignment@512", "weights": "runs/stage4/training/T10_tiny_assignment/weights/last.pt", "imgsz": 512}
+]

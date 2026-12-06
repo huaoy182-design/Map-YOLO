@@ -1,0 +1,30 @@
+{
+  "status": "candidate_for_larger_validation",
+  "override": {
+    "optimizer": "MuSGD"
+  },
+  "common_config": "configs/yolo_training_pilot.json",
+  "protocol": "configs/yolo_frontier_screen.json",
+  "confirmation": "runs/opencode-yolo-expansion-20261204/confirm/confirmation.json",
+  "checkpoints": {
+    "142": {
+      "path": "runs/opencode-yolo-expansion-20261204/screen/training/musgd/weights/last.pt",
+      "sha256": "4fe1157a74b11995a02eb314afe8585e9ac30fbef729a69ed4aedea505beda5c"
+    },
+    "314": {
+      "path": "runs/opencode-yolo-expansion-20261204/confirm/seed-314/training/musgd/weights/last.pt",
+      "sha256": "f3109529e12b201149fed71f98a9391d9233969004a6a899de7f353094d6212e"
+    },
+    "2718": {
+      "path": "runs/opencode-yolo-expansion-20261204/confirm/seed-2718/training/musgd/weights/last.pt",
+      "sha256": "67064c82ff8793f9a1fc3a586c2a19f71244dabe41ad6ebf02ceed1ad237c671"
+    }
+  },
+  "scaled_validation": {
+    "checkpoint": "runs/opencode-yolo-scaled-20261204/training/MuSGD/weights/last.pt",
+    "sha256": "7e2d6fed4b9228d7b50e2b96fd88bcfdea5eac073767d81d1acce83736d66d9a",
+    "comparison": "runs/opencode-yolo-scaled-20261204/scaled-summary.json",
+    "scene_intervals": "runs/opencode-yolo-scaled-20261204/paired-scene-intervals.json",
+    "status": "retained_candidate"
+  }
+}

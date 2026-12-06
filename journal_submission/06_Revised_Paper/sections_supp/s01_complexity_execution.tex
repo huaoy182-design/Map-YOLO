@@ -1,0 +1,54 @@
+\section{Complexity, Recall Propagation, and Multi-Shape CUDA Graph Execution}
+\subsection{Complexity, Recall Propagation, and Compute-Benefit Conditions}
+\label{sec:complexity}
+
+The Scout trades local sampling density for a full-frame view. Map-YOLO ranks native windows with a stride-8 P3 field, packs up to four windows per canvas, and merges mapped crop detections with Scout predictions. The equations below describe the default single-Scout path. The hierarchical Scout adds four sequential quadrant forwards before the same crop stage. For a source frame of width $W$ and height $H$ and a nominal input side $S_{\mathrm{in}}$, aspect-preserving letterboxing uses
+\begin{equation}
+ s_{\mathrm{scout}} = \min\!\left(\frac{S_{\mathrm{in}}}{W},
+                                  \frac{S_{\mathrm{in}}}{H}\right).
+ \label{eq:scout-scale}
+\end{equation}
+Before resize rounding and padding, a target of native width $w$ and height $h$ spans $s_{\mathrm{scout}}w$ by $s_{\mathrm{scout}}h$ input pixels. Its linear dimensions and sampled area scale by $s_{\mathrm{scout}}$ and $s_{\mathrm{scout}}^2$, respectively. As the source long side grows at fixed $S_{\mathrm{in}}$, a same-size native target occupies fewer input pixels and a smaller fraction of a stride-8 cell. This weakens the signal available for both Scout detections and P3 window placement.
+
+Coverage bounds the fraction of Scout misses available for crop recovery. Take $R_{\mathrm{scout}}$ at the working point and condition the crop-stage probabilities on Scout-missed tiny targets. Define $C_K$ as the fraction covered by at least one window at the target-area criterion. The subsequent events are geometric localization (\(\mathrm{loc}\)), correct-class recognition at the working score (\(\mathrm{rec}\)), and survival as a matched detection after fusion (\(\mathrm{fuse}\)). For the sequential recovery path with retention of Scout matches,
+\begin{equation}
+\begin{aligned}
+ R_{\mathrm{final}} &= R_{\mathrm{scout}}
+    + (1-R_{\mathrm{scout}})\,C_K \\
+ &\quad{}\cdot P(\mathrm{loc}\mid\mathrm{cov})
+             P(\mathrm{rec}\mid\mathrm{loc})
+             P(\mathrm{fuse}\mid\mathrm{rec}).
+\end{aligned}
+\label{eq:recall-chain}
+\end{equation}
+Each conditional uses the cohort that passed all earlier gates, so the product requires no independence assumption. The recoverable gain through this path is at most $(1-R_{\mathrm{scout}})C_K$. This bound uses coverage as a gate in the diagnostic chain. The geometric coverage proxy can differ from final matching in the deployed pipeline. For net working-point recall when fusion loses Scout matches, subtract the number of lost Scout IDs divided by the number of eligible targets from the retained-plus-recovered accounting.
+
+Native pixel allocation and detector FLOPs measure different quantities. For $K$ fixed-size source windows of width $w_c$ and height $h_c$,
+\begin{equation}
+ \rho_{\mathrm{px}}(K)=\frac{K w_c h_c}{HW}.
+ \label{eq:pixel-ratio}
+\end{equation}
+This nominal ratio counts overlap repeatedly and can exceed one. Dataset summaries average the frame-level ratios. For actual input shapes at a nominal Scout side $S_0$ and canvas side $S_c$, the sum of detector forward FLOPs is
+\begin{equation}
+\begin{aligned}
+ F_{\mathrm{Map}}(K) &= F_{\mathrm{scout}}(S_0)
+    + \left\lceil K/4\right\rceil F_{\mathrm{sniper}}(S_c),\\
+ F_{\mathrm{Map}}(K) &< F_{\mathrm{full}}(S_{\mathrm{hi}}).
+\end{aligned}
+\label{eq:compute-benefit}
+\end{equation}
+The second line gives the condition for saving detector compute against a full-frame pass at side $S_{\mathrm{hi}}$. Opening a new canvas incurs a full forward, even for a partially filled group. Selection, resampling, inverse mapping, and fusion are outside this FLOP count.
+
+For a wall-clock saving, let $\Delta T_{\mathrm{fwd}}$ be the single-pass detector execution time minus the sum of Scout and Sniper detector execution times, each measured with dispatch accounted for separately. Let $T_{\mathrm{dispatch}}$ and $T_{\mathrm{aux}}$ denote the incremental dispatch and other processing times relative to the single pass. Reinspection lowers end-to-end latency when
+\begin{equation}
+ T_{\mathrm{dispatch}}+T_{\mathrm{aux}} < \Delta T_{\mathrm{fwd}}.
+ \label{eq:latency-benefit}
+\end{equation}
+With matched decoding, $T_{\mathrm{aux}}$ includes the extra selection, packing, remapping, and fusion work net of the single-pass processing. CUDA Graph replay reduces dispatch overhead, while the auxiliary costs remain on the inference path. A route can therefore save detector FLOPs and still run slower, as RB7 does against the single pass in the paired validation-image runs. Tail latency must be evaluated on end-to-end trials because stage quantiles do not add.
+
+\subsection{Multi-Shape CUDA Graph Static Execution}
+\label{sec:graph}
+
+CUDA Graph replay reduces dispatch overhead while preserving the detector's per-shape cached state. For each combination of model, input shape, numerical precision, and device, the runner creates a static input, warms up the model on a side stream, and captures a forward and its output. The graph entry retains references to captured anchor and stride tensors because a different input shape can replace the detector's current cache tensors. Each replay copies the new input to the captured buffer, replays the graph, and clones the output when later replays could overwrite it.
+
+Graph replay targets the detector forward and leaves the timing of data-dependent processing visible. The archived parity checks record a maximum absolute difference of $0.00$ for the tested eager and graph forward outputs at matched precision. End-to-end measurements separately include decode, selection, remapping, and fusion (Table~\ref{tab:timing}).

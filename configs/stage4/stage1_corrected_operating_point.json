@@ -1,0 +1,22 @@
+{
+  "weights": "runs/stage4/training/T10_tiny_assignment/weights/last.pt",
+  "imgsz": 512,
+  "device": "cuda:0",
+  "predict": {
+    "mode": "nms",
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 1000
+  },
+  "interface": {
+    "reliable_conf": 0.375,
+    "suspect_conf": 0.15,
+    "mask_kind": "shrink",
+    "shrink": 0.1,
+    "operating": {
+      "tau_large": 0.075,
+      "tau_small": 0.5,
+      "split_px": 24
+    }
+  }
+}

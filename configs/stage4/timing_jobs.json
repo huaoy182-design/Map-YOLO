@@ -1,0 +1,165 @@
+[
+ {
+  "tag": "res256",
+  "weights": "runs/stage4/training/T0_640/weights/last.pt",
+  "imgsz": 256
+ },
+ {
+  "tag": "res320",
+  "weights": "runs/stage4/training/T0_640/weights/last.pt",
+  "imgsz": 320
+ },
+ {
+  "tag": "res416",
+  "weights": "runs/stage4/training/T0_640/weights/last.pt",
+  "imgsz": 416
+ },
+ {
+  "tag": "res512",
+  "weights": "runs/stage4/training/T0_640/weights/last.pt",
+  "imgsz": 512
+ },
+ {
+  "tag": "res640",
+  "weights": "runs/stage4/training/T0_640/weights/last.pt",
+  "imgsz": 640
+ },
+ {
+  "tag": "res960",
+  "weights": "runs/stage4/training/T0_640/weights/last.pt",
+  "imgsz": 960
+ },
+ {
+  "tag": "res1280",
+  "weights": "runs/stage4/training/T0_640/weights/last.pt",
+  "imgsz": 1280
+ },
+ {
+  "tag": "S3w@640",
+  "weights": "runs/stage3/training/20261127-112012-937441/weights/last.pt",
+  "imgsz": 640
+ },
+ {
+  "tag": "S3w@1280",
+  "weights": "runs/stage3/training/20261127-112012-937441/weights/last.pt",
+  "imgsz": 1280
+ },
+ {
+  "tag": "final_nms_conf0.25",
+  "weights": "runs/stage4/training/T9_envF/weights/last.pt",
+  "imgsz": 512,
+  "mode": "nms",
+  "conf": 0.25
+ },
+ {
+  "tag": "final_nms_conf0.05",
+  "weights": "runs/stage4/training/T9_envF/weights/last.pt",
+  "imgsz": 512,
+  "mode": "nms",
+  "conf": 0.05
+ },
+ {
+  "tag": "final_agnostic",
+  "weights": "runs/stage4/training/T9_envF/weights/last.pt",
+  "imgsz": 512,
+  "mode": "agnostic",
+  "conf": 0.05
+ },
+ {
+  "tag": "final_soft",
+  "weights": "runs/stage4/training/T9_envF/weights/last.pt",
+  "imgsz": 512,
+  "mode": "soft",
+  "conf": 0.05
+ },
+ {
+  "tag": "final_objectness",
+  "weights": "runs/stage4/training/T9_envF/weights/last.pt",
+  "imgsz": 512,
+  "mode": "objectness",
+  "conf": 0.05
+ },
+ {
+  "tag": "final_e2e",
+  "weights": "runs/stage4/training/T9_envF/weights/last.pt",
+  "imgsz": 512,
+  "mode": "e2e",
+  "conf": 0.05
+ },
+ {
+  "tag": "final_nms_fp16",
+  "weights": "runs/stage4/training/T9_envF/weights/last.pt",
+  "imgsz": 512,
+  "mode": "nms",
+  "conf": 0.25,
+  "half": true
+ },
+ {
+  "tag": "T8_dtab@512",
+  "weights": "runs/stage4/training/T8_dtab/weights/last.pt",
+  "imgsz": 512,
+  "mode": "nms",
+  "conf": 0.25
+ },
+ {
+  "tag": "C_n@512",
+  "weights": "runs/stage4/training/C_n/weights/last.pt",
+  "imgsz": 512,
+  "mode": "nms",
+  "conf": 0.225
+ },
+ {
+  "tag": "C_s@512",
+  "weights": "runs/stage4/training/C_s/weights/last.pt",
+  "imgsz": 512,
+  "mode": "nms",
+  "conf": 0.175
+ },
+ {
+  "tag": "C_m@512",
+  "weights": "runs/stage4/training/C_m/weights/last.pt",
+  "imgsz": 512,
+  "mode": "nms",
+  "conf": 0.175
+ },
+ {
+  "tag": "stage1_interface",
+  "weights": "runs/stage4/training/T9_envF/weights/last.pt",
+  "imgsz": 512,
+  "interface": {
+   "reliable_conf": 0.35,
+   "suspect_conf": 0.125,
+   "mask_kind": "shrink",
+   "shrink": 0.1,
+   "operating": {
+    "tau_large": 0.075,
+    "tau_small": 0.4,
+    "split_px": 24
+   }
+  },
+  "mode": "nms",
+  "conf": 0.001,
+  "iou": 0.7,
+  "max_det": 1000
+ },
+ {
+  "tag": "stage1_assignment_interface",
+  "weights": "runs/stage4/training/T10_tiny_assignment/weights/last.pt",
+  "imgsz": 512,
+  "interface": {
+   "reliable_conf": 0.35,
+   "suspect_conf": 0.125,
+   "mask_kind": "shrink",
+   "shrink": 0.1,
+   "operating": {
+    "tau_large": 0.075,
+    "tau_small": 0.4,
+    "split_px": 24
+   }
+  },
+  "mode": "nms",
+  "conf": 0.001,
+  "iou": 0.7,
+  "max_det": 1000
+ }
+]

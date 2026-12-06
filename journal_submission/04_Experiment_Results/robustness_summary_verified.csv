@@ -1,0 +1,94 @@
+split,category,condition,condition_key,model,severity,confidence,match_iou,tau_large,tau_small,large_recall,regular_plus_recall,fp_per_image,reported_large_recall,reported_regular_plus_recall,reported_fp_per_image,large_gt,images,report_section,report_line,verification
+official_val,Clean Reference,Clean,clean,T0_512,,0.25,0.5,,,0.8986636971046771,0.8313868613138686,10.337591240875913,89.9%,83.1%,10.3,898,548,Official validation,44,stage4_json_verified
+official_val,Clean Reference,Clean,clean,T6_env,,0.25,0.5,,,0.8930957683741648,0.8277372262773722,9.591240875912408,89.3%,82.8%,9.6,898,548,Official validation,44,stage4_json_verified
+official_val,Clean Reference,Clean,clean,T2_tiny,,0.25,0.5,,,0.8853006681514477,0.8324817518248175,5.516423357664234,88.5%,83.2%,5.5,898,548,Official validation,44,stage4_json_verified
+official_val,Clean Reference,Clean,clean,T9_envF,,0.25,0.5,,,0.8997772828507795,0.833029197080292,5.591240875912408,90.0%,83.3%,5.6,898,548,Official validation,44,stage4_json_verified
+official_val,Clean Reference,Clean,clean,T8_dtab,,0.25,0.5,,,0.8864142538975501,0.8231751824817518,5.627737226277373,88.6%,82.3%,5.6,898,548,Official validation,44,stage4_json_verified
+official_val,Synthetic Perturbations,Low-Light,lowlight,T0_512,0.8,0.25,0.5,,,0.5712694877505567,0.4989051094890511,3.295620437956204,57.1%,49.9%,3.3,898,548,Official validation,45,stage4_json_verified
+official_val,Synthetic Perturbations,Low-Light,lowlight,T6_env,0.8,0.25,0.5,,,0.799554565701559,0.6839416058394161,6.687956204379562,80.0%,68.4%,6.7,898,548,Official validation,45,stage4_json_verified
+official_val,Synthetic Perturbations,Low-Light,lowlight,T2_tiny,0.8,0.25,0.5,,,0.621380846325167,0.5454379562043795,2.771897810218978,62.1%,54.5%,2.8,898,548,Official validation,45,stage4_json_verified
+official_val,Synthetic Perturbations,Low-Light,lowlight,T9_envF,0.8,0.25,0.5,,,0.7951002227171492,0.6848540145985401,4.487226277372263,79.5%,68.5%,4.5,898,548,Official validation,45,stage4_json_verified
+official_val,Synthetic Perturbations,Low-Light,lowlight,T8_dtab,0.8,0.25,0.5,,,0.7694877505567929,0.6717153284671533,4.562043795620438,76.9%,67.2%,4.6,898,548,Official validation,45,stage4_json_verified
+official_val,Synthetic Perturbations,Shadow,shadow,T0_512,0.8,0.25,0.5,,,0.888641425389755,0.8244525547445255,10.036496350364963,88.9%,82.4%,10.0,898,548,Official validation,46,stage4_json_verified
+official_val,Synthetic Perturbations,Shadow,shadow,T6_env,0.8,0.25,0.5,,,0.8819599109131403,0.8218978102189781,9.319343065693431,88.2%,82.2%,9.3,898,548,Official validation,46,stage4_json_verified
+official_val,Synthetic Perturbations,Shadow,shadow,T2_tiny,0.8,0.25,0.5,,,0.8808463251670379,0.8282846715328467,5.501824817518248,88.1%,82.8%,5.5,898,548,Official validation,46,stage4_json_verified
+official_val,Synthetic Perturbations,Shadow,shadow,T9_envF,0.8,0.25,0.5,,,0.8864142538975501,0.8293795620437956,5.430656934306569,88.6%,82.9%,5.4,898,548,Official validation,46,stage4_json_verified
+official_val,Synthetic Perturbations,Shadow,shadow,T8_dtab,0.8,0.25,0.5,,,0.878619153674833,0.8129562043795621,5.395985401459854,87.9%,81.3%,5.4,898,548,Official validation,46,stage4_json_verified
+official_val,Synthetic Perturbations,Haze,haze,T0_512,0.8,0.25,0.5,,,0.7583518930957683,0.6450729927007299,2.7153284671532845,75.8%,64.5%,2.7,898,548,Official validation,47,stage4_json_verified
+official_val,Synthetic Perturbations,Haze,haze,T6_env,0.8,0.25,0.5,,,0.888641425389755,0.8038321167883211,6.759124087591241,88.9%,80.4%,6.8,898,548,Official validation,47,stage4_json_verified
+official_val,Synthetic Perturbations,Haze,haze,T2_tiny,0.8,0.25,0.5,,,0.779510022271715,0.6567518248175183,1.9124087591240877,78.0%,65.7%,1.9,898,548,Official validation,47,stage4_json_verified
+official_val,Synthetic Perturbations,Haze,haze,T9_envF,0.8,0.25,0.5,,,0.888641425389755,0.8135036496350365,4.751824817518248,88.9%,81.4%,4.8,898,548,Official validation,47,stage4_json_verified
+official_val,Synthetic Perturbations,Haze,haze,T8_dtab,0.8,0.25,0.5,,,0.8819599109131403,0.8012773722627737,4.572992700729927,88.2%,80.1%,4.6,898,548,Official validation,47,stage4_json_verified
+official_val,Synthetic Perturbations,Motion Blur,motion_blur,T0_512,0.8,0.25,0.5,,,0.8585746102449888,0.7366788321167883,6.680656934306569,85.9%,73.7%,6.7,898,548,Official validation,48,stage4_json_verified
+official_val,Synthetic Perturbations,Motion Blur,motion_blur,T6_env,0.8,0.25,0.5,,,0.8619153674832962,0.7541970802919709,6.697080291970803,86.2%,75.4%,6.7,898,548,Official validation,48,stage4_json_verified
+official_val,Synthetic Perturbations,Motion Blur,motion_blur,T2_tiny,0.8,0.25,0.5,,,0.8485523385300668,0.7333941605839416,5.541970802919708,84.9%,73.3%,5.5,898,548,Official validation,48,stage4_json_verified
+official_val,Synthetic Perturbations,Motion Blur,motion_blur,T9_envF,0.8,0.25,0.5,,,0.8652561247216035,0.7675182481751824,5.1916058394160585,86.5%,76.8%,5.2,898,548,Official validation,48,stage4_json_verified
+official_val,Synthetic Perturbations,Motion Blur,motion_blur,T8_dtab,0.8,0.25,0.5,,,0.8374164810690423,0.7494525547445255,4.905109489051095,83.7%,74.9%,4.9,898,548,Official validation,48,stage4_json_verified
+official_val,Synthetic Perturbations,Noise,noise,T0_512,0.8,0.25,0.5,,,0.7037861915367484,0.5720802919708029,3.923357664233577,70.4%,57.2%,3.9,898,548,Official validation,49,stage4_json_verified
+official_val,Synthetic Perturbations,Noise,noise,T6_env,0.8,0.25,0.5,,,0.8574610244988864,0.7854014598540145,8.36861313868613,85.7%,78.5%,8.4,898,548,Official validation,49,stage4_json_verified
+official_val,Synthetic Perturbations,Noise,noise,T2_tiny,0.8,0.25,0.5,,,0.7371937639198218,0.6485401459854014,2.633211678832117,73.7%,64.9%,2.6,898,548,Official validation,49,stage4_json_verified
+official_val,Synthetic Perturbations,Noise,noise,T9_envF,0.8,0.25,0.5,,,0.8752783964365256,0.7998175182481752,5.228102189781022,87.5%,80.0%,5.2,898,548,Official validation,49,stage4_json_verified
+official_val,Synthetic Perturbations,Noise,noise,T8_dtab,0.8,0.25,0.5,,,0.8552338530066815,0.7760948905109489,5.2299270072992705,85.5%,77.6%,5.2,898,548,Official validation,49,stage4_json_verified
+official_val,Synthetic Perturbations,Low Contrast,low_contrast,T0_512,0.8,0.25,0.5,,,0.77728285077951,0.7014598540145985,5.58029197080292,77.7%,70.1%,5.6,898,548,Official validation,50,stage4_json_verified
+official_val,Synthetic Perturbations,Low Contrast,low_contrast,T6_env,0.8,0.25,0.5,,,0.856347438752784,0.7983576642335767,7.751824817518248,85.6%,79.8%,7.8,898,548,Official validation,50,stage4_json_verified
+official_val,Synthetic Perturbations,Low Contrast,low_contrast,T2_tiny,0.8,0.25,0.5,,,0.7750556792873051,0.702007299270073,3.2682481751824817,77.5%,70.2%,3.3,898,548,Official validation,50,stage4_json_verified
+official_val,Synthetic Perturbations,Low Contrast,low_contrast,T9_envF,0.8,0.25,0.5,,,0.8608017817371938,0.8025547445255474,4.828467153284672,86.1%,80.3%,4.8,898,548,Official validation,50,stage4_json_verified
+official_val,Synthetic Perturbations,Low Contrast,low_contrast,T8_dtab,0.8,0.25,0.5,,,0.8485523385300668,0.7895985401459854,4.788321167883212,84.9%,79.0%,4.8,898,548,Official validation,50,stage4_json_verified
+official_val,Synthetic Perturbations,Partial Occlusion,occlusion,T0_512,0.8,0.25,0.5,,,0.755011135857461,0.6492700729927007,9.094890510948906,75.5%,64.9%,9.1,898,548,Official validation,51,stage4_json_verified
+official_val,Synthetic Perturbations,Partial Occlusion,occlusion,T6_env,0.8,0.25,0.5,,,0.7817371937639198,0.6739051094890511,8.324817518248175,78.2%,67.4%,8.3,898,548,Official validation,51,stage4_json_verified
+official_val,Synthetic Perturbations,Partial Occlusion,occlusion,T2_tiny,0.8,0.25,0.5,,,0.7472160356347439,0.6578467153284672,5.328467153284672,74.7%,65.8%,5.3,898,548,Official validation,51,stage4_json_verified
+official_val,Synthetic Perturbations,Partial Occlusion,occlusion,T9_envF,0.8,0.25,0.5,,,0.7951002227171492,0.6806569343065694,5.224452554744525,79.5%,68.1%,5.2,898,548,Official validation,51,stage4_json_verified
+official_val,Synthetic Perturbations,Partial Occlusion,occlusion,T8_dtab,0.8,0.25,0.5,,,0.7706013363028953,0.6682481751824818,5.208029197080292,77.1%,66.8%,5.2,898,548,Official validation,51,stage4_json_verified
+official_val,Synthetic Perturbations,Worst,worst,T0_512,0.8,0.25,0.5,,,0.5712694877505567,0.4989051094890511,,57.1%,49.9%,,,548,Official validation,52,stage4_json_verified
+official_val,Synthetic Perturbations,Worst,worst,T6_env,0.8,0.25,0.5,,,0.7817371937639198,0.6739051094890511,,78.2%,67.4%,,,548,Official validation,52,stage4_json_verified
+official_val,Synthetic Perturbations,Worst,worst,T2_tiny,0.8,0.25,0.5,,,0.621380846325167,0.5454379562043795,,62.1%,54.5%,,,548,Official validation,52,stage4_json_verified
+official_val,Synthetic Perturbations,Worst,worst,T9_envF,0.8,0.25,0.5,,,0.7951002227171492,0.6806569343065694,,79.5%,68.1%,,,548,Official validation,52,stage4_json_verified
+official_val,Synthetic Perturbations,Worst,worst,T8_dtab,0.8,0.25,0.5,,,0.7694877505567929,0.6682481751824818,,76.9%,66.8%,,,548,Official validation,52,stage4_json_verified
+official_val,Synthetic Perturbations,Mean,mean_large_synthetic,T0_512,0.8,0.25,0.5,,,0.7589882278078269,,,75.9%,,,,548,Official validation,53,stage4_json_verified
+official_val,Synthetic Perturbations,Mean,mean_large_synthetic,T6_env,0.8,0.25,0.5,,,0.8468024180719058,,,84.7%,,,,548,Official validation,53,stage4_json_verified
+official_val,Synthetic Perturbations,Mean,mean_large_synthetic,T2_tiny,0.8,0.25,0.5,,,0.7699650015908368,,,77.0%,,,,548,Official validation,53,stage4_json_verified
+official_val,Synthetic Perturbations,Mean,mean_large_synthetic,T9_envF,0.8,0.25,0.5,,,0.8523703468024181,,,85.2%,,,,548,Official validation,53,stage4_json_verified
+official_val,Synthetic Perturbations,Mean,mean_large_synthetic,T8_dtab,0.8,0.25,0.5,,,0.8345529748647789,,,83.5%,,,,548,Official validation,53,stage4_json_verified
+official_val,Natural Conditions,Low-Light,natural_lowlight,T0_512,,0.25,0.5,,,0.8888888888888888,0.7058823529411765,,88.9%,70.6%,,36,22,Official validation,54,stage4_json_verified
+official_val,Natural Conditions,Low-Light,natural_lowlight,T6_env,,0.25,0.5,,,0.8611111111111112,0.7239819004524887,,86.1%,72.4%,,36,22,Official validation,54,stage4_json_verified
+official_val,Natural Conditions,Low-Light,natural_lowlight,T2_tiny,,0.25,0.5,,,0.8611111111111112,0.7194570135746606,,86.1%,71.9%,,36,22,Official validation,54,stage4_json_verified
+official_val,Natural Conditions,Low-Light,natural_lowlight,T9_envF,,0.25,0.5,,,0.8888888888888888,0.7104072398190046,,88.9%,71.0%,,36,22,Official validation,54,stage4_json_verified
+official_val,Natural Conditions,Low-Light,natural_lowlight,T8_dtab,,0.25,0.5,,,0.8333333333333334,0.6923076923076923,,83.3%,69.2%,,36,22,Official validation,54,stage4_json_verified
+official_val,Natural Conditions,Occlusion 0,natural_occlusion_0,T0_512,,0.25,0.5,,,0.9569377990430622,0.9404483104717297,,95.7%,94.0%,,627,,Official validation,55,stage4_json_verified
+official_val,Natural Conditions,Occlusion 0,natural_occlusion_0,T6_env,,0.25,0.5,,,0.9537480063795853,0.9371027099364336,,95.4%,93.7%,,627,,Official validation,55,stage4_json_verified
+official_val,Natural Conditions,Occlusion 0,natural_occlusion_0,T2_tiny,,0.25,0.5,,,0.94896331738437,0.9421211107393778,,94.9%,94.2%,,627,,Official validation,55,stage4_json_verified
+official_val,Natural Conditions,Occlusion 0,natural_occlusion_0,T9_envF,,0.25,0.5,,,0.9633173843700159,0.9421211107393778,,96.3%,94.2%,,627,,Official validation,55,stage4_json_verified
+official_val,Natural Conditions,Occlusion 0,natural_occlusion_0,T8_dtab,,0.25,0.5,,,0.9553429027113237,0.9384409501505521,,95.5%,93.8%,,627,,Official validation,55,stage4_json_verified
+official_val,Natural Conditions,Occlusion 1,natural_occlusion_1,T0_512,,0.25,0.5,,,0.7983539094650206,0.7547169811320755,,79.8%,75.5%,,243,,Official validation,56,stage4_json_verified
+official_val,Natural Conditions,Occlusion 1,natural_occlusion_1,T6_env,,0.25,0.5,,,0.7942386831275721,0.7528762080073631,,79.4%,75.3%,,243,,Official validation,56,stage4_json_verified
+official_val,Natural Conditions,Occlusion 1,natural_occlusion_1,T2_tiny,,0.25,0.5,,,0.7736625514403292,0.7583985273815003,,77.4%,75.8%,,243,,Official validation,56,stage4_json_verified
+official_val,Natural Conditions,Occlusion 1,natural_occlusion_1,T9_envF,,0.25,0.5,,,0.7983539094650206,0.7616198803497469,,79.8%,76.2%,,243,,Official validation,56,stage4_json_verified
+official_val,Natural Conditions,Occlusion 1,natural_occlusion_1,T8_dtab,,0.25,0.5,,,0.7777777777777778,0.7445927289461574,,77.8%,74.5%,,243,,Official validation,56,stage4_json_verified
+official_val,Natural Conditions,Occlusion 2,natural_occlusion_2,T0_512,,0.25,0.5,,,0.4642857142857143,0.330188679245283,,46.4%,33.0%,,28,,Official validation,57,stage4_json_verified
+official_val,Natural Conditions,Occlusion 2,natural_occlusion_2,T6_env,,0.25,0.5,,,0.39285714285714285,0.3113207547169811,,39.3%,31.1%,,28,,Official validation,57,stage4_json_verified
+official_val,Natural Conditions,Occlusion 2,natural_occlusion_2,T2_tiny,,0.25,0.5,,,0.42857142857142855,0.3081761006289308,,42.9%,30.8%,,28,,Official validation,57,stage4_json_verified
+official_val,Natural Conditions,Occlusion 2,natural_occlusion_2,T9_envF,,0.25,0.5,,,0.35714285714285715,0.29559748427672955,,35.7%,29.6%,,28,,Official validation,57,stage4_json_verified
+official_val,Natural Conditions,Occlusion 2,natural_occlusion_2,T8_dtab,,0.25,0.5,,,0.2857142857142857,0.27672955974842767,,28.6%,27.7%,,28,,Official validation,57,stage4_json_verified
+official_val,Synthetic Perturbations,Low-Light,lowlight,T9_envF,0.8,0.25,0.5,,,0.7951002227171492,,,79.51%,,,898,548,Independent T9/T10 comparison,73,stage4_json_verified
+official_val,Synthetic Perturbations,Low-Light,lowlight,T10_tiny_assignment,0.8,0.25,0.5,,,0.7939866369710468,,,79.40%,,,898,548,Independent T9/T10 comparison,73,stage4_json_verified
+official_val,Synthetic Perturbations,Shadow,shadow,T9_envF,0.8,0.25,0.5,,,0.8864142538975501,,,88.64%,,,898,548,Independent T9/T10 comparison,74,stage4_json_verified
+official_val,Synthetic Perturbations,Shadow,shadow,T10_tiny_assignment,0.8,0.25,0.5,,,0.8875278396436526,,,88.75%,,,898,548,Independent T9/T10 comparison,74,stage4_json_verified
+official_val,Synthetic Perturbations,Haze,haze,T9_envF,0.8,0.25,0.5,,,0.888641425389755,,,88.86%,,,898,548,Independent T9/T10 comparison,75,stage4_json_verified
+official_val,Synthetic Perturbations,Haze,haze,T10_tiny_assignment,0.8,0.25,0.5,,,0.8897550111358574,,,88.98%,,,898,548,Independent T9/T10 comparison,75,stage4_json_verified
+official_val,Synthetic Perturbations,Motion Blur,motion_blur,T9_envF,0.8,0.25,0.5,,,0.8652561247216035,,,86.53%,,,898,548,Independent T9/T10 comparison,76,stage4_json_verified
+official_val,Synthetic Perturbations,Motion Blur,motion_blur,T10_tiny_assignment,0.8,0.25,0.5,,,0.8730512249443207,,,87.31%,,,898,548,Independent T9/T10 comparison,76,stage4_json_verified
+official_val,Synthetic Perturbations,Noise,noise,T9_envF,0.8,0.25,0.5,,,0.8752783964365256,,,87.53%,,,898,548,Independent T9/T10 comparison,77,stage4_json_verified
+official_val,Synthetic Perturbations,Noise,noise,T10_tiny_assignment,0.8,0.25,0.5,,,0.8830734966592427,,,88.31%,,,898,548,Independent T9/T10 comparison,77,stage4_json_verified
+official_val,Synthetic Perturbations,Low Contrast,low_contrast,T9_envF,0.8,0.25,0.5,,,0.8608017817371938,,,86.08%,,,898,548,Independent T9/T10 comparison,78,stage4_json_verified
+official_val,Synthetic Perturbations,Low Contrast,low_contrast,T10_tiny_assignment,0.8,0.25,0.5,,,0.8697104677060133,,,86.97%,,,898,548,Independent T9/T10 comparison,78,stage4_json_verified
+official_val,Synthetic Perturbations,Partial Occlusion,occlusion,T9_envF,0.8,0.25,0.5,,,0.7951002227171492,,,79.51%,,,898,548,Independent T9/T10 comparison,79,stage4_json_verified
+official_val,Synthetic Perturbations,Partial Occlusion,occlusion,T10_tiny_assignment,0.8,0.25,0.5,,,0.7973273942093542,,,79.73%,,,898,548,Independent T9/T10 comparison,79,stage4_json_verified
+official_val,Natural Conditions,Occlusion 2,natural_occlusion_2,T9_envF,,0.25,0.5,,,0.35714285714285715,,,35.71%,,,28,,Independent T9/T10 comparison,80,stage4_json_verified
+official_val,Natural Conditions,Occlusion 2,natural_occlusion_2,T10_tiny_assignment,,0.25,0.5,,,0.32142857142857145,,,32.14%,,,28,,Independent T9/T10 comparison,80,stage4_json_verified
+parameters,Synthetic Perturbations,Worst,worst,T0_512,0.8,0.25,0.5,,,0.4954128440366973,,,49.5%,,,109,,Parameters split,63,stage4_json_verified
+parameters,Synthetic Perturbations,Worst,worst,T6_env,0.8,0.25,0.5,,,0.6972477064220184,,,69.7%,,,109,,Parameters split,63,stage4_json_verified
+parameters,Synthetic Perturbations,Worst,worst,T2_tiny,0.8,0.25,0.5,,,0.5412844036697247,,,54.1%,,,109,,Parameters split,63,stage4_json_verified
+parameters,Synthetic Perturbations,Worst,worst,T9_envF,0.8,0.25,0.5,,,0.6605504587155964,,,66.1%,,,109,,Parameters split,63,stage4_json_verified
+parameters,Synthetic Perturbations,Worst,worst,T8_dtab,0.8,0.25,0.5,,,0.6697247706422018,,,67.0%,,,109,,Parameters split,63,stage4_json_verified
+official_val,Synthetic Perturbations,Worst (dual threshold),lowlight,T9_envF,0.8,,0.5,0.075,0.4,0.8608017817371938,,8.091240875912408,86.08%,,8.09,,548,Frozen dual-threshold evaluation,82,stage4_json_verified
+official_val,Synthetic Perturbations,Worst (dual threshold),lowlight,T10_tiny_assignment,0.8,,0.5,0.075,0.5,0.8507795100222717,,7.348540145985401,85.08%,,7.35,,548,Frozen dual-threshold evaluation,82,stage4_json_verified

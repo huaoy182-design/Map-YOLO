@@ -15,19 +15,25 @@ from map_yolo.stage1 import Stage1Detector  # noqa: E402
 
 
 def main(a):
+    import torch
+    from map_yolo.environment import collect_environment
+
     jobs = read_json(a.jobs)
     gt = load_split("official_val")
     files = [image_path(gt, im) for im in random.Random(42).sample(gt["images"], a.images)]
     out_path = Path(a.output) if a.output else OUT / "timing" / f"{Path(a.jobs).stem}-{stamp()}.json"
+    save_json(out_path.with_name(f"{out_path.stem}-environment.json"), collect_environment())
     results = {}
     for job in jobs:
+        # 上一个模型的 CUDA 缓存会抬高下一组的 reserved 峰值，换组前释放闲置缓存。
+        torch.cuda.empty_cache()
         w = ROOT / job["weights"]
         det = Stage1Detector(w, job["imgsz"], e2e=job.get("mode") == "e2e", half=job.get("half", False))
         kw = dict(mode=job.get("mode", "nms"), conf=job.get("conf", 0.25), iou=job.get("iou", 0.7),
                   max_det=job.get("max_det", 1000))
         if kw["mode"] == "soft":
             kw["sigma"] = job.get("sigma", 0.5)
-        summary, rows = time_detector(det, files, repeats=2, warmup=3, **kw)
+        summary, rows = time_detector(det, files, repeats=2, warmup=3, interface=job.get("interface"), **kw)
         shape = input_shape(det, 1360, 765)
         summary.update(gflops_1360x765=gflops(det, shape), input_shape_1360x765=list(shape),
                        params=sum(p.numel() for p in det.model.parameters()), weights_sha256=sha256(w), **kw)

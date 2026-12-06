@@ -1,0 +1,97 @@
+[
+ {
+  "tag": "S3w@512",
+  "weights": "runs/stage3/training/20261127-112012-937441/weights/last.pt",
+  "imgsz": 512
+ },
+ {
+  "tag": "T0_640@640",
+  "weights": "runs/stage4/training/T0_640/weights/last.pt",
+  "imgsz": 640
+ },
+ {
+  "tag": "T0_640@512",
+  "weights": "runs/stage4/training/T0_640/weights/last.pt",
+  "imgsz": 512
+ },
+ {
+  "tag": "T0_640@416",
+  "weights": "runs/stage4/training/T0_640/weights/last.pt",
+  "imgsz": 416
+ },
+ {
+  "tag": "T0_640@320",
+  "weights": "runs/stage4/training/T0_640/weights/last.pt",
+  "imgsz": 320
+ },
+ {
+  "tag": "T0_512@512",
+  "weights": "runs/stage4/training/T0_512/weights/last.pt",
+  "imgsz": 512
+ },
+ {
+  "tag": "T1_ign@512",
+  "weights": "runs/stage4/training/T1_ign/weights/last.pt",
+  "imgsz": 512
+ },
+ {
+  "tag": "T2_tiny@512",
+  "weights": "runs/stage4/training/T2_tiny/weights/last.pt",
+  "imgsz": 512
+ },
+ {
+  "tag": "T3_sw@512",
+  "weights": "runs/stage4/training/T3_sw/weights/last.pt",
+  "imgsz": 512
+ },
+ {
+  "tag": "T4_ms@512",
+  "weights": "runs/stage4/training/T4_ms/weights/last.pt",
+  "imgsz": 512
+ },
+ {
+  "tag": "T5_hm@512",
+  "weights": "runs/stage4/training/T5_hm/weights/last.pt",
+  "imgsz": 512
+ },
+ {
+  "tag": "T6_env@512",
+  "weights": "runs/stage4/training/T6_env/weights/last.pt",
+  "imgsz": 512
+ },
+ {
+  "tag": "T0_416@416",
+  "weights": "runs/stage4/training/T0_416/weights/last.pt",
+  "imgsz": 416
+ },
+ {
+  "tag": "T0_320@320",
+  "weights": "runs/stage4/training/T0_320/weights/last.pt",
+  "imgsz": 320
+ },
+ {
+  "tag": "T9_envF@512",
+  "weights": "runs/stage4/training/T9_envF/weights/last.pt",
+  "imgsz": 512
+ },
+ {
+  "tag": "T8_dtab@512",
+  "weights": "runs/stage4/training/T8_dtab/weights/last.pt",
+  "imgsz": 512
+ },
+ {
+  "tag": "C_n@512",
+  "weights": "runs/stage4/training/C_n/weights/last.pt",
+  "imgsz": 512
+ },
+ {
+  "tag": "C_s@512",
+  "weights": "runs/stage4/training/C_s/weights/last.pt",
+  "imgsz": 512
+ },
+ {
+  "tag": "C_m@512",
+  "weights": "runs/stage4/training/C_m/weights/last.pt",
+  "imgsz": 512
+ }
+]

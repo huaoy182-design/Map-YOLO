@@ -1,0 +1,7 @@
+[
+ {
+  "tag": "T9_envF@512",
+  "weights": "runs/stage4/training/T9_envF/weights/last.pt",
+  "imgsz": 512
+ }
+]

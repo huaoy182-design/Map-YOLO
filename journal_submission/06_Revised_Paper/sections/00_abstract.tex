@@ -1,0 +1,7 @@
+\begin{abstract}
+Budgeted aerial reinspection can recover tiny objects missed by a low-resolution pass, but its benefit depends on where crops are placed and which detections survive fusion. The Four-Stage Loss Waterfall identifies subthreshold suppression and cut-edge fragments as major fusion errors. Map-YOLO uses the Scout's P3 predictions to select windows, packs them into gutter-isolated canvases, and applies Coverage- and Truncation-Calibrated Fusion (CTCF). On VisDrone validation, CTCF raises tiny AP by 48.8\%--55.4\% relative to legacy fusion on cached detections. Controlled tests isolate a positive selection--zoom interaction and a separate contribution from Normalized Wasserstein Distance. On frozen test-dev, two CTCF routes meet a 35\,ms P90 target with CUDA Graph replay, while the resolution-matched single pass retains higher all-area AP. Map-YOLO v2 adds a stride-4 crop specialist with decoupled assignment, soft coordinate refinement, and dynamic canvas allocation. On 12 stitched 6K--8K DOTA scenes without retraining, a 1024-pixel Scout achieves 5.90\% tiny AP at 76.2\,MiB peak GPU allocation, while a hierarchical four-quadrant Scout reaches 32.66\% tiny recall at 106.7\,MiB. These represent 83.5\% of the tiny AP and 79.1\% of the tiny recall of Full-4096, respectively, with 30.6-fold and 21.9-fold reductions in peak allocation.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Aerial imagery, tiny-object detection, budgeted reinspection, detector fusion, CUDA Graph.
+\end{IEEEkeywords}

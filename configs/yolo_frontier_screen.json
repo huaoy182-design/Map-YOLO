@@ -1,0 +1,15 @@
+{
+  "pilot_config": "configs/yolo_training_pilot.json",
+  "baseline": "runs/opencode-yolo-20261204/pilot",
+  "output": "runs/opencode-yolo-expansion-20261204/screen",
+  "arms": {
+    "multiscale-025": {"multi_scale": 0.25},
+    "no-mosaic": {"mosaic": 0.0},
+    "cosine-lr": {"cos_lr": true},
+    "mild-geometry": {"scale": 0.2},
+    "musgd": {"optimizer": "MuSGD"},
+    "low-base-lr": {"lr0": 0.0003}
+  },
+  "min_development_recall_gain": 0.01,
+  "max_tiny_ap_drop": 0.005
+}

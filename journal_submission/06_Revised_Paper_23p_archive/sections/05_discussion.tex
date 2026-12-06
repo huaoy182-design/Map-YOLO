@@ -1,0 +1,43 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Resolution and the Single-Pass Comparison}
+
+On VisDrone, the packed SCAHI route reaches similar tiny AP point estimates to the resolution-matched single pass, with paired intervals spanning zero on both splits. The matched baseline keeps the highest all-area AP among the reported VisDrone configurations and reaches 32.63\% Iso-FP Tiny Recall and 15.54\,ms P90 on test-dev. For a $1360\times765$ frame, a 1280-pixel single pass preserves most native linear sampling and sees each target in full-frame context. Reinspection begins from a 512-pixel representation, allocates detail to only selected windows, and must reconcile the resulting detections across views. It can therefore recover additional tiny matches at the fixed confidence while still trailing in all-area AP or Iso-FP recall. The paired intervals concern differences between fixed checkpoints, with no prespecified equivalence margin.
+
+Larger frames create headroom for local reinspection because crop sampling is governed by the source window and canvas dimensions. At fixed input size, whole-frame sampling shrinks as source resolution grows, and exhaustive slicing requires more windows. In the ultra-resolution DOTA tier, eight windows improve tiny recall over Full-1280 while retaining lower tiny AP and requiring more detector FLOPs. Relative to full SAHI-640, RB8 spends much less detector compute but leaves many tiny targets unrecovered. The drop to 43.12\% coverage also shows that preserving local detail helps only where the low-resolution prior can place a window. The fixed budget provides a ceiling on crop forwards, and maintaining coverage as source resolution grows is a separate requirement.
+
+The 4K--8K stress test isolates the cost of feeding native-scale square tensors to the detector. Single-pass median forward time exceeds 35\,ms by 2560 pixels, and both 8K-width inputs fail on the laptop GPU. The packed forwards reuse fixed-size tensors, so larger nominal sources leave their forward shapes unchanged. Source decoding, native crop extraction, and target coverage still matter for deployment. A comparable memory capacity on Jetson Orin Nano 8 GB leaves embedded latency and memory behavior to be measured on the device.
+
+The stitched DOTA experiment tests inference on real pixels and exposes a separate sampling limit. At $\lambda=0.05$, unified v2 uses 109.0\,MiB and reaches 76.8\,ms P90 from decoded pixels, compared with 2,360.1\,MiB and 539.8\,ms for Full-4096. The latter recalls 41.27\% of tiny vehicles, while unified v2 recalls 2.53\%. A 512-pixel Scout reduces a 20-pixel object to about 1.3 pixels at an 8,000-pixel frame side. The weak P3 signal at this sampling scale is consistent with the first gate skipping all canvases at $\lambda=0.12$ and the second gate seldom opening at $\lambda=0.05$. A larger budget alone offers limited benefit when the prior cannot localize promising regions.
+
+\subsection{Accuracy, Latency, and Match Retention}
+
+Detection metrics favor different inference configurations. In the paired test-dev timing, the resolution-matched single pass gives the lowest P90 among the high-resolution configurations discussed here. RB7 uses 7.99 GFLOPs and 62.81\,MiB, below the corresponding single-pass values of 13.58 GFLOPs and 69.48\,MiB, but its P90 is higher. RB8 spends more compute on magnification and attains higher tiny AP than RB7. Both CTCF routes preserve measured Scout matches and meet the 35\,ms P90 target on the sampled test-dev frames. SCAHI produces higher tiny AP than either CTCF route in that comparison, with greater fusion cost and a measured P90 above the target. A deployment constrained by detector FLOPs, tail latency, false positives, or Scout match retention can therefore favor different operating points.
+
+Keeping Scout geometry resolves one retention risk during fusion. The frozen RB8 hard refinement improves tiny AP by 0.15 pp on validation and 0.09 pp on test-dev, but removes 35 and 38 previously matched tiny targets, respectively. The example in Fig.~\ref{fig:failures}(e) shows how shifting a protected box at unchanged confidence can turn a true positive into a miss. In the dedicated v2 replay, convex blending reduces those loss counts to 9 and 8 while retaining AP gains over unrefined CTCF. The zero-loss result on the v2 calibration cohort is specific to that cohort. Matching order and the detection cap can also affect the set of retained target IDs.
+
+On identical P3 crops, the hard border-discard control and plain NMS both lose Scout matches. Handcrafted CTCF and CTCF-CalibNet record zero losses on both VisDrone splits. The learned scores improve recall at the fixed threshold, with lower Iso-FP recall on both splits and lower tiny AP on validation and DOTA. The choice between the two CTCF scores therefore depends on the deployment's false-positive budget and working threshold.
+
+On VisDrone, the decoupled P234 specialist improves tiny recall across the three fixed-window fusions while lowering all-area AP relative to Sniper-NWD v1. The unified route's lower mean budget at $\lambda=0.12$ improves tiny AP on validation and reduces it on test-dev relative to RB8. At $\lambda=0.05$, unified v2 improves working-point tiny recall and AP on both splits with more windows per image than RB8. The mean number of windows measures allocation, and the v2 VisDrone evaluation provides forward timings only for the two decoupled Sniper checkpoints. The measured RB7 and RB8 end-to-end P90 values apply to the v1 routes.
+
+\subsection{Scope and Limitations}
+
+The empirical conclusions cover horizontal boxes in single frames and primarily the YOLO26n family. The external mechanism controls use shared weights and fixed four-window packing. Their ordering applies to those controls, while published systems use their own backbones and protocols. The matched NWD comparison uses one training seed, and the scene bootstrap measures sample variation for fixed checkpoints. The v2 comparisons concern the selected checkpoints and frozen policies. DOTA uses horizontal envelopes and a native tiny-size definition that differs from VisDrone's. The original transfer uses 57 images across tiers with different object populations. The stitched cohort comprises 12 mosaics from vehicle-prioritized sampling. Mosaics introduce seams and different scene composition from native 8K captures. The v1 end-to-end timing uses sampled JPEGs after graph capture, the DOTA mosaic timing starts from prepared pixels, and the independent FP16 memory stress test uses synthetic tensors and eager forwards on the laptop GPU.
+
+The environmental experiment studies the Scout on known synthetic perturbations and two types of natural subgrouping. The severe-occlusion group is small, and its reported margins are descriptive. The result establishes neither an end-to-end robustness gain for RB8 nor generalization to untested weather or sensors. The present system makes independent frame decisions, leaving temporal recovery and repeat-window allocation open.
+
+\subsection{Future Research Directions}
+\label{sec:future}
+
+\paragraph{Hierarchical Scout for 8K imagery}
+Evaluate a 1024- or 1280-pixel Scout and a three-level pyramid that uses a 512-pixel Scout for context, a medium-resolution pass for window placement, and pack960 for local detection. With thresholds fitted on a separate Ultra-HD calibration cohort, compare coverage, tiny AP, and decode-inclusive P90 on stitched mosaics and native 8K frames.
+
+\paragraph{Transfer across detector families}
+Test whether coverage, assignment, and retention effects transfer beyond YOLO26n by comparing dense and query-based detectors under shared image splits and crop budgets.
+
+\paragraph{Physical Jetson Orin deployment}
+Deploy the Scout and packed specialist with TensorRT on Jetson Orin. Measure decode-inclusive latency, shared-memory use, and the effect of sustained workloads on throughput.
+
+\paragraph{Temporal priors for video}
+Propagate candidate windows across frames with motion or track cues. Evaluate whether the resulting policy recovers intermittent tiny targets and reduces repeated crop processing under occlusion and viewpoint changes.

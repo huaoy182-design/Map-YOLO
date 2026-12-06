@@ -1,0 +1,15 @@
+{
+ "name": "T9_envF",
+ "init": "runs/stage3/training/20261127-112012-937441/weights/last.pt",
+ "note": "单变量：在干净最优配方 T2_tiny 上加入环境扰动增强 env_p=0.5",
+ "train": {
+  "epochs": 30,
+  "imgsz": 512,
+  "batch": 16,
+  "workers": 4
+ },
+ "recall": {
+  "tiny_ignore_px": 9.6,
+  "env_p": 0.5
+ }
+}

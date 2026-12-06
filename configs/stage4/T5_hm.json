@@ -1,0 +1,13 @@
+{
+ "name": "T5_hm",
+ "init": "runs/stage3/training/20261127-112012-937441/weights/last.pt",
+ "data": "runs/stage4/hardmine/T0_512/dataset.yaml",
+ "note": "单变量：困难样本过采样（T0_512 在训练池上漏检常规及较大目标的图像额外重复 1–2 次），轮数按列表长度缩短以保持总迭代数",
+ "train": {
+  "epochs": 19,
+  "imgsz": 512,
+  "batch": 16,
+  "workers": 4
+ },
+ "recall": {}
+}

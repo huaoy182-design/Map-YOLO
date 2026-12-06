@@ -1,0 +1,15 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+Map-YOLO diagnoses losses in aerial reinspection and uses the Scout's
+P3 field to allocate native-pixel windows. P3 selection and mosaic zoom
+reinforce one another, while CTCF recovers tiny targets without losing
+Scout matches in the reported v1 routes. CUDA Graph replay brings two
+routes below 35\,ms P90 on frozen VisDrone test-dev. The resolution-matched
+single pass leads in all-area AP. Unified v2 improves on fixed
+four-window RB8 in validation tiny AP and recall at 3.89 mean windows.
+On stitched 6K--8K DOTA without retraining, Scout-1024 reaches 5.90\%
+tiny AP at 76.2\,MiB, and dynamic Hier-$2\times2$@1280 reaches 32.66\%
+tiny recall at 106.7\,MiB. The gains from finer Scout sampling come with
+different precision and latency costs, which determine where each
+configuration is applicable.

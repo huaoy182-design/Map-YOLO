@@ -1,0 +1,71 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Where reinspection helps}
+On VisDrone, a 1280-pixel single pass retains most of the native
+linear sampling of a typical $1360\times765$ frame and keeps its
+global context. It leads in all-area AP and in frozen test-dev Iso-FP
+Tiny Recall at the matched working-point budget. The packed SCAHI
+tiny AP point estimates are within 0.21\,pp of the matched single
+pass across both splits. The paired intervals span zero, and no
+equivalence margin was specified. Among timed reinspection variants,
+the two CTCF routes meet the 35\,ms P90 target and preserve observed
+Scout matches. The single pass still has lower P90. This distinction
+matters when using detector FLOPs as a compute proxy.
+
+The native DOTA transfer shows why both crop sampling and prior
+coverage matter. Eight 640-pixel windows cover 89.17\% of Scout misses
+pooled over the 57 native images, and reach 40.25\% tiny recall at
+27.37 GFLOPs versus 57.95\% and 108.44 GFLOPs for exhaustive SAHI-640
+on the paired cost protocol. In the ultra-resolution tier, window
+coverage drops to 43.12\%. RB8 at $K=8$ reaches 15.88\% tiny recall
+versus 10.83\% for Full-1280, with lower tiny AP (3.34\% versus
+3.96\%) and higher detector compute (27.31 versus 15.39 GFLOPs).
+Supplementary Section~S-IV gives the full tier comparison. The groups
+contain different scenes and targets, so the gap includes differences
+in scene composition.
+
+\paragraph{High-resolution Scout operating points}
+On stitched DOTA, improved Scout sampling partly addresses the weak
+512-pixel prior under frozen VisDrone weights. Scout-1024 leads the
+tested reinspection variants in tiny AP at only 76.2\,MiB. The
+hierarchical 1280-pixel Scout improves working-point recall at the
+cost of AP, precision, and latency. Four sequential views admit
+more base detections, including medium-confidence predictions that
+CTCF protects. The observed increase in false positives is consistent
+with this mechanism. Both high-resolution variants use substantially
+less GPU allocation than Full-4096. Full-4096 still has higher tiny
+AP and recall. Hierarchical dynamic P90 is 453.7\,ms, which places
+it in a different operating regime from the 35\,ms VisDrone routes.
+The low-memory advantage concerns detector and runtime CUDA allocation
+on the measured device. Decode, stitching, retained CPU pixels, and
+deployment memory require separate accounting.
+
+\paragraph{Retention and calibration}
+Coordinate preservation in CTCF prevents a protected box from shifting
+below the evaluation IoU threshold. Score ranking and output caps can
+still alter which target IDs match. Hard refinement improves AP but
+loses some existing matches. Soft blending reduces that loss, and its
+zero-loss calibration outcome is specific to those scenes. CalibNet
+trades Iso-FP Tiny Recall for higher recall at the unchanged threshold.
+Unified v2 similarly changes both the detection path and window count,
+and its gain on test-dev at $\lambda=0.05$ comes with a higher mean
+budget than RB8. These trade-offs matter when choosing an operating
+point for AP, retention, or a fixed FP rate.
+
+\paragraph{Scope}
+The results cover horizontal boxes in single frames and primarily one
+detector family. The same-backbone comparisons implement mechanisms
+under shared weights. Published systems have their own training and
+evaluation protocols. Matched NWD training uses one seed, while the
+scene bootstrap measures sample variation for fixed checkpoints.
+Stitched DOTA uses 12 vehicle-prioritized mosaics, with seams and
+composition that differ from native 8K captures. DOTA uses a different
+tiny definition from VisDrone. Synthetic tensor timings, stitched
+inference from decoded pixels, and paired test-dev timing with JPEG
+decode measure different workloads on a laptop GPU. Environmental
+robustness is evaluated at the Scout level in Supplementary
+Section~S-V. Supplementary Section~S-VI illustrates six failure
+mechanisms, including crowding and refinement shifts. Native Ultra-HD
+capture, other detector families, decode-inclusive embedded deployment,
+and temporal priors remain open for evaluation.
