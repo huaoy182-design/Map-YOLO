@@ -1,0 +1,36 @@
+# Ignore large model checkpoints, archives, caches, and raw per-scene dumps
+**/runs/
+shared/colab_bundle/
+shared/runtime/
+**/final_integration/
+**/.pdf-review/
+**/.tectonic-cache/
+**/.mpl-*/
+**/.native-dota-review/
+**/scene_matches_*.json
+**/per_gt_*.csv
+*.pt
+*.pth
+*.zip
+*.tar
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+# Keep unpublished manuscript sources/PDFs local by default (publish code, scripts, manifests & summary results)
+DS/paper/main.tex
+DS/paper/main.pdf
+DS/paper/supplement.tex
+DS/paper/supplement.pdf
+DS/paper/cover_letter.tex
+DS/paper/cover_letter.pdf
+DS/paper/ieeeaccess_template_ready/
+PX/paper/main.tex
+PX/paper/main.pdf
+PX/paper/supplement.tex
+PX/paper/supplement.pdf
+PX/paper/cover_letter.tex
+PX/paper/cover_letter.pdf

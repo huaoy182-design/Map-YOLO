@@ -1,0 +1,149 @@
+{
+  "input": "native_dota_per_image.csv",
+  "metric": "compute_total_ms",
+  "contrast": "P90(method_a) - P90(method_b)",
+  "pairing_unit": "native image (file_name)",
+  "confidence_level": 0.95,
+  "n_resamples": 2000,
+  "seed": 42,
+  "comparisons": [
+    {
+      "stratum": "all_ge2048",
+      "method_a": "PX_Hier2x2_1280_Dyn16_P234_Confirm",
+      "method_b": "Seq_SAHI_640_T0_640",
+      "n_samples": 243,
+      "n_groups": 243,
+      "n_resamples": 2000,
+      "p90_a_ms": 422.8834,
+      "p90_b_ms": 883.4306000000001,
+      "delta_p90_ms": -460.54720000000015,
+      "delta_p90_ci95": [
+        -539.549775,
+        -352.97174500000006
+      ],
+      "delta_p90_p_two_sided": 0.0,
+      "median_a_ms": 249.923,
+      "median_b_ms": 407.946,
+      "delta_median_ms": -158.02300000000002,
+      "delta_median_ci95": [
+        -213.814975,
+        -73.25817500000008
+      ]
+    },
+    {
+      "stratum": "all_ge2048",
+      "method_a": "PX_Scout1024_K12_T0_640_Confirm",
+      "method_b": "Seq_SAHI_640_T0_640",
+      "n_samples": 243,
+      "n_groups": 243,
+      "n_resamples": 2000,
+      "p90_a_ms": 155.36020000000002,
+      "p90_b_ms": 883.4306000000001,
+      "delta_p90_ms": -728.0704000000001,
+      "delta_p90_ci95": [
+        -787.264645,
+        -621.1279100000002
+      ],
+      "delta_p90_p_two_sided": 0.0,
+      "median_a_ms": 117.244,
+      "median_b_ms": 407.946,
+      "delta_median_ms": -290.702,
+      "delta_median_ci95": [
+        -358.82,
+        -203.14662500000014
+      ]
+    },
+    {
+      "stratum": "stratum_ge4000_all",
+      "method_a": "PX_Hier2x2_1280_Dyn16_P234_Confirm",
+      "method_b": "Seq_SAHI_640_T0_640",
+      "n_samples": 127,
+      "n_groups": 127,
+      "n_resamples": 2000,
+      "p90_a_ms": 459.0894,
+      "p90_b_ms": 1003.0830000000001,
+      "delta_p90_ms": -543.9936,
+      "delta_p90_ci95": [
+        -694.0883500000001,
+        -445.76340000000005
+      ],
+      "delta_p90_p_two_sided": 0.0,
+      "median_a_ms": 306.927,
+      "median_b_ms": 639.028,
+      "delta_median_ms": -332.101,
+      "delta_median_ci95": [
+        -369.40817499999997,
+        -297.38205000000005
+      ]
+    },
+    {
+      "stratum": "stratum_ge4000_all",
+      "method_a": "PX_Scout1024_K12_T0_640_Confirm",
+      "method_b": "Seq_SAHI_640_T0_640",
+      "n_samples": 127,
+      "n_groups": 127,
+      "n_resamples": 2000,
+      "p90_a_ms": 161.7314,
+      "p90_b_ms": 1003.0830000000001,
+      "delta_p90_ms": -841.3516000000001,
+      "delta_p90_ci95": [
+        -993.1618000000002,
+        -740.4866250000002
+      ],
+      "delta_p90_p_two_sided": 0.0,
+      "median_a_ms": 121.648,
+      "median_b_ms": 639.028,
+      "delta_median_ms": -517.38,
+      "delta_median_ci95": [
+        -550.48525,
+        -485.10800000000006
+      ]
+    },
+    {
+      "stratum": "stratum_ge6000_all",
+      "method_a": "PX_Hier2x2_1280_Dyn16_P234_Confirm",
+      "method_b": "Seq_SAHI_640_T0_640",
+      "n_samples": 19,
+      "n_groups": 19,
+      "n_resamples": 2000,
+      "p90_a_ms": 462.0172,
+      "p90_b_ms": 1415.5232,
+      "delta_p90_ms": -953.5060000000001,
+      "delta_p90_ci95": [
+        -1270.835,
+        -593.16515
+      ],
+      "delta_p90_p_two_sided": 0.0,
+      "median_a_ms": 322.838,
+      "median_b_ms": 892.041,
+      "delta_median_ms": -569.203,
+      "delta_median_ci95": [
+        -762.55,
+        -411.094
+      ]
+    },
+    {
+      "stratum": "stratum_ge6000_all",
+      "method_a": "PX_Scout1024_K12_T0_640_Confirm",
+      "method_b": "Seq_SAHI_640_T0_640",
+      "n_samples": 19,
+      "n_groups": 19,
+      "n_resamples": 2000,
+      "p90_a_ms": 155.39739999999998,
+      "p90_b_ms": 1415.5232,
+      "delta_p90_ms": -1260.1258,
+      "delta_p90_ci95": [
+        -1572.1129999999998,
+        -882.1533250000002
+      ],
+      "delta_p90_p_two_sided": 0.0,
+      "median_a_ms": 107.704,
+      "median_b_ms": 892.041,
+      "delta_median_ms": -784.3370000000001,
+      "delta_median_ci95": [
+        -924.511,
+        -586.7379999999999
+      ]
+    }
+  ]
+}

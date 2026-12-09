@@ -1,0 +1,319 @@
+{
+  "visdrone": {
+    "splits": {
+      "train_pool_4306": {
+        "images": 4306,
+        "scenes": 136
+      },
+      "train_pilot_1200": {
+        "images": 1200,
+        "scenes": 99
+      },
+      "train_monitor_80": {
+        "images": 80,
+        "scenes": 22
+      },
+      "development_50": {
+        "images": 50,
+        "scenes": 13
+      },
+      "parameters_50": {
+        "images": 50,
+        "scenes": 13
+      },
+      "clean_100": {
+        "images": 100,
+        "scenes": 26
+      },
+      "official_overlap_train": {
+        "images": 297,
+        "scenes": 24
+      },
+      "reserved_train": {
+        "images": 1688,
+        "scenes": 26
+      },
+      "official_val_548": {
+        "images": 548,
+        "scenes": 76
+      },
+      "test_dev_1610": {
+        "images": 1610,
+        "scenes": 61
+      },
+      "disk_stage3_train": {
+        "images": 1200,
+        "scenes": 99
+      },
+      "disk_stage3_val": {
+        "images": 80,
+        "scenes": 22
+      },
+      "disk_stage4_train": {
+        "images": 4306,
+        "scenes": 136
+      },
+      "disk_stage4_val": {
+        "images": 80,
+        "scenes": 22
+      },
+      "multires_parameters_220": {
+        "images": 220,
+        "scenes": 8
+      }
+    },
+    "intersections": {
+      "train_pool_4306__vs__train_monitor_80": {
+        "image_overlap": 0,
+        "scene_overlap": 0,
+        "sample_scenes": []
+      },
+      "train_pool_4306__vs__clean_100": {
+        "image_overlap": 0,
+        "scene_overlap": 0,
+        "sample_scenes": []
+      },
+      "train_pool_4306__vs__official_val_548": {
+        "image_overlap": 0,
+        "scene_overlap": 0,
+        "sample_scenes": []
+      },
+      "train_pool_4306__vs__test_dev_1610": {
+        "image_overlap": 0,
+        "scene_overlap": 0,
+        "sample_scenes": []
+      },
+      "train_monitor_80__vs__clean_100": {
+        "image_overlap": 0,
+        "scene_overlap": 0,
+        "sample_scenes": []
+      },
+      "train_monitor_80__vs__official_val_548": {
+        "image_overlap": 0,
+        "scene_overlap": 0,
+        "sample_scenes": []
+      },
+      "train_monitor_80__vs__test_dev_1610": {
+        "image_overlap": 0,
+        "scene_overlap": 0,
+        "sample_scenes": []
+      },
+      "clean_100__vs__official_val_548": {
+        "image_overlap": 0,
+        "scene_overlap": 0,
+        "sample_scenes": []
+      },
+      "clean_100__vs__test_dev_1610": {
+        "image_overlap": 0,
+        "scene_overlap": 0,
+        "sample_scenes": []
+      },
+      "official_val_548__vs__test_dev_1610": {
+        "image_overlap": 0,
+        "scene_overlap": 0,
+        "sample_scenes": []
+      },
+      "disk_stage3_train__vs__train_pilot_1200": {
+        "image_overlap": 1200,
+        "scene_overlap": 99,
+        "sample_scenes": [
+          "0000031",
+          "0000036",
+          "0000068",
+          "0000071",
+          "0000084",
+          "0000085",
+          "0000098",
+          "0000099",
+          "0000100",
+          "0000101"
+        ]
+      },
+      "disk_stage3_train__vs__official_val_548": {
+        "image_overlap": 0,
+        "scene_overlap": 0,
+        "sample_scenes": []
+      },
+      "disk_stage3_val__vs__official_val_548": {
+        "image_overlap": 0,
+        "scene_overlap": 0,
+        "sample_scenes": []
+      },
+      "disk_stage3_val__vs__train_monitor_80": {
+        "image_overlap": 80,
+        "scene_overlap": 22,
+        "sample_scenes": [
+          "0000003",
+          "0000008",
+          "0000013",
+          "0000047",
+          "0000050",
+          "0000079",
+          "0000123",
+          "0000176",
+          "0000177",
+          "0000209"
+        ]
+      },
+      "disk_stage3_val__vs__clean_100": {
+        "image_overlap": 0,
+        "scene_overlap": 0,
+        "sample_scenes": []
+      },
+      "disk_stage4_train__vs__train_pool_4306": {
+        "image_overlap": 4306,
+        "scene_overlap": 136,
+        "sample_scenes": [
+          "0000002",
+          "0000010",
+          "0000016",
+          "0000030",
+          "0000031",
+          "0000036",
+          "0000037",
+          "0000039",
+          "0000046",
+          "0000056"
+        ]
+      },
+      "disk_stage4_val__vs__train_monitor_80": {
+        "image_overlap": 80,
+        "scene_overlap": 22,
+        "sample_scenes": [
+          "0000003",
+          "0000008",
+          "0000013",
+          "0000047",
+          "0000050",
+          "0000079",
+          "0000123",
+          "0000176",
+          "0000177",
+          "0000209"
+        ]
+      },
+      "disk_stage4_val__vs__official_val_548": {
+        "image_overlap": 0,
+        "scene_overlap": 0,
+        "sample_scenes": []
+      }
+    },
+    "multires_parameters_220_overlap": {
+      "train_pool_4306": {
+        "image_overlap": 0,
+        "scene_overlap": 0
+      },
+      "train_monitor_80": {
+        "image_overlap": 0,
+        "scene_overlap": 0
+      },
+      "clean_100": {
+        "image_overlap": 0,
+        "scene_overlap": 8
+      },
+      "official_val_548": {
+        "image_overlap": 0,
+        "scene_overlap": 0
+      },
+      "test_dev_1610": {
+        "image_overlap": 0,
+        "scene_overlap": 0
+      },
+      "reserved_train": {
+        "image_overlap": 220,
+        "scene_overlap": 8
+      }
+    },
+    "cross_split_byte_duplicates": [],
+    "within_split_byte_duplicates_count": 3,
+    "initializer_lineage": {
+      "stage3_epochs": 8,
+      "stage3_train_images": 1200,
+      "stage3_val_images": 80,
+      "stage3_val_equals_official_val": false,
+      "stage3_val_equals_train_monitor": true,
+      "stage4_T0_640_epochs": 30,
+      "stage4_train_images": 4306,
+      "stage4_val_images": 80,
+      "stage4_val_equals_train_monitor": true,
+      "T0_1280_epochs": 15,
+      "T0_1280_batch": 4,
+      "T0_1280_elapsed_seconds": 3927.800991100001,
+      "weights_sha256": {
+        "weights/yolo26n.pt": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+        "stage3_init_last.pt": "a17a14d587c3fbd8b54067e1dd22c834583a69a974080789c6a446dcde8edcf9",
+        "T0_640_last.pt": "6b13ba07dc28e87fc8c4c14a9a7b926e4d206f6527a4dc127ebd047e4a3a7b66",
+        "T0_1280_last.pt": "c3ad3cef8af6d711680cab4c71f307370376f6575077709b7de8737febf1b3a7",
+        "DS_rank_e35_last.pt": "ded30c9706a6f98a80716df20eed26b6898e6aac40bc29cb03a6bd8fae7a2fc9",
+        "DS_rank_e35_best.pt": "45612f48615feb456035a49f3b2672f31a64422f28d51046b78ae03f59e35b2a",
+        "DS_bin_e25_last.pt": "332d547a57497213499a16d8ddde82780951904f8e332d00958498fa62babd6e"
+      }
+    }
+  },
+  "dota_native_val": {
+    "total_images": 458,
+    "total_with_vehicles": 165,
+    "total_empty_vehicles": 293,
+    "total_vehicles": 9825,
+    "total_tiny_vehicles": 4678,
+    "hist57_count": 57,
+    "stitched48_count": 48,
+    "overlap_hist57_and_stitched48": 17,
+    "buckets": {
+      "1024-2047": {
+        "images": 158,
+        "with_vehicles": 87,
+        "empty_vehicles": 71,
+        "vehicles": 6498,
+        "tiny_vehicles": 3286
+      },
+      "2048-4095": {
+        "images": 167,
+        "with_vehicles": 28,
+        "empty_vehicles": 139,
+        "vehicles": 1287,
+        "tiny_vehicles": 544
+      },
+      ">=6000": {
+        "images": 19,
+        "with_vehicles": 6,
+        "empty_vehicles": 13,
+        "vehicles": 268,
+        "tiny_vehicles": 103
+      },
+      "<1024": {
+        "images": 57,
+        "with_vehicles": 33,
+        "empty_vehicles": 24,
+        "vehicles": 1181,
+        "tiny_vehicles": 581
+      },
+      "4096-5999": {
+        "images": 57,
+        "with_vehicles": 11,
+        "empty_vehicles": 46,
+        "vehicles": 591,
+        "tiny_vehicles": 164
+      }
+    },
+    "native_ge2048_all": {
+      "images": 243,
+      "with_vehicles": 45,
+      "vehicles": 2146,
+      "tiny_vehicles": 811
+    },
+    "native_ge4000_all": {
+      "images": 127,
+      "with_vehicles": 17,
+      "vehicles": 859,
+      "tiny_vehicles": 267
+    },
+    "native_ge6000_all": {
+      "images": 19,
+      "with_vehicles": 6,
+      "vehicles": 268,
+      "tiny_vehicles": 103
+    },
+    "manifest_csv": "revision\\shared\\native_dota_manifest.csv"
+  }
+}

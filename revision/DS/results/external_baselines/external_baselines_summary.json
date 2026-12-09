@@ -1,0 +1,515 @@
+{
+  "protocol": {
+    "route_b_freeze_sha256": "dea28d3040be8528b7f4be645070aa805d8b8f887f69c2f4c7e68f0152ea4e15",
+    "splits": {
+      "official_val": {
+        "image_count": 548,
+        "annotations_sha256": "7df328e398f8c79586555a70147cc9382d6c969be6b976026c73b78b71c73d58",
+        "reference_manifest": "runs\\route_b\\final\\controlled_fusion_val.json",
+        "reference_budget": {
+          "method": "B2_T0_1280@1280",
+          "confidence": 0.25,
+          "tiny_fp_per_image": 7.981751824817518,
+          "all_fp_per_image": 16.467153284671532
+        },
+        "rounded_tiny_fp_budget": 7.98
+      },
+      "test-dev": {
+        "image_count": 1610,
+        "annotations_sha256": "a8cc0a3e47f629cc950cb65b83ef7c6ccc50192e4d76d64e6c6d71c1ec42849d",
+        "reference_manifest": "runs\\route_b\\final\\frozen_testdev_summary.json",
+        "reference_budget": {
+          "method": "B2_T0_1280@1280",
+          "confidence": 0.25,
+          "tiny_fp_per_image": 5.425465838509317,
+          "all_fp_per_image": 10.833540372670807
+        },
+        "rounded_tiny_fp_budget": 5.43,
+        "independence": {
+          "scene_count": 61,
+          "scene_ids": [
+            "0000006",
+            "0000011",
+            "0000054",
+            "0000063",
+            "0000066",
+            "0000073",
+            "0000074",
+            "0000078",
+            "0000083",
+            "0000087",
+            "0000105",
+            "0000118",
+            "0000120",
+            "0000127",
+            "0000152",
+            "0000161",
+            "0000164",
+            "0000183",
+            "0000184",
+            "0000186",
+            "0000187",
+            "0000189",
+            "0000190",
+            "0000192",
+            "0000207",
+            "0000250",
+            "0000259",
+            "0000265",
+            "0000272",
+            "0000278",
+            "0000282",
+            "0000294",
+            "0000298",
+            "0000299",
+            "0000302",
+            "0000310",
+            "0000314",
+            "0000320",
+            "0000321",
+            "0000328",
+            "0000337",
+            "0000347",
+            "0000353",
+            "0000355",
+            "0000365",
+            "0000369",
+            "0000370",
+            "9999938",
+            "9999941",
+            "9999944",
+            "9999947",
+            "9999952",
+            "9999963",
+            "9999971",
+            "9999973",
+            "9999976",
+            "9999979",
+            "9999980",
+            "9999986",
+            "9999993",
+            "9999996"
+          ],
+          "splits_sha256": "75581ca606371fb2348743a32dc56a51af70c5c51d6e8189c600cb5a9c8cdea2",
+          "disjoint_from": {
+            "development": {
+              "images": 50,
+              "filename_overlap": 0,
+              "scene_overlap": 0
+            },
+            "parameters": {
+              "images": 50,
+              "filename_overlap": 0,
+              "scene_overlap": 0
+            },
+            "train_monitor": {
+              "images": 80,
+              "filename_overlap": 0,
+              "scene_overlap": 0
+            },
+            "train_remainder": {
+              "images": 4306,
+              "filename_overlap": 0,
+              "scene_overlap": 0
+            },
+            "official_val": {
+              "images": 548,
+              "filename_overlap": 0,
+              "scene_overlap": 0
+            }
+          }
+        }
+      }
+    },
+    "dataset": "runs\\stage4\\data\\yolo\\dataset.yaml",
+    "dataset_sha256": "b0356eb3d3b712487f99d281ae0e7e3771696de23e77486648b234d34e7500fe",
+    "yolo26n_training": {
+      "epochs": 15,
+      "batch": 8,
+      "seed": 42
+    },
+    "skipped_checkpoints": [],
+    "evaluation": "FinalQuality, FP32, auto-rect letterbox, frozen confidence/IoU and detection caps",
+    "units": "AP and recall are fractions, TinyFP is FP/image, input_size is the nominal long side in pixels",
+    "timing": "Batch-1 FP16 CUDA Graph forward replay, CUDA events, isolated fresh process per model",
+    "params": "Fused inference model with the evaluated detection head",
+    "gflops": "FlopCounterMode counted operations averaged over observed auto-rect shapes",
+    "timing_samples": [
+      "9999973_00000_d_0000054.jpg",
+      "0000347_02000_d_0000052.jpg",
+      "0000074_06746_d_0000013.jpg",
+      "9999986_00000_d_0000020.jpg",
+      "9999938_00000_d_0000312.jpg",
+      "9999938_00000_d_0000250.jpg",
+      "9999938_00000_d_0000206.jpg",
+      "9999938_00000_d_0000034.jpg",
+      "9999986_00000_d_0000010.jpg",
+      "0000328_00150_d_0000019.jpg",
+      "9999973_00000_d_0000130.jpg",
+      "9999986_00000_d_0000018.jpg",
+      "9999952_00000_d_0000283.jpg",
+      "0000299_02500_d_0000102.jpg",
+      "9999963_00000_d_0000031.jpg",
+      "9999952_00000_d_0000031.jpg",
+      "0000074_15298_d_0000030.jpg",
+      "0000074_12322_d_0000024.jpg",
+      "0000314_00500_d_0000143.jpg",
+      "9999938_00000_d_0000196.jpg",
+      "9999938_00000_d_0000225.jpg",
+      "9999952_00000_d_0000201.jpg",
+      "9999963_00000_d_0000054.jpg",
+      "0000074_08202_d_0000016.jpg",
+      "9999952_00000_d_0000316.jpg",
+      "9999938_00000_d_0000156.jpg",
+      "9999979_00000_d_0000026.jpg",
+      "9999973_00000_d_0000075.jpg",
+      "9999976_00000_d_0000030.jpg",
+      "9999952_00000_d_0000026.jpg"
+    ],
+    "timing_repeats": 2,
+    "timing_manifest": "runs\\route_b\\final\\frozen_testdev_timing.json",
+    "peak_reserved": "PyTorch CUDA allocator peak from model load through replay, including capture pools"
+  },
+  "rows": [
+    {
+      "method": "T0_640",
+      "input_size": 640,
+      "split": "official_val",
+      "image_count": 548,
+      "postprocess": "nms",
+      "checkpoint": "runs\\stage4\\training\\T0_640\\weights\\last.pt",
+      "checkpoint_sha256": "6b13ba07dc28e87fc8c4c14a9a7b926e4d206f6527a4dc127ebd047e4a3a7b66",
+      "architecture": "yolo26n",
+      "params": 2391922,
+      "gflops": 3.365122176,
+      "gflops_by_shape": {
+        "384x640": {
+          "images": 24,
+          "gflops": 3.20224512
+        },
+        "480x640": {
+          "images": 6,
+          "gflops": 4.0166304
+        }
+      },
+      "rtx_5060_forward_p90_ms": 1.5857183575630187,
+      "peak_reserved_mib": 152.0,
+      "timing_trials": 60,
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "torch_version": "2.15.0+cu132",
+      "cuda_version": "13.2",
+      "AllAP": 0.13886363859287218,
+      "AllAP50": 0.24854370760095293,
+      "TinyAP": 0.04680113668923256,
+      "TinyR": 0.2035436682276831,
+      "IsoFP_ref": 0.22266209626804423,
+      "TinyFP": 6.12956204379562
+    },
+    {
+      "method": "T0_640",
+      "input_size": 640,
+      "split": "test-dev",
+      "image_count": 1610,
+      "postprocess": "nms",
+      "checkpoint": "runs\\stage4\\training\\T0_640\\weights\\last.pt",
+      "checkpoint_sha256": "6b13ba07dc28e87fc8c4c14a9a7b926e4d206f6527a4dc127ebd047e4a3a7b66",
+      "architecture": "yolo26n",
+      "params": 2391922,
+      "gflops": 3.365122176,
+      "gflops_by_shape": {
+        "384x640": {
+          "images": 24,
+          "gflops": 3.20224512
+        },
+        "480x640": {
+          "images": 6,
+          "gflops": 4.0166304
+        }
+      },
+      "rtx_5060_forward_p90_ms": 1.5857183575630187,
+      "peak_reserved_mib": 152.0,
+      "timing_trials": 60,
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "torch_version": "2.15.0+cu132",
+      "cuda_version": "13.2",
+      "AllAP": 0.11854424377667443,
+      "AllAP50": 0.21535854953446582,
+      "TinyAP": 0.035916681416835815,
+      "TinyR": 0.16988512465436234,
+      "IsoFP_ref": 0.18575635636085697,
+      "TinyFP": 4.054037267080745
+    },
+    {
+      "method": "T0_1280",
+      "input_size": 1280,
+      "split": "official_val",
+      "image_count": 548,
+      "postprocess": "nms",
+      "checkpoint": "runs\\route_b\\baselines\\T0_1280\\weights\\last.pt",
+      "checkpoint_sha256": "c3ad3cef8af6d711680cab4c71f307370376f6575077709b7de8737febf1b3a7",
+      "architecture": "yolo26n",
+      "params": 2391922,
+      "gflops": 13.583779328,
+      "gflops_by_shape": {
+        "736x1280": {
+          "images": 24,
+          "gflops": 12.75573376
+        },
+        "960x1280": {
+          "images": 6,
+          "gflops": 16.8959616
+        }
+      },
+      "rtx_5060_forward_p90_ms": 3.449664068222046,
+      "peak_reserved_mib": 222.0,
+      "timing_trials": 60,
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "torch_version": "2.15.0+cu132",
+      "cuda_version": "13.2",
+      "AllAP": 0.23491248597908168,
+      "AllAP50": 0.39946598178871934,
+      "TinyAP": 0.12642483341670338,
+      "TinyR": 0.39270023656640757,
+      "IsoFP_ref": 0.3927967942837831,
+      "TinyFP": 7.981751824817518
+    },
+    {
+      "method": "T0_1280",
+      "input_size": 1280,
+      "split": "test-dev",
+      "image_count": 1610,
+      "postprocess": "nms",
+      "checkpoint": "runs\\route_b\\baselines\\T0_1280\\weights\\last.pt",
+      "checkpoint_sha256": "c3ad3cef8af6d711680cab4c71f307370376f6575077709b7de8737febf1b3a7",
+      "architecture": "yolo26n",
+      "params": 2391922,
+      "gflops": 13.583779328,
+      "gflops_by_shape": {
+        "736x1280": {
+          "images": 24,
+          "gflops": 12.75573376
+        },
+        "960x1280": {
+          "images": 6,
+          "gflops": 16.8959616
+        }
+      },
+      "rtx_5060_forward_p90_ms": 3.449664068222046,
+      "peak_reserved_mib": 222.0,
+      "timing_trials": 60,
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "torch_version": "2.15.0+cu132",
+      "cuda_version": "13.2",
+      "AllAP": 0.18846254265326254,
+      "AllAP50": 0.32994270579022683,
+      "TinyAP": 0.08763681805297434,
+      "TinyR": 0.3262594699098532,
+      "IsoFP_ref": 0.3262594699098532,
+      "TinyFP": 5.425465838509317
+    },
+    {
+      "method": "YOLO26s-640",
+      "input_size": 640,
+      "split": "official_val",
+      "image_count": 548,
+      "postprocess": "nms",
+      "checkpoint": "revision\\PX\\runs\\yolo26s_visdrone_640\\weights\\best.pt",
+      "checkpoint_sha256": "27a6c08a35072506adc00f32853beca2f57a98ef2e8142115a41459b05d7d182",
+      "architecture": "yolo26s",
+      "params": 9469050,
+      "gflops": 13.036695552,
+      "gflops_by_shape": {
+        "384x640": {
+          "images": 24,
+          "gflops": 12.41063424
+        },
+        "480x640": {
+          "images": 6,
+          "gflops": 15.5409408
+        }
+      },
+      "rtx_5060_forward_p90_ms": 2.4425695657730104,
+      "peak_reserved_mib": 170.0,
+      "timing_trials": 60,
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "torch_version": "2.15.0+cu132",
+      "cuda_version": "13.2",
+      "AllAP": 0.14830228823329325,
+      "AllAP50": 0.25802471734090254,
+      "TinyAP": 0.04874229447990354,
+      "TinyR": 0.2319316371360981,
+      "IsoFP_ref": 0.23386279148360933,
+      "TinyFP": 7.795620437956204
+    },
+    {
+      "method": "YOLO26s-640",
+      "input_size": 640,
+      "split": "test-dev",
+      "image_count": 1610,
+      "postprocess": "nms",
+      "checkpoint": "revision\\PX\\runs\\yolo26s_visdrone_640\\weights\\best.pt",
+      "checkpoint_sha256": "27a6c08a35072506adc00f32853beca2f57a98ef2e8142115a41459b05d7d182",
+      "architecture": "yolo26s",
+      "params": 9469050,
+      "gflops": 13.036695552,
+      "gflops_by_shape": {
+        "384x640": {
+          "images": 24,
+          "gflops": 12.41063424
+        },
+        "480x640": {
+          "images": 6,
+          "gflops": 15.5409408
+        }
+      },
+      "rtx_5060_forward_p90_ms": 2.4425695657730104,
+      "peak_reserved_mib": 170.0,
+      "timing_trials": 60,
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "torch_version": "2.15.0+cu132",
+      "cuda_version": "13.2",
+      "AllAP": 0.13788784144691354,
+      "AllAP50": 0.23841333920461977,
+      "TinyAP": 0.04325307539852594,
+      "TinyR": 0.2098104894004451,
+      "IsoFP_ref": 0.21682440482881102,
+      "TinyFP": 4.846583850931677
+    },
+    {
+      "method": "YOLO26n-640",
+      "input_size": 640,
+      "split": "official_val",
+      "image_count": 548,
+      "postprocess": "e2e",
+      "checkpoint": "revision\\DS\\runs\\ext_yolo26n_640\\weights\\last.pt",
+      "checkpoint_sha256": "d35e0bf3f43dd64dda43729762e754c522c8805731879b15406276a4f1c8fd89",
+      "architecture": "yolo26n",
+      "params": 2391922,
+      "gflops": 3.365122176,
+      "gflops_by_shape": {
+        "384x640": {
+          "images": 24,
+          "gflops": 3.20224512
+        },
+        "480x640": {
+          "images": 6,
+          "gflops": 4.0166304
+        }
+      },
+      "rtx_5060_forward_p90_ms": 2.5771039724349976,
+      "peak_reserved_mib": 152.0,
+      "timing_trials": 60,
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "torch_version": "2.15.0+cu132",
+      "cuda_version": "13.2",
+      "AllAP": 0.10822261453640862,
+      "AllAP50": 0.19972927181052,
+      "TinyAP": 0.029040135038652336,
+      "TinyR": 0.10104765123352484,
+      "IsoFP_ref": 0.154492347800898,
+      "TinyFP": 2.990875912408759
+    },
+    {
+      "method": "YOLO26n-640",
+      "input_size": 640,
+      "split": "test-dev",
+      "image_count": 1610,
+      "postprocess": "e2e",
+      "checkpoint": "revision\\DS\\runs\\ext_yolo26n_640\\weights\\last.pt",
+      "checkpoint_sha256": "d35e0bf3f43dd64dda43729762e754c522c8805731879b15406276a4f1c8fd89",
+      "architecture": "yolo26n",
+      "params": 2391922,
+      "gflops": 3.365122176,
+      "gflops_by_shape": {
+        "384x640": {
+          "images": 24,
+          "gflops": 3.20224512
+        },
+        "480x640": {
+          "images": 6,
+          "gflops": 4.0166304
+        }
+      },
+      "rtx_5060_forward_p90_ms": 2.5771039724349976,
+      "peak_reserved_mib": 152.0,
+      "timing_trials": 60,
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "torch_version": "2.15.0+cu132",
+      "cuda_version": "13.2",
+      "AllAP": 0.10221966217450273,
+      "AllAP50": 0.18648122180075558,
+      "TinyAP": 0.02890493165074127,
+      "TinyR": 0.09799249151361195,
+      "IsoFP_ref": 0.1437852662815008,
+      "TinyFP": 1.7329192546583851
+    },
+    {
+      "method": "YOLO26n-1024",
+      "input_size": 1024,
+      "split": "official_val",
+      "image_count": 548,
+      "postprocess": "e2e",
+      "checkpoint": "revision\\DS\\runs\\ext_yolo26n_1024\\weights\\last.pt",
+      "checkpoint_sha256": "e19e02aa65e9e9e8761050443ad56e6738c2fb1a92abaae1189478ecfa81d825",
+      "architecture": "yolo26n",
+      "params": 2391922,
+      "gflops": 8.37894144,
+      "gflops_by_shape": {
+        "576x1024": {
+          "images": 24,
+          "gflops": 7.834023936
+        },
+        "768x1024": {
+          "images": 6,
+          "gflops": 10.558611456
+        }
+      },
+      "rtx_5060_forward_p90_ms": 4.353907251358033,
+      "peak_reserved_mib": 174.0,
+      "timing_trials": 60,
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "torch_version": "2.15.0+cu132",
+      "cuda_version": "13.2",
+      "AllAP": 0.16677520686025318,
+      "AllAP50": 0.28966229316765757,
+      "TinyAP": 0.06516026539299705,
+      "TinyR": 0.20663351518370104,
+      "IsoFP_ref": 0.2525467097957804,
+      "TinyFP": 4.494525547445256
+    },
+    {
+      "method": "YOLO26n-1024",
+      "input_size": 1024,
+      "split": "test-dev",
+      "image_count": 1610,
+      "postprocess": "e2e",
+      "checkpoint": "revision\\DS\\runs\\ext_yolo26n_1024\\weights\\last.pt",
+      "checkpoint_sha256": "e19e02aa65e9e9e8761050443ad56e6738c2fb1a92abaae1189478ecfa81d825",
+      "architecture": "yolo26n",
+      "params": 2391922,
+      "gflops": 8.37894144,
+      "gflops_by_shape": {
+        "576x1024": {
+          "images": 24,
+          "gflops": 7.834023936
+        },
+        "768x1024": {
+          "images": 6,
+          "gflops": 10.558611456
+        }
+      },
+      "rtx_5060_forward_p90_ms": 4.353907251358033,
+      "peak_reserved_mib": 174.0,
+      "timing_trials": 60,
+      "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "torch_version": "2.15.0+cu132",
+      "cuda_version": "13.2",
+      "AllAP": 0.1519866940027381,
+      "AllAP50": 0.26540796096720765,
+      "TinyAP": 0.056098534278731925,
+      "TinyR": 0.19180361036800575,
+      "IsoFP_ref": 0.22694062900433873,
+      "TinyFP": 3.1714285714285713
+    }
+  ]
+}

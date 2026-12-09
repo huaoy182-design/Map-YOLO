@@ -1,0 +1,33 @@
+[
+  {
+    "method": "dense_1280_static_e35_s42_e15",
+    "kind": "dense",
+    "budget": null,
+    "input_shape": "768x1280",
+    "checkpoint": "E:\\\u8bba\u6587\\Map-YOLO\\revision\\DS\\runs\\dense_1280_static_e35_s42\\epoch15.pt",
+    "checkpoint_sha256": "495da3542fc07e2cfafe4f664ddba59166a014848124f2292f1eafed2c2676cd",
+    "split": "official_val",
+    "all_ap50_95": 0.2393073693706423,
+    "all_ap50": 0.40780578604346845,
+    "tiny_ap50_95": 0.12737453682711974,
+    "tiny_ap50": 0.27811270582166314,
+    "tiny_recall": 0.44194467242794383,
+    "tiny_precision": 0.5855561952280433,
+    "tiny_fp_per_image": 11.822992700729927,
+    "all_precision": 0.664316784160792,
+    "all_recall": 0.5737195264126014,
+    "all_f1": 0.6157032835654906,
+    "tiny_recall_at_tiny_fp_7.98": 0.3993627190653213,
+    "threshold_at_tiny_fp_7.98": 0.2977284789085388,
+    "achieved_fp_per_image_at_tiny_fp_7.98": 7.9799270072992705,
+    "tiny_recall_at_tiny_fp_10.0": 0.422536571235456,
+    "threshold_at_tiny_fp_10.0": 0.2705986797809601,
+    "achieved_fp_per_image_at_tiny_fp_10.0": 10.0,
+    "tiny_recall_at_tiny_fp_ref": 0.3993627190653213,
+    "threshold_at_tiny_fp_ref": 0.29769760370254517,
+    "achieved_fp_per_image_at_tiny_fp_ref": 7.981751824817518,
+    "tiny_recall_at_all_fp_ref": 0.4151016269975378,
+    "threshold_at_all_fp_ref": 0.2799045145511627,
+    "achieved_fp_per_image_at_all_fp_ref": 16.467153284671532
+  }
+]

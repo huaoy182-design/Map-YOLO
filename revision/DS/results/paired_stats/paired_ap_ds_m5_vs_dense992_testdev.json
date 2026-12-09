@@ -1,0 +1,28 @@
+[
+  {
+    "split": "test-dev",
+    "band": "all",
+    "method_a": "DS-Rank M=5",
+    "method_b": "Dense 992 static",
+    "ap_a_pct": 16.986,
+    "ap_b_pct": 17.656,
+    "delta_ap_pp": -0.67,
+    "ci95_lo_pp": -1.037,
+    "ci95_hi_pp": 0.579,
+    "p_two_sided": 0.264,
+    "n_scenes": 61
+  },
+  {
+    "split": "test-dev",
+    "band": "tiny",
+    "method_a": "DS-Rank M=5",
+    "method_b": "Dense 992 static",
+    "ap_a_pct": 7.936,
+    "ap_b_pct": 7.0,
+    "delta_ap_pp": 0.936,
+    "ci95_lo_pp": 0.506,
+    "ci95_hi_pp": 2.256,
+    "p_two_sided": 0.0,
+    "n_scenes": 61
+  }
+]

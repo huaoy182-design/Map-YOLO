@@ -1,0 +1,73 @@
+{
+  "fit_split": "clean_100",
+  "eval_split": "official_val",
+  "correlations": {
+    "spearman_deltaTP_vs_gt_tiny_count": 0.7971263118496368,
+    "spearman_deltaTP_vs_ds_rank_logits": 0.6355753583016077,
+    "spearman_deltaTP_vs_utility_probe": 0.6063024253248808,
+    "fraction_tiles_pos_delta_tp": 0.2194647201946472,
+    "fraction_tiles_zero_delta_tp": 0.777250608272506,
+    "fraction_tiles_neg_delta_tp": 0.0032846715328467154,
+    "mean_delta_tp_top5_ds_rank": 11.076642036437988,
+    "mean_delta_tp_top5_probe": 10.79561996459961,
+    "mean_delta_tp_top5_gt_count_oracle": 11.310218811035156,
+    "mean_delta_tp_top5_delta_tp_oracle": 11.662408828735352
+  },
+  "official_val_strategies": [
+    {
+      "strategy": "DS_Rank_Gate",
+      "offline_oracle": false,
+      "eval_split": "official_val",
+      "budget": 5,
+      "all_ap50_95": 0.22493927405402483,
+      "tiny_ap50_95": 0.12837229383749724,
+      "tiny_recall": 0.4232607541157727,
+      "tiny_fp_per_image": 10.695255474452555,
+      "iso_fp_10_tiny_recall": 0.4161154830299812
+    },
+    {
+      "strategy": "MarginalGain_Probe_Clean100",
+      "offline_oracle": false,
+      "eval_split": "official_val",
+      "budget": 5,
+      "all_ap50_95": 0.22210073757214582,
+      "tiny_ap50_95": 0.12679579672765506,
+      "tiny_recall": 0.4164051561821078,
+      "tiny_fp_per_image": 10.50912408759124,
+      "iso_fp_10_tiny_recall": 0.4112393183025153
+    },
+    {
+      "strategy": "Hybrid_Rank_plus_Probe",
+      "offline_oracle": false,
+      "eval_split": "official_val",
+      "budget": 5,
+      "all_ap50_95": 0.2234736464637335,
+      "tiny_ap50_95": 0.12745211730126266,
+      "tiny_recall": 0.4205088591705692,
+      "tiny_fp_per_image": 10.653284671532846,
+      "iso_fp_10_tiny_recall": 0.4139912132477188
+    },
+    {
+      "strategy": "Oracle_GT_TinyCount",
+      "offline_oracle": true,
+      "eval_split": "official_val",
+      "budget": 5,
+      "all_ap50_95": 0.22431876126415484,
+      "tiny_ap50_95": 0.13017367613721836,
+      "tiny_recall": 0.42963356346255976,
+      "tiny_fp_per_image": 10.837591240875913,
+      "iso_fp_10_tiny_recall": 0.4215709940617004
+    },
+    {
+      "strategy": "Oracle_Counterfactual_DeltaTP",
+      "offline_oracle": true,
+      "eval_split": "official_val",
+      "budget": 5,
+      "all_ap50_95": 0.22395487060977518,
+      "tiny_ap50_95": 0.13092032842157375,
+      "tiny_recall": 0.43716506541785355,
+      "tiny_fp_per_image": 10.799270072992702,
+      "iso_fp_10_tiny_recall": 0.4290059382996186
+    }
+  ]
+}
